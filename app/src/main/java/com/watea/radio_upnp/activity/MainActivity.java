@@ -39,7 +39,6 @@ import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.activity.OnBackPressedCallback;
@@ -366,8 +365,12 @@ public class MainActivity extends AppCompatActivity {
       loadingAlertDialog;
   }
 
-  void showWarningOverlay(@NonNull String message) {
-    Toast.makeText(this, message, Toast.LENGTH_LONG).show();
+  // onOk launches the system permission request, after the user has read why
+  void showPermissionDialog(int message, @NonNull Runnable onOk) {
+    new AlertDialog.Builder(this)
+      .setMessage(message)
+      .setPositiveButton(android.R.string.ok, (dialogInterface, which) -> onOk.run())
+      .show();
   }
 
   void runSafelyOnUiThread(@NonNull Runnable runnable) {

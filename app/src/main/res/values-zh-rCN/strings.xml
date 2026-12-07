@@ -16,7 +16,7 @@
     <string name="radio_no_playlist">无可用播放列表！</string>
     <string name="radio_search_1">使用在线电台数据库搜索（最多 200 条结果）：</string>
     <string name="radio_search_3">请注意，<b>RadioUpnp</b> 不对其内容负责；内容可能已过时或失效。</string>
-    <string name="dlna_selection">UPnP/DLNA 设备选择：\n</string>
+    <string name="dlna_selection">UPnP/DLNA 设备选择：\n%s</string>
     <string name="no_dlna_selection">未选择 UPnP/DLNA 设备。</string>
     <string name="radio_name">电台名称</string>
     <string name="searched_words">搜索关键词</string>
@@ -37,7 +37,7 @@
     <string name="no_local_icon">未找到有效的本地图标！</string>
     <string name="connection_test_failed">连接测试失败！</string>
     <string name="connection_test_aborted">未进行连接测试：流媒体地址无效！</string>
-    <string name="connection_test_successful">连接测试成功。地址可能已更新。\n音频内容：</string>
+    <string name="connection_test_successful">连接测试成功。地址可能已更新。\n音频内容：%s。</string>
     <string name="lan_required">未发现 LAN/Wi-Fi 连接，无法使用 UPnP/DLNA 功能！</string>
     <string name="radio_long_press">长按打开网站</string>
     <string name="play_long_press">长按停止电台</string>
@@ -59,7 +59,7 @@
     <string name="export_message">[.CSV] 或 [.JSON] 将文件导出到所选目录</string>
     <string name="import_successful">导入成功！</string>
     <string name="import_failed">导入失败！</string>
-    <string name="export_done">导出文件已创建：</string>
+    <string name="export_done">导出文件已创建：%s</string>
     <string name="export_failed">导出失败！</string>
     <string name="export_failed_not_created">导出失败；无法创建文件！</string>
     <string name="icon_search">搜索图标</string>
@@ -73,7 +73,6 @@
     <string name="bitrate">[请选择比特率]</string>
     <string name="no_radio_found">未找到电台！</string>
     <string name="alarm_title">闹钟</string>
-    <string name="alarm_cancelled">闹钟已取消！</string>
     <string name="alarm_not_available">闹钟不可用，请稍后重试&#8230;</string>
     <string name="no_radio_available">所选电台不可用，请播放一个电台！</string>
     <string name="alarm_radio">闹钟设为最后播放的电台：</string>

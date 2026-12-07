@@ -33,6 +33,8 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.NumberPicker;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
 import androidx.media3.session.MediaController;
@@ -46,13 +48,14 @@ import com.watea.radio_upnp.service.RadioService;
 class SleepController {
   private static final int SLEEP_MIN = 5;
   private static final int SLEEP_MAX = 90;
-  private static final int REQUEST_CODE_POST_NOTIFICATIONS = 101;
   @NonNull
   private final MainActivity mainActivity;
   @NonNull
   private final SharedPreferences sharedPreferences;
   @NonNull
   private final AlertDialog alertDialog;
+  @NonNull
+  private final ActivityResultLauncher<String> notificationPermissionLauncher;
 
   @SuppressLint("InflateParams")
   SleepController(@NonNull MainActivity mainActivity) {
@@ -73,14 +76,19 @@ class SleepController {
       // Restore checked item
       .setOnDismissListener(dialogInterface -> mainActivity.checkNavigationMenu())
       .create();
+    // Duration dialog shown whatever the answer: only the notification needs the permission
+    notificationPermissionLauncher = mainActivity.registerForActivityResult(
+      new ActivityResultContracts.RequestPermission(),
+      isGranted -> alertDialog.show());
   }
 
   void show() {
     if ((Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) &&
       (mainActivity.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED)) {
-      mainActivity.requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, REQUEST_CODE_POST_NOTIFICATIONS);
+      notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS);
+    } else {
+      alertDialog.show();
     }
-    alertDialog.show();
   }
 
   // Cancels the timer if set, else sets it if playing

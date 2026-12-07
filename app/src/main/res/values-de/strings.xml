@@ -16,7 +16,7 @@
     <string name="radio_no_playlist">Wiedergabeliste nicht verfügbar!</string>
     <string name="radio_search_1">Suche in der Online-Sender-Datenbank (max. 200 Ergebnisse):</string>
     <string name="radio_search_3">Bitte beachte, dass <b>RadioUpnp</b> nicht für den Inhalt verantwortlich und dieser möglicherweise veraltet oder fehlerhaft ist.</string>
-    <string name="dlna_selection">UPnP/DLNA-Geräteauswahl:\n</string>
+    <string name="dlna_selection">UPnP/DLNA-Geräteauswahl:\n%s</string>
     <string name="no_dlna_selection">Kein UPnP/DLNA-Gerät ausgewählt.</string>
     <string name="radio_name">SENDERNAME</string>
     <string name="searched_words">Suchbegriff</string>
@@ -37,7 +37,7 @@
     <string name="no_local_icon">Kein gültiges lokales Icon gefunden!</string>
     <string name="connection_test_failed">Verbindungstest fehlerhaft!</string>
     <string name="connection_test_aborted">Keine Verbindung: Fehlerhafte Streaming-URL!</string>
-    <string name="connection_test_successful">Verbindungstest erfolgreich. URL aktualisiert!\nAudio-Inhalt: </string>
+    <string name="connection_test_successful">Verbindungstest erfolgreich. URL aktualisiert!\nAudio-Inhalt: %s.</string>
     <string name="lan_required">Keine LAN/WLAN-Verbindung für die UPnP/DLNA-Funktion gefunden!</string>
     <string name="radio_long_press">Ein langer Klick öffnet die Webseite des Senders</string>
     <string name="play_long_press">Ein langer Klick beendet die Wiedergabe</string>
@@ -59,7 +59,7 @@
     <string name="export_message">[.CSV] oder [.JSON] Export-Datei im auszuwählenden Ordner erzeugen</string>
     <string name="import_successful">Import erfolgreich!</string>
     <string name="import_failed">Fehler beim Importieren!</string>
-    <string name="export_done">Export-Datei erstellt:\ </string>
+    <string name="export_done">Export-Datei erstellt: %s</string>
     <string name="export_failed">Fehler beim Exportieren!</string>
     <string name="export_failed_not_created">Fehler beim Exportieren: Kann Datei nicht erstellen!</string>
     <string name="icon_search">Icon suchen</string>
@@ -73,7 +73,6 @@
     <string name="bitrate">[Bitte Bitrate auswählen]</string>
     <string name="no_radio_found">Kein Sender gefunden!</string>
     <string name="alarm_title">Wecker</string>
-    <string name="alarm_cancelled">Wecker abgebrochen!</string>
     <string name="alarm_not_available">Wecker nicht verfügbar, bitte später probieren&#8230;</string>
     <string name="no_radio_available">Kein ausgewählter Sender vorhanden, bitte spiele einen Sender!</string>
     <string name="alarm_radio">Wecker mit dem zuletzt gespielten Sender einrichten:</string>

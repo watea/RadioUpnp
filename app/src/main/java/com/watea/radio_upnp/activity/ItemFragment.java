@@ -341,7 +341,7 @@ public abstract class ItemFragment extends MainActivityFragment {
         if (actualUrl != null) {
           urlEditText.setText(actualUrl);
         }
-        tell(getResources().getString(R.string.connection_test_successful) + streamContent + ".");
+        tell(getString(R.string.connection_test_successful, streamContent));
       }
     }
   }

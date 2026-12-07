@@ -133,7 +133,7 @@ class ImportExportController {
           } else {
             Radios.write(snapshot, outputStream, type);
             mainActivity.runSafelyOnUiThread(() ->
-              mainActivity.tell(mainActivity.getString(R.string.export_done) + mainActivity.getString(R.string.app_name)));
+              mainActivity.tell(mainActivity.getString(R.string.export_done, mainActivity.getString(R.string.app_name))));
           }
         }
       } catch (JSONException | IOException exception) {

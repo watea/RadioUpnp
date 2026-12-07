@@ -28,6 +28,7 @@ import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.ComponentName;
 import android.content.Context;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -498,8 +499,10 @@ class PlayerController implements RadiosMainAdapter.CurrentRadioListenerSetter {
     // Copy to clipboard
     final ClipboardManager clipboard = (ClipboardManager) mainActivity.getSystemService(Context.CLIPBOARD_SERVICE);
     clipboard.setPrimaryClip(ClipData.newPlainText(mainActivity.getString(R.string.radio_information), string));
-    // Display a toast message to inform the user
-    mainActivity.tell(R.string.copied_to_clipboard);
+    // Android 13+ confirms the copy itself
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
+      mainActivity.tell(R.string.copied_to_clipboard);
+    }
   }
 
   private void setDefaultPlayImageButton() {

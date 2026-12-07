@@ -43,6 +43,7 @@ import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.annotation.RequiresApi;
 import androidx.appcompat.app.AlertDialog;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -172,8 +173,7 @@ class UpnpController {
     } else if (hasLocalNetworkPermission()) {
       alertDialog.show();
     } else {
-      mainActivity.tell(R.string.local_network_permission_required);
-      localNetworkPermissionLauncher.launch(Manifest.permission.ACCESS_LOCAL_NETWORK);
+      requestLocalNetworkPermission(R.string.local_network_permission_required);
     }
   }
 
@@ -197,9 +197,15 @@ class UpnpController {
     if (hasLocalNetworkPermission() || !NetworkProxy.isLocalHost(uri.getHost())) {
       return true;
     }
-    mainActivity.tell(R.string.local_network_permission_required_radio);
-    localNetworkPermissionLauncher.launch(Manifest.permission.ACCESS_LOCAL_NETWORK);
+    requestLocalNetworkPermission(R.string.local_network_permission_required_radio);
     return false;
+  }
+
+  @RequiresApi(Build.VERSION_CODES.CINNAMON_BUN)
+  private void requestLocalNetworkPermission(int message) {
+    mainActivity.showPermissionDialog(
+      message,
+      () -> localNetworkPermissionLauncher.launch(Manifest.permission.ACCESS_LOCAL_NETWORK));
   }
 
   private boolean hasLocalNetworkPermission() {
@@ -211,7 +217,7 @@ class UpnpController {
     if (device == null) {
       mainActivity.tell(R.string.no_dlna_selection);
     } else {
-      mainActivity.tell(mainActivity.getString(R.string.dlna_selection) + device.getDisplayString());
+      mainActivity.tell(mainActivity.getString(R.string.dlna_selection, device.getDisplayString()));
       final Radio radio = playerController.getCurrentRadio();
       if (radio != null) {
         playerController.startReading(radio);

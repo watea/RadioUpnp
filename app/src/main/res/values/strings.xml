@@ -26,7 +26,7 @@
     <string name="radio_search_1">Search with online radio database (max. 200 results):</string>
     <string name="radio_search_2" translatable="false">https://www.radio-browser.info/</string>
     <string name="radio_search_3">Please consider that <b>RadioUpnp</b> is not responsible for the contents; they may be outdated or invalid.</string>
-    <string name="dlna_selection">UPnP/DLNA device selection:\n</string>
+    <string name="dlna_selection">UPnP/DLNA device selection:\n%s</string>
     <string name="no_dlna_selection">No UPnP/DLNA device selected.</string>
     <string name="radio_name">RADIO NAME</string>
     <string name="searched_words">WORDS TO SEARCH</string>
@@ -47,7 +47,7 @@
     <string name="no_local_icon">No valid local icon found!</string>
     <string name="connection_test_failed">Connection test failed!</string>
     <string name="connection_test_aborted">No connection test: invalid Streaming URL!</string>
-    <string name="connection_test_successful">Connection test successful. URL may updated.\nAudio content: </string>
+    <string name="connection_test_successful">Connection test successful. URL may have been updated.\nAudio content: %s.</string>
     <string name="lan_required">No LAN/Wifi connection found for UPnP/DLNA function!</string>
     <string name="radio_long_press">Long press opens web site</string>
     <string name="play_long_press">Long press stops radio</string>
@@ -70,7 +70,7 @@
     <string name="export_message">[.CSV] or [.JSON] exports file in chosen directory</string>
     <string name="import_successful">Import successful!</string>
     <string name="import_failed">Import failure occurred!</string>
-    <string name="export_done">Export file created: </string>
+    <string name="export_done">Export file created: %s</string>
     <string name="export_failed">Export failed!</string>
     <string name="export_failed_not_created">Export failed; unable to create file!</string>
     <string name="icon_search">Search icon</string>
@@ -87,7 +87,6 @@
     <string name="bitrate">[Please select bitrate]</string>
     <string name="no_radio_found">No radio found!</string>
     <string name="alarm_title">Alarm</string>
-    <string name="alarm_cancelled">Alarm cancelled!</string>
     <string name="alarm_not_available">Alarm not available, please try later&#8230;</string>
     <string name="no_radio_available">No selected radio available, please play a radio!</string>
     <string name="alarm_radio">Alarm set on last played radio:</string>

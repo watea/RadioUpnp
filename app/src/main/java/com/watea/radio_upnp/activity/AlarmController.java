@@ -31,6 +31,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.ServiceConnection;
 import android.icu.text.DateFormatSymbols;
+import android.net.Uri;
 import android.os.Build;
 import android.os.IBinder;
 import android.provider.Settings;
@@ -153,8 +154,10 @@ class AlarmController {
     }
     final AlarmManager alarmManager = (AlarmManager) mainActivity.getSystemService(Context.ALARM_SERVICE);
     if ((Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) && (!alarmManager.canScheduleExactAlarms())) {
-      mainActivity.startActivity(new Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM));
-      mainActivity.showWarningOverlay(mainActivity.getString(R.string.alarm_not_allowed));
+      mainActivity.showPermissionDialog(
+        R.string.alarm_not_allowed,
+        () -> mainActivity.startActivity(
+          new Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, Uri.parse("package:" + mainActivity.getPackageName()))));
       return;
     }
     radio = alarmService.isStarted() ? alarmService.getRadio() : Radios.getInstance().getLastPlayedRadio(mainActivity);
@@ -181,8 +184,6 @@ class AlarmController {
     }
     if (isPossible) {
       timePicker.setOnTimeChangedListener(timePickerOnTimeChangedListener);
-    } else {
-      mainActivity.showWarningOverlay(mainActivity.getString(R.string.no_radio_available));
     }
     alertDialog.show();
   }
@@ -216,10 +217,9 @@ class AlarmController {
   private void cancelAlarm() {
     onOffButton.setChecked(false);
     if (alarmService == null) {
-      mainActivity.tell(R.string.alarm_not_available);
+      abort(R.string.alarm_not_available);
     } else {
       alarmService.cancelAlarm();
-      mainActivity.showWarningOverlay(mainActivity.getString(R.string.alarm_cancelled));
     }
   }
 
@@ -228,7 +228,7 @@ class AlarmController {
     assert radio != null;
     if (alarmService == null) {
       onOffButton.setChecked(false);
-      mainActivity.tell(R.string.alarm_not_available);
+      abort(R.string.alarm_not_available);
       return false;
     }
     // Commit keyboard entry; listener detached so that alarm is not set twice
@@ -240,8 +240,14 @@ class AlarmController {
     }
     onOffButton.setChecked(false);
     alarmService.cancelAlarm();
-    mainActivity.showWarningOverlay(mainActivity.getString(R.string.alarm_can_not_be_set));
+    abort(R.string.alarm_can_not_be_set);
     return false;
+  }
+
+  // Closes the dialog, which would hide the message
+  private void abort(int message) {
+    alertDialog.dismiss();
+    mainActivity.tell(message);
   }
 
   // Bit index is Calendar.DAY_OF_WEEK - 1

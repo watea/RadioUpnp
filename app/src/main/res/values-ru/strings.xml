@@ -16,7 +16,7 @@
     <string name="radio_no_playlist">Нет доступных плейлистов!</string>
     <string name="radio_search_1">Поиск в онлайн-базе радиостанций (максимум 200 результатов):</string>
     <string name="radio_search_3">Учтите, что <b>RadioUpnp</b> не несёт ответственности за содержимое; оно может быть устаревшим или недействительным.</string>
-    <string name="dlna_selection">Выбор устройства UPnP/DLNA:\n</string>
+    <string name="dlna_selection">Выбор устройства UPnP/DLNA:\n%s</string>
     <string name="no_dlna_selection">Не выбрано ни одного устройства UPnP/DLNA.</string>
     <string name="radio_name">НАЗВАНИЕ РАДИОСТАНЦИИ</string>
     <string name="searched_words">СЛОВА ДЛЯ ПОИСКА</string>
@@ -37,7 +37,7 @@
     <string name="no_local_icon">Этот формат изображений на данный момент не поддерживается приложением. Либо вы выбрали не тот файл!</string>
     <string name="connection_test_failed">Тест подключения выполнен с ошибкой!</string>
     <string name="connection_test_aborted">Тест подключения выполнен с ошибкой. Проверьте интернет-адрес потока!</string>
-    <string name="connection_test_successful">Тест подключения успешен. Интернет-адрес обновлён!\nАудиоконтент: </string>
+    <string name="connection_test_successful">Тест подключения успешен. Интернет-адрес обновлён!\nАудиоконтент: %s.</string>
     <string name="lan_required">Для использования функции UPnP/DLNA треубется LAN/Wi-Fi подключение!</string>
     <string name="radio_long_press">Долгое нажатие открывает интернет-адрес радиостанции</string>
     <string name="play_long_press">Долгое нажатие останавливает воспроизведение радио</string>
@@ -59,7 +59,7 @@
     <string name="export_message">Экспорт [.CSV] или [.JSON] в выбранную директорию</string>
     <string name="import_successful">Импорт успешен!</string>
     <string name="import_failed">Ошибка импорта!</string>
-    <string name="export_done">Файл экспорта создан: </string>
+    <string name="export_done">Файл экспорта создан: %s</string>
     <string name="export_failed">Экспорт не удался!</string>
     <string name="export_failed_not_created">Экспорт не удался. Не удалось создать файл!</string>
     <string name="icon_search">Поиск иконки</string>
@@ -73,7 +73,6 @@
     <string name="bitrate">[Пожалуйста, выберите битрейт]</string>
     <string name="no_radio_found">Радиостанции не найдены!</string>
     <string name="alarm_title">Будильник</string>
-    <string name="alarm_cancelled">Будильник выключен!</string>
     <string name="alarm_not_available">Будильник недоступен, пожалуйста, повторите позже&#8230;</string>
     <string name="no_radio_available">Нет выбранной радиостанции, пожалуйста, включите радио!</string>
     <string name="alarm_radio">Будильник установлен на последнюю прослушанную радиостанцию:</string>
