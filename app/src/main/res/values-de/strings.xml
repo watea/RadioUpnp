@@ -31,7 +31,6 @@
     <string name="icon_url_example">https://www.fritz.de/content/dam/rbb/rbb/logos/touch/fritz-152.png</string>
     <string name="radio_definition_error">Senderdefinition fehlerhaft!</string>
     <string name="device_no_device_yet">Bis jetzt kein Gerät gefunden.</string>
-    <string name="please_wait">Bitte warten&#8230;</string>
     <string name="live_streaming">Live-Streaming</string>
     <string name="no_icon_found">Icon-Suche unter der Icon-URL oder Webseiten-URL fehlgeschlagen!</string>
     <string name="no_local_icon">Kein gültiges lokales Icon gefunden!</string>
@@ -78,9 +77,15 @@
     <string name="alarm_radio">Wecker mit dem zuletzt gespielten Sender einrichten:</string>
     <string name="alarm_can_not_be_set">Android erlaubt nicht das Einrichten eines Weckers!</string>
     <string name="alarm_not_allowed">Bitte erlaube RadioUpnp das Einrichten von Wecker.</string>
-    <string name="sleep">Der Einschlaf-Timer wird durch einen <b>Doppelklick</b> auf die Wiedergabe/Pause-Taste aktiviert/abgebrochen:</string>
+    <string name="sleep">Dauer des Einschlaf-Timers; er wird auch durch einen <b>Doppelklick</b> auf die Wiedergabe/Pause-Taste aktiviert/abgebrochen:</string>
     <string name="sleep_set">%d Minuten Einschlaf-Timer aktiviert!</string>
     <string name="sleep_cancelled">Einschlaf-Timer abgebrochen!</string>
+    <string name="sleep_not_playing">Bitte zuerst einen Sender abspielen!</string>
+    <string name="action_start">Starten</string>
+    <string name="action_stop">Stoppen</string>
+    <string name="action_undo">Rückgängig</string>
+    <string name="radio_removed">%s entfernt</string>
+    <string name="device_search_hint">Suche läuft&#8230;\nPrüfen Sie, ob das Gerät eingeschaltet und mit demselben Netzwerk verbunden ist.</string>
     <string name="minutes">Minuten</string>
     <string name="remote">(REMOTE)</string>
     <string name="sleep_timer_title">Einschlafen</string>

@@ -36,6 +36,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.watea.radio_upnp.R;
 import com.watea.radio_upnp.adapter.RadiosModifyAdapter;
 import com.watea.radio_upnp.model.Radio;
+import com.watea.radio_upnp.model.Radios;
 
 public class ModifyFragment extends MainActivityFragment {
   private final RadiosModifyAdapter.Listener radiosModifyAdapterListener = new RadiosModifyAdapter.Listener() {
@@ -93,6 +94,11 @@ public class ModifyFragment extends MainActivityFragment {
       radiosRecyclerView,
       radiosModifyAdapterListener,
       (NestedScrollView) container.findViewById(R.id.content_frame).getParent(),
-      () -> getMainActivity().setToolbarExpanded(false));
+      () -> getMainActivity().setToolbarExpanded(false),
+      (radio, index) -> getMainActivity().tell(
+        getString(R.string.radio_removed, radio.getName()),
+        R.string.action_undo,
+        // List may have shrunk meanwhile
+        () -> Radios.getInstance().add(Math.min(index, Radios.getInstance().size()), radio)));
   }
 }

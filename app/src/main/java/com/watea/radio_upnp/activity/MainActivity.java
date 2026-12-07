@@ -316,6 +316,11 @@ public class MainActivity extends AppCompatActivity {
     tell(Snackbar.make(getWindow().getDecorView().getRootView(), message, Snackbar.LENGTH_LONG));
   }
 
+  void tell(@NonNull String message, int action, @NonNull Runnable onAction) {
+    tell(Snackbar.make(getWindow().getDecorView().getRootView(), message, Snackbar.LENGTH_LONG)
+      .setAction(action, view -> onAction.run()));
+  }
+
   @NonNull
   Fragment setFragment(@NonNull Class<? extends Fragment> fragmentClass) {
     final Fragment currentFragment = getCurrentFragment();

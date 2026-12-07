@@ -31,7 +31,6 @@
     <string name="icon_url_example">https://www.my_cloud.com/icons/my_icon.png</string>
     <string name="radio_definition_error">Некорректное описание радиостанции!</string>
     <string name="device_no_device_yet">Устройства пока не найдены.</string>
-    <string name="please_wait">Пожалуйста, подождите&#8230;</string>
     <string name="live_streaming">Прямой эфир</string>
     <string name="no_icon_found">Не удалось найти иконку по интернет-адресу иконки или интернет-адресу радиостанции!</string>
     <string name="no_local_icon">Этот формат изображений на данный момент не поддерживается приложением. Либо вы выбрали не тот файл!</string>
@@ -78,9 +77,15 @@
     <string name="alarm_radio">Будильник установлен на последнюю прослушанную радиостанцию:</string>
     <string name="alarm_can_not_be_set">Android не позволяет установить будильник!</string>
     <string name="alarm_not_allowed">Пожалуйста, разрешите будильник для RadioUpnp.</string>
-    <string name="sleep">Таймер сна устанавливается (или отменяется) <b>двойным нажатием</b> на значок управления воспроизведением (или паузы):</string>
+    <string name="sleep">Длительность таймера сна; его также можно установить (или отменить) <b>двойным нажатием</b> на значок воспроизведения/паузы:</string>
     <string name="sleep_set">Таймер сна на %d мин установлен!</string>
     <string name="sleep_cancelled">Таймер сна отменён!</string>
+    <string name="sleep_not_playing">Сначала включите радиостанцию!</string>
+    <string name="action_start">Запустить</string>
+    <string name="action_stop">Остановить</string>
+    <string name="action_undo">Отменить</string>
+    <string name="radio_removed">%s удалена</string>
+    <string name="device_search_hint">Идёт поиск&#8230;\nУбедитесь, что устройство включено и подключено к той же сети.</string>
     <string name="minutes">минут</string>
     <string name="remote">(ТРАНСЛЯЦИЯ)</string>
     <string name="sleep_timer_title">Сон</string>

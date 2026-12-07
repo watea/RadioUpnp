@@ -47,6 +47,10 @@ class SleepController {
   }
 
   void set(int minutes) {
+    // Restart: previous timer must not fire
+    if (scheduler != null) {
+      scheduler.shutdownNow();
+    }
     scheduler = Executors.newScheduledThreadPool(1);
     scheduler.schedule(
       () -> HANDLER.post(() -> {

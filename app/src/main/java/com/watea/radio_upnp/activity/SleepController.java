@@ -73,6 +73,8 @@ class SleepController {
       .setTitle(R.string.title_sleep)
       .setIcon(R.drawable.ic_hourglass_bottom_white_24dp)
       .setView(view)
+      .setPositiveButton(R.string.action_start, (dialogInterface, i) -> mainActivity.getPlayerController().setSleep(true))
+      .setNegativeButton(R.string.action_stop, (dialogInterface, i) -> mainActivity.getPlayerController().setSleep(false))
       // Restore checked item
       .setOnDismissListener(dialogInterface -> mainActivity.checkNavigationMenu())
       .create();
@@ -91,22 +93,42 @@ class SleepController {
     }
   }
 
-  // Cancels the timer if set, else sets it if playing
+  // Starting restarts a running timer; cancelling ignores a stopped one
+  void set(@NonNull MediaController mediaController, boolean isOn, boolean isPlaying) {
+    if (isOn) {
+      start(mediaController, isPlaying);
+    } else if (isSet(mediaController)) {
+      cancel(mediaController);
+    }
+  }
+
   void toggle(@NonNull MediaController mediaController, boolean isPlaying) {
-    final boolean isSleepSet = mediaController.getSessionExtras().getBoolean(mainActivity.getString(R.string.key_sleep_set), false);
-    if (!isSleepSet && !isPlaying) {
-      return;
-    }
-    final int sleep = getSleep();
-    final Bundle bundle = new Bundle();
-    bundle.putInt(mainActivity.getString(R.string.key_sleep), sleep);
-    final String action = isSleepSet ? RadioService.ACTION_SLEEP_CANCEL : RadioService.ACTION_SLEEP_SET;
-    mediaController.sendCustomCommand(new SessionCommand(action, Bundle.EMPTY), bundle); // Asynchronous
-    if (isSleepSet) {
-      mainActivity.tell(R.string.sleep_cancelled);
+    if (isSet(mediaController)) {
+      cancel(mediaController);
     } else {
-      mainActivity.tell(mainActivity.getString(R.string.sleep_set, sleep));
+      start(mediaController, isPlaying);
     }
+  }
+
+  private boolean isSet(@NonNull MediaController mediaController) {
+    return mediaController.getSessionExtras().getBoolean(mainActivity.getString(R.string.key_sleep_set), false);
+  }
+
+  private void start(@NonNull MediaController mediaController, boolean isPlaying) {
+    if (isPlaying) {
+      final int sleep = getSleep();
+      final Bundle bundle = new Bundle();
+      bundle.putInt(mainActivity.getString(R.string.key_sleep), sleep);
+      mediaController.sendCustomCommand(new SessionCommand(RadioService.ACTION_SLEEP_SET, Bundle.EMPTY), bundle); // Asynchronous
+      mainActivity.tell(mainActivity.getString(R.string.sleep_set, sleep));
+    } else {
+      mainActivity.tell(R.string.sleep_not_playing);
+    }
+  }
+
+  private void cancel(@NonNull MediaController mediaController) {
+    mediaController.sendCustomCommand(new SessionCommand(RadioService.ACTION_SLEEP_CANCEL, Bundle.EMPTY), Bundle.EMPTY); // Asynchronous
+    mainActivity.tell(R.string.sleep_cancelled);
   }
 
   private int getSleep() {

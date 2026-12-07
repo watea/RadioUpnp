@@ -41,20 +41,26 @@ import com.watea.radio_upnp.R;
 import com.watea.radio_upnp.model.Radio;
 import com.watea.radio_upnp.model.Radios;
 
+import java.util.function.ObjIntConsumer;
+
 public class RadiosModifyAdapter extends RadiosDisplayAdapter<RadiosModifyAdapter.ViewHolder> {
   @NonNull
   private final NestedScrollView nestedScrollView;
   @NonNull
   private final Runnable onMove;
+  @NonNull
+  private final ObjIntConsumer<Radio> onRemove;
 
   public RadiosModifyAdapter(
     @NonNull RecyclerView recyclerView,
     @NonNull Listener listener,
     @NonNull NestedScrollView nestedScrollView,
-    @NonNull Runnable onMove) {
+    @NonNull Runnable onMove,
+    @NonNull ObjIntConsumer<Radio> onRemove) {
     super(Radios::getInstance, R.layout.row_modify_radio, recyclerView, listener);
     this.nestedScrollView = nestedScrollView;
     this.onMove = onMove;
+    this.onRemove = onRemove;
     // RecyclerView shall be defined for Adapter
     new ItemTouchHelper(new RadioItemTouchHelperCallback()).attachToRecyclerView(recyclerView);
   }
@@ -124,7 +130,8 @@ public class RadiosModifyAdapter extends RadiosDisplayAdapter<RadiosModifyAdapte
 
     @Override
     public void onSwiped(@NonNull RecyclerView.ViewHolder viewHolder, int direction) {
-      ((Radios) getRadios()).remove(viewHolder.getAbsoluteAdapterPosition());
+      final int index = viewHolder.getAbsoluteAdapterPosition();
+      onRemove.accept(((Radios) getRadios()).remove(index), index);
     }
 
     @Override

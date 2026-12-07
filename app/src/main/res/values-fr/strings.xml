@@ -31,7 +31,6 @@
     <string name="icon_url_example">https://www.my_cloud.com/icons/my_icon.png</string>
     <string name="radio_definition_error">Définition de la radio mal formée!</string>
     <string name="device_no_device_yet">Aucun périphérique trouvé pour l\'instant.</string>
-    <string name="please_wait">Veuillez patienter&#8230;</string>
     <string name="live_streaming">Diffusion en direct</string>
     <string name="no_icon_found">La recherche d\'icône dans l\'URL de l\'icône ou l\'URL de la page web a échoué!</string>
     <string name="no_local_icon">Aucune icône locale valide trouvée!</string>
@@ -78,9 +77,15 @@
     <string name="alarm_radio">Alarme réglée sur la dernière radio jouée:</string>
     <string name="alarm_can_not_be_set">Android ne permet pas de régler une alarme!</string>
     <string name="alarm_not_allowed">Veuillez autoriser les alarmes pour RadioUpnp.</string>
-    <string name="sleep">La minuterie de veille se règle/s\'annule par un <b>double tap</b> sur l\'icône lecture/pause:</string>
+    <string name="sleep">Durée de la minuterie de veille ; elle se règle/s\'annule aussi par un <b>double tap</b> sur l\'icône lecture/pause:</string>
     <string name="sleep_set">Minuterie de veille réglée sur %d minutes!</string>
     <string name="sleep_cancelled">Veille annulée!</string>
+    <string name="sleep_not_playing">Lancez d\'abord une radio!</string>
+    <string name="action_start">Démarrer</string>
+    <string name="action_stop">Arrêter</string>
+    <string name="action_undo">Annuler</string>
+    <string name="radio_removed">%s supprimée</string>
+    <string name="device_search_hint">Recherche en cours&#8230;\nVérifiez que l\'appareil est allumé et connecté au même réseau.</string>
     <string name="minutes">minutes</string>
     <string name="remote">(DISTANT)</string>
     <string name="sleep_timer_title">Veille</string>

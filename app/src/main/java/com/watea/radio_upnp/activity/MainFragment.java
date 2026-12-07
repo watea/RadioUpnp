@@ -27,6 +27,7 @@ import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.Intent;
 import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.Drawable;
 import android.net.Uri;
 import android.os.Bundle;
 import android.view.Menu;
@@ -45,7 +46,6 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.watea.radio_upnp.BuildConfig;
 import com.watea.radio_upnp.R;
 import com.watea.radio_upnp.adapter.RadiosMainAdapter;
-import com.watea.radio_upnp.adapter.UiUtils;
 import com.watea.radio_upnp.cast.CastManager;
 import com.watea.radio_upnp.model.Radio;
 import com.watea.radio_upnp.model.Radios;
@@ -233,8 +233,11 @@ public class MainFragment extends MainActivityFragment {
   }
 
   private void setPreferredMenuItem() {
-    preferredMenuItem.setIcon(
-      UiUtils.getStarResource(Radios.isPreferred()));
+    // Dimmed when not filtering
+    final Drawable icon = preferredMenuItem.getIcon();
+    if (icon != null) {
+      icon.mutate().setAlpha(Radios.isPreferred() ? 255 : 128);
+    }
   }
 
   private static class VarColumnGridLayoutManager extends GridLayoutManager {

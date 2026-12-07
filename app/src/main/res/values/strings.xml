@@ -41,7 +41,6 @@
     <string name="icon_url_example">https://www.my_cloud.com/icons/my_icon.png</string>
     <string name="radio_definition_error">Radio definition not well formed!</string>
     <string name="device_no_device_yet">No device found yet.</string>
-    <string name="please_wait">Please wait&#8230;</string>
     <string name="live_streaming">Live streaming</string>
     <string name="no_icon_found">Icon search in Icon URL or Web page URL failed!</string>
     <string name="no_local_icon">No valid local icon found!</string>
@@ -92,9 +91,15 @@
     <string name="alarm_radio">Alarm set on last played radio:</string>
     <string name="alarm_can_not_be_set">Android does not allow to set an alarm!</string>
     <string name="alarm_not_allowed">Please allow alarm for RadioUpnp.</string>
-    <string name="sleep">Sleep timer set/cancelled with <b>double tap</b> on play/pause control icon:</string>
+    <string name="sleep">Sleep timer duration; also set/cancelled with <b>double tap</b> on play/pause control icon:</string>
     <string name="sleep_set">%d minutes sleep timer set!</string>
     <string name="sleep_cancelled">Sleep cancelled!</string>
+    <string name="sleep_not_playing">Play a radio first!</string>
+    <string name="action_start">Start</string>
+    <string name="action_stop">Stop</string>
+    <string name="action_undo">Undo</string>
+    <string name="radio_removed">%s removed</string>
+    <string name="device_search_hint">Searching&#8230;\nMake sure the device is on and connected to the same network.</string>
     <string name="minutes">minutes</string>
     <string name="remote">(REMOTE)</string>
     <string name="sleep_timer_title">Sleep</string>

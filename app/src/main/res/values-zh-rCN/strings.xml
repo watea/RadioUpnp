@@ -31,7 +31,6 @@
     <string name="icon_url_example">https://www.my_cloud.com/icons/my_icon.png</string>
     <string name="radio_definition_error">电台信息格式不正确！</string>
     <string name="device_no_device_yet">尚未发现设备。</string>
-    <string name="please_wait">请稍候&#8230;</string>
     <string name="live_streaming">直播流</string>
     <string name="no_icon_found">在图标地址或网页地址中搜索图标失败！</string>
     <string name="no_local_icon">未找到有效的本地图标！</string>
@@ -78,9 +77,15 @@
     <string name="alarm_radio">闹钟设为最后播放的电台：</string>
     <string name="alarm_can_not_be_set">Android 不允许设置闹钟！</string>
     <string name="alarm_not_allowed">请允许 RadioUpnp 使用闹钟。</string>
-    <string name="sleep">在播放/暂停控制图标上 <b>双击</b> 设置/取消睡眠定时器：</string>
+    <string name="sleep">睡眠定时器时长；也可在播放/暂停控制图标上 <b>双击</b> 设置/取消：</string>
     <string name="sleep_set">已设置 %d 分钟睡眠定时器！</string>
     <string name="sleep_cancelled">睡眠已取消！</string>
+    <string name="sleep_not_playing">请先播放电台！</string>
+    <string name="action_start">开始</string>
+    <string name="action_stop">停止</string>
+    <string name="action_undo">撤销</string>
+    <string name="radio_removed">已删除 %s</string>
+    <string name="device_search_hint">正在搜索&#8230;\n请确认设备已开启并连接到同一网络。</string>
     <string name="minutes">分钟</string>
     <string name="remote">（远程）</string>
     <string name="sleep_timer_title">睡眠</string>

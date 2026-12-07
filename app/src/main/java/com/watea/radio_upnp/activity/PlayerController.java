@@ -357,6 +357,14 @@ class PlayerController implements RadiosMainAdapter.CurrentRadioListenerSetter {
     }
   }
 
+  void setSleep(boolean isOn) {
+    if (mediaController == null) {
+      tellNotAvailableController();
+    } else {
+      sleepController.set(mediaController, isOn, isPlayButtonPause());
+    }
+  }
+
   @Nullable
   Radio getCurrentRadio() {
     if (mediaController == null) return null;
@@ -427,10 +435,14 @@ class PlayerController implements RadiosMainAdapter.CurrentRadioListenerSetter {
   private void onPlayDoubleClick() {
     if (mediaController == null) {
       tellNotAvailableController();
-      return;
+    } else {
+      sleepController.toggle(mediaController, isPlayButtonPause());
     }
-    // Tag pause = playing
-    sleepController.toggle(mediaController, TAG_ACTION_PAUSE == (Integer) playImageButton.getTag());
+  }
+
+  // Pause button shown = playing
+  private boolean isPlayButtonPause() {
+    return TAG_ACTION_PAUSE == (Integer) playImageButton.getTag();
   }
 
   private void updatePlayButton() {

@@ -224,6 +224,12 @@ public class Radios extends ArrayList<Radio> {
   }
 
   @Override
+  public void add(int index, Radio radio) {
+    super.add(index, radio);
+    tellListeners(true, true, listener -> listener.onAdd(radio));
+  }
+
+  @Override
   @NonNull
   public Radio remove(int index) {
     final Radio result = super.remove(index);
