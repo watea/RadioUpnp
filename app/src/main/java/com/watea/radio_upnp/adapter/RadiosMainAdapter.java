@@ -37,6 +37,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.watea.radio_upnp.R;
 import com.watea.radio_upnp.model.Radio;
+import com.watea.radio_upnp.model.Radios;
 
 import java.util.List;
 import java.util.function.BooleanSupplier;
@@ -81,6 +82,15 @@ public class RadiosMainAdapter extends RadiosDisplayAdapter<RadiosMainAdapter.Vi
     setRadios();
     onCountChange();
     notifyDataSetChanged();
+  }
+
+  @Override
+  void onRadioChange(@NonNull Radio radio) {
+    if (Radios.isPreferred() && (radio.isPreferred() == (indexOf(radio) == DEFAULT))) {
+      onRadiosReset();
+    } else {
+      super.onRadioChange(radio);
+    }
   }
 
   private void onCurrentRadioChange(@Nullable Radio radio) {

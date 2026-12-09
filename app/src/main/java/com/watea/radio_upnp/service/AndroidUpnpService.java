@@ -279,9 +279,9 @@ public class AndroidUpnpService extends android.app.Service {
           return;
         }
         // Submit the blocking HTTP fetch to the bounded executor and
-        // enforce a timeout via a second executor task to avoid hanging threads
+        // enforce a timeout via a second executor task to avoid hanging threads.
         // RejectedExecutionException can occur if the executor is shut down while
-        // an SSDP event is still being delivered (race between onDestroy and SsdpClient thread)
+        // an SSDP event is still being delivered (race between onDestroy and SsdpClient thread).
         final Future<Device> future;
         try {
           future = deviceExecutor.submit(() -> new Device(service));

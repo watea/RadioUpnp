@@ -42,10 +42,7 @@ abstract class RadiosDisplayAdapter<V extends RadiosDisplayAdapter<?>.ViewHolder
   private final Radios.Listener radiosListener = new Radios.Listener() {
     @Override
     public void onChange(@NonNull Radio radio) {
-      final int index = indexOf(radio);
-      if (index != DEFAULT) {
-        notifyItemChanged(index);
-      }
+      onRadioChange(radio);
     }
 
     @Override
@@ -102,6 +99,13 @@ abstract class RadiosDisplayAdapter<V extends RadiosDisplayAdapter<?>.ViewHolder
   }
 
   void onRadiosReset() {
+  }
+
+  void onRadioChange(@NonNull Radio radio) {
+    final int index = indexOf(radio);
+    if (index != DEFAULT) {
+      notifyItemChanged(index);
+    }
   }
 
   void onCountChange() {
