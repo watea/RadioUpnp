@@ -67,7 +67,7 @@ import com.watea.radio_upnp.model.Radios;
 import java.util.Calendar;
 
 public class AlarmService extends Service {
-  public static final int ALL_DAYS = 0x7F; // One bit per day, bit index is Calendar.DAY_OF_WEEK - 1
+  private static final int ALL_DAYS = 0x7F; // One bit per day, bit index is Calendar.DAY_OF_WEEK - 1
   private static final String LOG_TAG = AlarmService.class.getSimpleName();
   private static final Handler HANDLER = new Handler(Looper.getMainLooper());
   private static final int NOTIFICATION_ID = 10;

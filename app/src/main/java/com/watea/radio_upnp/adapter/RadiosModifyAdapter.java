@@ -89,7 +89,7 @@ public class RadiosModifyAdapter extends RadiosDisplayAdapter<RadiosModifyAdapte
     }
 
     @Override
-    protected void setView(@NonNull Radio radio) {
+    void setView(@NonNull Radio radio) {
       super.setView(radio);
       preferredImageButton.setImageResource(UiUtils.getStarResource(this.radio.isPreferred()));
     }

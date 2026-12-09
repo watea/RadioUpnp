@@ -39,7 +39,7 @@ public class OpenDonationFragment extends MainActivityFragment {
   private static final Uri PAYPAL_URI = Uri.parse("https://paypal.me/frwatea?country.x=FR&locale.x=fr_FR");
 
   @Override
-  protected int getLayout() {
+  int getLayout() {
     return R.layout.content_donation;
   }
 

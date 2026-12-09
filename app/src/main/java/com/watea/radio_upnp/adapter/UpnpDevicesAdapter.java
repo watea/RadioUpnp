@@ -151,7 +151,7 @@ public class UpnpDevicesAdapter extends RecyclerView.Adapter<UpnpDevicesAdapter.
     @Nullable
     private Device device;
 
-    protected ViewHolder(@NonNull View itemView) {
+    private ViewHolder(@NonNull View itemView) {
       super(itemView);
       textView = (TextView) itemView;
       textView.setOnClickListener(v -> {

@@ -171,12 +171,6 @@ public abstract class MainActivityFragment extends Fragment {
     }
   }
 
-  void flushKeyboard(@NonNull View focus) {
-    assert getActivity() != null;
-    ((InputMethodManager) getActivity().getSystemService(Context.INPUT_METHOD_SERVICE))
-      .hideSoftInputFromWindow(focus.getWindowToken(), 0);
-  }
-
   void protectedRunOnUiThread(@NonNull Runnable runnable) {
     final Activity activity = getActivity();
     if (activity != null) {
@@ -186,6 +180,12 @@ public abstract class MainActivityFragment extends Fragment {
         }
       });
     }
+  }
+
+  private void flushKeyboard(@NonNull View focus) {
+    assert getActivity() != null;
+    ((InputMethodManager) getActivity().getSystemService(Context.INPUT_METHOD_SERVICE))
+      .hideSoftInputFromWindow(focus.getWindowToken(), 0);
   }
 
   // Abstract class to handle web search

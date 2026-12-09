@@ -93,7 +93,7 @@ public class RadiosSearchAdapter extends RadiosAdapter<RadiosSearchAdapter.ViewH
     }
 
     @Override
-    protected void setView(@NonNull Radio radio) {
+    void setView(@NonNull Radio radio) {
       super.setView(radio);
       checkBox.setChecked(selectedRadios.contains(radio));
     }

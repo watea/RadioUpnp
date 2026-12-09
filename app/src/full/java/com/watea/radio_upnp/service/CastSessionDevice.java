@@ -109,7 +109,7 @@ public class CastSessionDevice extends RemoteSessionDevice {
   }
 
   @Override
-  public void pause() {
+  void pause() {
     super.pause();
     if (remoteMediaClient != null) {
       remoteMediaClient.pause();
@@ -117,7 +117,7 @@ public class CastSessionDevice extends RemoteSessionDevice {
   }
 
   @Override
-  public void stop() {
+  void stop() {
     super.stop();
     if (remoteMediaClient != null) {
       remoteMediaClient.stop();
@@ -125,7 +125,7 @@ public class CastSessionDevice extends RemoteSessionDevice {
   }
 
   @Override
-  public void release() {
+  void release() {
     super.release();
     castSession.removeCastListener(castListener);
     if (heartbeat != null) {

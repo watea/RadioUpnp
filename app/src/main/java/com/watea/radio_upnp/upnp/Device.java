@@ -306,7 +306,7 @@ public class Device extends Asset {
   }
 
   // Embedded device
-  public Device(@NonNull Device device) {
+  private Device(@NonNull Device device) {
     this.ssdpService = device.ssdpService;
     this.superDevice = device;
     this.location = device.location;
@@ -354,10 +354,6 @@ public class Device extends Asset {
     return (uUID != null) && uUID.equals(otherUUID);
   }
 
-  public boolean hasUUID(@NonNull Device device) {
-    return hasUUID(device.uUID);
-  }
-
   @NonNull
   public String getDeviceType() {
     return getTag(deviceType);
@@ -397,14 +393,6 @@ public class Device extends Asset {
   @NonNull
   Set<Service> getServices() {
     return services;
-  }
-
-  @Nullable
-  Service getService(@NonNull String serviceId) {
-    return services.stream()
-      .filter(service -> service.getServiceId().equals(serviceId))
-      .findAny()
-      .orElse(null);
   }
 
   @NonNull
@@ -547,5 +535,17 @@ public class Device extends Asset {
     uUID = (uUID == null) ? getUUID(ssdpService) : uUID;
     // Alive?
     isAlive = isAlive(ssdpService.getStatus());
+  }
+
+  private boolean hasUUID(@NonNull Device device) {
+    return hasUUID(device.uUID);
+  }
+
+  @Nullable
+  private Service getService(@NonNull String serviceId) {
+    return services.stream()
+      .filter(service -> service.getServiceId().equals(serviceId))
+      .findAny()
+      .orElse(null);
   }
 }

@@ -137,7 +137,7 @@ class CapturingAudioSink extends ForwardingAudioSink {
     }
   }
 
-  public interface Callback {
+  interface Callback {
     void onFormatChanged(int sampleRate, int channelCount, int bitsPerSample);
 
     void onPcmData(@NonNull byte[] data);

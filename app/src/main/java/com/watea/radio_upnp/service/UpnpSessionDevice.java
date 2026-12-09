@@ -173,18 +173,6 @@ class UpnpSessionDevice extends RemoteSessionDevice {
     return mime.startsWith(L16_MIME);
   }
 
-  @Override
-  public void pause() {
-    super.pause();
-    scheduleActionStop();
-  }
-
-  @Override
-  public void release() {
-    super.release();
-    scheduleActionStop();
-  }
-
   // No playback feedback from UPnP renderer: stream connection is the best evidence
   @Override
   public void onConnected(@NonNull String lockKey) {
@@ -197,6 +185,18 @@ class UpnpSessionDevice extends RemoteSessionDevice {
   @Override
   public void onPcmFormat(int sampleRate, int channelCount, int bitsPerSample) {
     launchPlay(sampleRate, channelCount, bitsPerSample);
+  }
+
+  @Override
+  void pause() {
+    super.pause();
+    scheduleActionStop();
+  }
+
+  @Override
+  void release() {
+    super.release();
+    scheduleActionStop();
   }
 
   @Override

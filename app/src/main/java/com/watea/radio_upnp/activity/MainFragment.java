@@ -120,7 +120,7 @@ public class MainFragment extends MainActivityFragment {
   }
 
   @Override
-  protected int getLayout() {
+  int getLayout() {
     return R.layout.content_main;
   }
 

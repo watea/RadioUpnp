@@ -65,10 +65,9 @@ public abstract class ItemFragment extends MainActivityFragment {
   EditText nameEditText;
   EditText urlEditText;
   EditText webPageEditText;
-  EditText iconEditText;
   UrlWatcher urlWatcher;
   UrlWatcher webPageWatcher;
-  UrlWatcher iconWatcher;
+  private UrlWatcher iconWatcher;
   private Button iconSearchButton;
   private ProgressBar iconSearchProgressBar;
   @Nullable
@@ -111,7 +110,7 @@ public abstract class ItemFragment extends MainActivityFragment {
   }
 
   @Override
-  protected int getLayout() {
+  int getLayout() {
     return R.layout.content_item;
   }
 
@@ -145,7 +144,7 @@ public abstract class ItemFragment extends MainActivityFragment {
   void onCreateView(@NonNull View view, @Nullable ViewGroup container) {
     nameEditText = view.findViewById(R.id.name_edit_text);
     urlEditText = view.findViewById(R.id.url_edit_text);
-    iconEditText = view.findViewById(R.id.icon_edit_text);
+    final EditText iconEditText = view.findViewById(R.id.icon_edit_text);
     webPageEditText = view.findViewById(R.id.web_page_edit_text);
     iconSearchButton = view.findViewById(R.id.icon_search_button);
     iconSearchProgressBar = view.findViewById(R.id.icon_search_progress_bar);

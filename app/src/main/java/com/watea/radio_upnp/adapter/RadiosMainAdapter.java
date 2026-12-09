@@ -120,7 +120,7 @@ public class RadiosMainAdapter extends RadiosDisplayAdapter<RadiosMainAdapter.Vi
     }
 
     @Override
-    protected void setView(@NonNull Radio radio) {
+    void setView(@NonNull Radio radio) {
       super.setView(radio);
       // Change background color for current radio
       final int radioBackgroundColor = (radio == currentRadio) ? backgroundColor : getDominantColor(this.radio.getIcon());

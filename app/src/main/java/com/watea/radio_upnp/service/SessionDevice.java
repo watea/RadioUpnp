@@ -347,7 +347,7 @@ public abstract class SessionDevice implements Player.Listener {
     }
   }
 
-  protected enum Mode {
+  enum Mode {
     LOCAL, PCM, MUTE
   }
 

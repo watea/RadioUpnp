@@ -109,36 +109,6 @@ class LocalSessionDevice extends SessionDevice {
   }
 
   @Override
-  public void play() {
-    restartExoPlayer();
-  }
-
-  @Override
-  public void pause() {
-    // While buffering, ExoPlayer pause keeps it from starting once ready
-    if (!isPlayingOrBuffering()) {
-      return;
-    }
-    if (!playOnAudioFocus) {
-      releaseAudioFocus();
-    }
-    onState(State.PAUSED);
-    super.pause();
-  }
-
-  @Override
-  public void stop() {
-    releaseAudioAndListeners();
-    super.stop();
-  }
-
-  @Override
-  public void release() {
-    releaseAudioAndListeners();
-    super.release();
-  }
-
-  @Override
   public void onPlaybackStateChanged(int playbackState) {
     Log.d(LOG_TAG, "onPlaybackStateChanged: state = " + playbackState);
     switch (playbackState) {
@@ -162,6 +132,36 @@ class LocalSessionDevice extends SessionDevice {
     if (exoPlayer.getPlaybackState() == ExoPlayer.STATE_READY) {
       onState(isPlaying ? State.PLAYING : State.PAUSED);
     }
+  }
+
+  @Override
+  void play() {
+    restartExoPlayer();
+  }
+
+  @Override
+  void pause() {
+    // While buffering, ExoPlayer pause keeps it from starting once ready
+    if (!isPlayingOrBuffering()) {
+      return;
+    }
+    if (!playOnAudioFocus) {
+      releaseAudioFocus();
+    }
+    onState(State.PAUSED);
+    super.pause();
+  }
+
+  @Override
+  void stop() {
+    releaseAudioAndListeners();
+    super.stop();
+  }
+
+  @Override
+  void release() {
+    releaseAudioAndListeners();
+    super.release();
   }
 
   @Override

@@ -365,7 +365,7 @@ public class StreamServer extends HttpServer {
   // Serves the radio logo as JPEG
   private class LogoHandler extends BaseStreamHandler {
     @Override
-    protected boolean accept(@NonNull String path) {
+    boolean accept(@NonNull String path) {
       return path.equals(LOGO_PATH);
     }
 
@@ -397,7 +397,7 @@ public class StreamServer extends HttpServer {
     private static final int PACER_POLL_TIMEOUT = 500; // ms
 
     @Override
-    protected boolean accept(@NonNull String path) {
+    boolean accept(@NonNull String path) {
       return path.endsWith(STREAM_SUFFIX_PCM);
     }
 
@@ -504,7 +504,7 @@ public class StreamServer extends HttpServer {
     private static final int PIPE_BUFFER_SIZE = 8192; // Matches default Java I/O buffer size
 
     @Override
-    protected boolean accept(@NonNull String path) {
+    boolean accept(@NonNull String path) {
       return !path.endsWith(STREAM_SUFFIX_PCM);
     }
 

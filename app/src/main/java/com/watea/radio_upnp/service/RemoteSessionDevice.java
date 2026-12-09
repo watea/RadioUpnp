@@ -81,7 +81,7 @@ abstract class RemoteSessionDevice extends SessionDevice implements StreamServer
   }
 
   @Override
-  public void launch() {
+  void launch() {
     final CapturingAudioSink.Callback capturingAudioSinkCallback = streamServer.launch(radio, this, lockKey);
     if (mode == Mode.PCM) {
       capturingAudioSink.setCallback(capturingAudioSinkCallback);
@@ -90,12 +90,12 @@ abstract class RemoteSessionDevice extends SessionDevice implements StreamServer
   }
 
   @Override
-  public void play() {
+  void play() {
     onPlayCallback.accept(radio);
   }
 
   @Override
-  public void pause() {
+  void pause() {
     onState(State.PAUSED);
     super.stop();
   }

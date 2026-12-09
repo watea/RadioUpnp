@@ -84,11 +84,6 @@ public abstract class SearchRootFragment extends MainActivityFragment {
     searchExecutor.shutdown();
   }
 
-  @Override
-  protected int getLayout() {
-    return R.layout.content_main;
-  }
-
   abstract void clearDialog();
 
   @NonNull
@@ -101,6 +96,11 @@ public abstract class SearchRootFragment extends MainActivityFragment {
   // Returns null if station is filtered out
   @Nullable
   abstract Radio toRadio(@NonNull JSONObject station) throws JSONException, MalformedURLException;
+
+  @Override
+  int getLayout() {
+    return R.layout.content_main;
+  }
 
   @Override
   @NonNull

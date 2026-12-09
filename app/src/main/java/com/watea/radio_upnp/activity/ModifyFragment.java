@@ -63,7 +63,7 @@ public class ModifyFragment extends MainActivityFragment {
   }
 
   @Override
-  protected int getLayout() {
+  int getLayout() {
     return R.layout.content_main;
   }
 

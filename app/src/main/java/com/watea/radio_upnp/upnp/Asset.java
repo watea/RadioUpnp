@@ -34,7 +34,7 @@ abstract class Asset {
   private boolean isOnError;
 
   @NonNull
-  protected static String getTag(@Nullable String tag) {
+  static String getTag(@Nullable String tag) {
     return (tag == null) ? "Unknown" : tag;
   }
 

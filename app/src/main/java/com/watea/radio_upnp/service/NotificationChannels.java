@@ -44,7 +44,7 @@ import com.watea.radio_upnp.R;
 import com.watea.radio_upnp.activity.MainActivity;
 
 class NotificationChannels {
-  static final int PLAYER_NOTIFICATION_ID = 9;
+  private static final int PLAYER_NOTIFICATION_ID = 9;
   private static final String LOG_TAG = NotificationChannels.class.getSimpleName();
   private static final int SLEEP_NOTIFICATION_ID = 42;
   private static final int REQUEST_CODE = 501;

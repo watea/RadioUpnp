@@ -37,7 +37,7 @@ import com.watea.radio_upnp.model.Radio;
 import java.util.List;
 import java.util.function.Supplier;
 
-public abstract class RadiosAdapter<V extends RadiosAdapter.ViewHolder>
+abstract class RadiosAdapter<V extends RadiosAdapter.ViewHolder>
   extends RecyclerView.Adapter<V> {
   static final int DEFAULT = -1;
   private static final float RADIO_ICON_HEIGHT_RATIO = 0.6f;
@@ -47,7 +47,7 @@ public abstract class RadiosAdapter<V extends RadiosAdapter.ViewHolder>
   @NonNull
   private List<Radio> radios;
 
-  protected RadiosAdapter(
+  RadiosAdapter(
     @NonNull Supplier<List<Radio>> radiosSupplier,
     int row,
     @NonNull RecyclerView recyclerView) {
@@ -86,13 +86,13 @@ public abstract class RadiosAdapter<V extends RadiosAdapter.ViewHolder>
     radios = radiosSupplier.get();
   }
 
-  protected abstract static class ViewHolder extends RecyclerView.ViewHolder {
+  abstract static class ViewHolder extends RecyclerView.ViewHolder {
     @NonNull
     final TextView radioTextView;
     @NonNull
     Radio radio = Radio.DUMMY_RADIO;
 
-    protected ViewHolder(@NonNull View itemView, int textViewId) {
+    ViewHolder(@NonNull View itemView, int textViewId) {
       super(itemView);
       radioTextView = itemView.findViewById(textViewId);
     }

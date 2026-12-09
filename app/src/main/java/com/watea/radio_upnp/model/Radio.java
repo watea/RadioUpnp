@@ -23,6 +23,7 @@
 
 package com.watea.radio_upnp.model;
 
+import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.res.Resources;
 import android.graphics.Bitmap;
@@ -47,6 +48,7 @@ import java.io.IOException;
 import java.net.MalformedURLException;
 import java.net.URL;
 
+@SuppressLint("StaticInitializerThreadConstraint")
 public class Radio {
   public static final String DEFAULT_MIME = "audio/mpeg";
   @NonNull
@@ -101,8 +103,29 @@ public class Radio {
   private volatile ConnectionSet connectionSet;
   private boolean isPreferred;
 
-  // icon and base64Icon are mutually exclusive, one at least not null
   public Radio(
+    @NonNull String name,
+    @NonNull Bitmap icon,
+    @NonNull URL url,
+    @Nullable URL webPageUrl) {
+    this(name, icon, null, url, webPageUrl);
+  }
+
+  public Radio(@NonNull JSONObject jSONObject, boolean isInit) throws JSONException, MalformedURLException {
+    this(
+      isInit ? jSONObject.getString(ID) : getNextId(),
+      jSONObject.getString(NAME),
+      null,
+      jSONObject.getString(ICON),
+      new URL(jSONObject.getString(URL)),
+      getURLFrom(jSONObject.getString(WEB_PAGE_URL)),
+      jSONObject.getString(MIME),
+      jSONObject.getInt(QUALITY),
+      jSONObject.getBoolean(IS_PREFERRED));
+  }
+
+  // icon and base64Icon are mutually exclusive, one at least not null
+  private Radio(
     @NonNull String id,
     @NonNull String name,
     @Nullable Bitmap icon,
@@ -125,7 +148,7 @@ public class Radio {
     lastId = Math.max(lastId, Integer.parseInt(this.id));
   }
 
-  public Radio(
+  private Radio(
     @NonNull String name,
     @Nullable Bitmap icon,
     @Nullable String base64Icon,
@@ -134,33 +157,12 @@ public class Radio {
     this(getNextId(), name, icon, base64Icon, url, webPageUrl, "", DEFAULT, false);
   }
 
-  public Radio(
+  private Radio(
     @NonNull String name,
     @NonNull String base64Icon,
     @NonNull URL url,
     @Nullable URL webPageUrl) {
     this(name, null, base64Icon, url, webPageUrl);
-  }
-
-  public Radio(
-    @NonNull String name,
-    @NonNull Bitmap icon,
-    @NonNull URL url,
-    @Nullable URL webPageUrl) {
-    this(name, icon, null, url, webPageUrl);
-  }
-
-  public Radio(@NonNull JSONObject jSONObject, boolean isInit) throws JSONException, MalformedURLException {
-    this(
-      isInit ? jSONObject.getString(ID) : getNextId(),
-      jSONObject.getString(NAME),
-      null,
-      jSONObject.getString(ICON),
-      new URL(jSONObject.getString(URL)),
-      getURLFrom(jSONObject.getString(WEB_PAGE_URL)),
-      jSONObject.getString(MIME),
-      jSONObject.getInt(QUALITY),
-      jSONObject.getBoolean(IS_PREFERRED));
   }
 
   @NonNull

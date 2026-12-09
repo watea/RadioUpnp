@@ -56,7 +56,7 @@ public class RadioService extends MediaLibraryService {
   public static final boolean KEY_PCM_MODE_DEFAULT = true;
   public static final String ACTION_SLEEP_SET = "ACTION_SLEEP_SET";
   public static final String ACTION_SLEEP_CANCEL = "ACTION_SLEEP_CANCEL";
-  public static final String ACTION_ALARM_PLAY = "ACTION_ALARM_PLAY";
+  static final String ACTION_ALARM_PLAY = "ACTION_ALARM_PLAY";
   private static final String LOG_TAG = RadioService.class.getSimpleName();
   private static final Handler HANDLER = new Handler(Looper.getMainLooper());
   private final ServiceConnection upnpConnection = new ServiceConnection() {
