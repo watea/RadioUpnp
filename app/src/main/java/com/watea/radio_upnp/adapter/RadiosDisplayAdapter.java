@@ -75,7 +75,12 @@ abstract class RadiosDisplayAdapter<V extends RadiosDisplayAdapter<?>.ViewHolder
 
     @Override
     public void onPreferredChange() {
-      RadiosDisplayAdapter.this.onPreferredChange();
+      RadiosDisplayAdapter.this.onRadiosReset();
+    }
+
+    @Override
+    public void onInitEnd() {
+      RadiosDisplayAdapter.this.onRadiosReset();
     }
   };
 
@@ -96,7 +101,7 @@ abstract class RadiosDisplayAdapter<V extends RadiosDisplayAdapter<?>.ViewHolder
     Radios.getInstance().removeListener(radiosListener);
   }
 
-  void onPreferredChange() {
+  void onRadiosReset() {
   }
 
   void onCountChange() {

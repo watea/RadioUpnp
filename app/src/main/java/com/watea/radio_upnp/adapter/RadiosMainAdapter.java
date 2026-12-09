@@ -77,7 +77,7 @@ public class RadiosMainAdapter extends RadiosDisplayAdapter<RadiosMainAdapter.Vi
 
   @SuppressLint("NotifyDataSetChanged")
   @Override
-  protected void onPreferredChange() {
+  void onRadiosReset() {
     setRadios();
     onCountChange();
     notifyDataSetChanged();
