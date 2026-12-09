@@ -23,7 +23,6 @@
 
 package com.watea.radio_upnp.adapter;
 
-import android.annotation.SuppressLint;
 import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.drawable.BitmapDrawable;
@@ -33,12 +32,14 @@ import android.view.ViewGroup;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.recyclerview.widget.DiffUtil;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.watea.radio_upnp.R;
 import com.watea.radio_upnp.model.Radio;
 import com.watea.radio_upnp.model.Radios;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.function.BooleanSupplier;
 import java.util.function.Consumer;
@@ -58,7 +59,7 @@ public class RadiosMainAdapter extends RadiosDisplayAdapter<RadiosMainAdapter.Vi
     @NonNull Listener listener,
     @NonNull CurrentRadioListenerSetter currentRadioListenerSetter,
     @NonNull BooleanSupplier isTileLayout) {
-    super(radiosSupplier, R.layout.row_radio, recyclerView, listener);
+    super(() -> new ArrayList<>(radiosSupplier.get()), R.layout.row_radio, recyclerView, listener);
     this.isTileLayout = isTileLayout;
     this.currentRadioListenerSetter = currentRadioListenerSetter;
     this.currentRadioListenerSetter.setListener(this::onCurrentRadioChange);
@@ -76,21 +77,47 @@ public class RadiosMainAdapter extends RadiosDisplayAdapter<RadiosMainAdapter.Vi
     currentRadioListenerSetter.setListener(null);
   }
 
-  @SuppressLint("NotifyDataSetChanged")
   @Override
-  void onRadiosReset() {
+  void onRadiosUpdate(@NonNull Runnable indexedUpdate) {
+    onRadiosUpdate();
+  }
+
+  @Override
+  void onRadiosUpdate() {
+    if (!Radios.isInit()) {
+      return;
+    }
+    final List<Radio> oldRadios = getRadios();
     setRadios();
+    final List<Radio> newRadios = getRadios();
+    DiffUtil.calculateDiff(new DiffUtil.Callback() {
+      @Override
+      public int getOldListSize() {
+        return oldRadios.size();
+      }
+
+      @Override
+      public int getNewListSize() {
+        return newRadios.size();
+      }
+
+      @Override
+      public boolean areItemsTheSame(int oldItemPosition, int newItemPosition) {
+        return oldRadios.get(oldItemPosition) == newRadios.get(newItemPosition);
+      }
+
+      @Override
+      public boolean areContentsTheSame(int oldItemPosition, int newItemPosition) {
+        return true;
+      }
+    }).dispatchUpdatesTo(this);
     onCountChange();
-    notifyDataSetChanged();
   }
 
   @Override
   void onRadioChange(@NonNull Radio radio) {
-    if (Radios.isPreferred() && (radio.isPreferred() == (indexOf(radio) == DEFAULT))) {
-      onRadiosReset();
-    } else {
-      super.onRadioChange(radio);
-    }
+    onRadiosUpdate();
+    super.onRadioChange(radio);
   }
 
   private void onCurrentRadioChange(@Nullable Radio radio) {

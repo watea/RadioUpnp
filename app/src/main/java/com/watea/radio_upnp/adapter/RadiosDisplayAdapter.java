@@ -47,37 +47,35 @@ abstract class RadiosDisplayAdapter<V extends RadiosDisplayAdapter<?>.ViewHolder
 
     @Override
     public void onAdd(@NonNull Radio radio) {
-      final int index = indexOf(radio);
-      if (index != DEFAULT) {
-        onCountChange();
-        notifyItemRangeInserted(index, 1);
-      }
+      onRadiosUpdate(() -> notifyInserted(radio));
     }
 
     @Override
     public void onRemove(int index) {
-      onCountChange();
-      notifyItemRemoved(index);
+      onRadiosUpdate(() -> {
+        onCountChange();
+        notifyItemRemoved(index);
+      });
     }
 
     @Override
     public void onMove(int from, int to) {
-      notifyItemMoved(from, to);
+      onRadiosUpdate(() -> notifyItemMoved(from, to));
     }
 
     @Override
     public void onAddAll(@NonNull Collection<? extends Radio> c) {
-      c.forEach(this::onAdd);
+      onRadiosUpdate(() -> c.forEach(RadiosDisplayAdapter.this::notifyInserted));
     }
 
     @Override
     public void onPreferredChange() {
-      RadiosDisplayAdapter.this.onRadiosReset();
+      onRadiosUpdate();
     }
 
     @Override
     public void onInitEnd() {
-      RadiosDisplayAdapter.this.onRadiosReset();
+      onRadiosUpdate();
     }
   };
 
@@ -98,7 +96,11 @@ abstract class RadiosDisplayAdapter<V extends RadiosDisplayAdapter<?>.ViewHolder
     Radios.getInstance().removeListener(radiosListener);
   }
 
-  void onRadiosReset() {
+  void onRadiosUpdate(@NonNull Runnable indexedUpdate) {
+    indexedUpdate.run();
+  }
+
+  void onRadiosUpdate() {
   }
 
   void onRadioChange(@NonNull Radio radio) {
@@ -110,6 +112,14 @@ abstract class RadiosDisplayAdapter<V extends RadiosDisplayAdapter<?>.ViewHolder
 
   void onCountChange() {
     listener.onCountChange(getRadios().isEmpty());
+  }
+
+  private void notifyInserted(@NonNull Radio radio) {
+    final int index = indexOf(radio);
+    if (index != DEFAULT) {
+      onCountChange();
+      notifyItemInserted(index);
+    }
   }
 
   public interface Listener {
