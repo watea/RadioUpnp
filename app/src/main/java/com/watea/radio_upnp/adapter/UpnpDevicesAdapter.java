@@ -137,7 +137,6 @@ public class UpnpDevicesAdapter extends RecyclerView.Adapter<UpnpDevicesAdapter.
   }
 
   public interface Listener {
-    // Called when the user picks (or unpicks) a device row in the dialog, not on every selection change
     void onDeviceChosen(@Nullable Device device);
   }
 

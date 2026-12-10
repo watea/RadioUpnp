@@ -103,7 +103,7 @@ public class RadiosModifyAdapter extends RadiosDisplayAdapter<RadiosModifyAdapte
     @Override
     public void clearView(@NonNull RecyclerView recyclerView, @NonNull RecyclerView.ViewHolder viewHolder) {
       super.clearView(recyclerView, viewHolder);
-      // Write once, after drag gesture is fully complete; swipe already wrote on remove
+      // Write once, after drag gesture is fully complete
       if (isMoved) {
         isMoved = false;
         ((Radios) getRadios()).write();

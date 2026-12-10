@@ -135,7 +135,7 @@ public class AlarmService extends Service {
     // Process may be started by the alarm alone
     Radios.setInstance(this, null);
     // Cancel own notification to handle the case where the Service was killed and
-    // restarted by the system; others belong to RadioService
+    // restarted by the system
     NotificationManagerCompat.from(this).cancel(NOTIFICATION_ID);
     // Create the (mandatory) notification channel
     channelId = NotificationChannels.create(this, LOG_TAG, R.string.alarm_service_notification_name, R.string.alarm_service_description, NotificationManager.IMPORTANCE_HIGH);

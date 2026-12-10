@@ -105,7 +105,6 @@ abstract class RemoteSessionDevice extends SessionDevice implements StreamServer
     return true;
   }
 
-  // Convenient return value for setPcmMime()
   @NonNull
   String onPcmMime(@NonNull String mime) {
     streamServer.onPcmMime(mime, lockKey);

@@ -157,8 +157,7 @@ public class RadioURL {
     return getActualOkHttpResponse(userAgent, Collections.emptyMap());
   }
 
-  // OkHttpClient follows redirects automatically (RFC 7231 compliant).
-  // Icy-Metadata is not added here; pass it via requestProperties only when streaming (Passthrough mode).
+  // OkHttpClient follows redirects automatically (RFC 7231 compliant)
   @NonNull
   public Response getActualOkHttpResponse(@NonNull String userAgent, @NonNull Map<String, String> requestProperties) throws IOException {
     if (uRL == null) {

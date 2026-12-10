@@ -84,7 +84,6 @@ public class Radios extends ArrayList<Radio> {
     return radios;
   }
 
-  // Same file as MainActivity.getPreferences()
   @NonNull
   public static SharedPreferences getAppPreferences(@NonNull Context context) {
     return context.getSharedPreferences("activity.MainActivity", Context.MODE_PRIVATE);
@@ -214,7 +213,6 @@ public class Radios extends ArrayList<Radio> {
       return false;
     }
     set(from, set(to, get(from)));
-    // No write here: caller is responsible for triggering write after drag ends
     return tellListeners(true, false, listener -> listener.onMove(from, to));
   }
 

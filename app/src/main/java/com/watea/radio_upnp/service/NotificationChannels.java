@@ -60,7 +60,7 @@ class NotificationChannels {
     this.context = context;
     notificationManager = NotificationManagerCompat.from(context);
     // Cancel own notifications to handle the case where the Service was killed and
-    // restarted by the system; others belong to AlarmService
+    // restarted by the system
     notificationManager.cancel(PLAYER_NOTIFICATION_ID);
     notificationManager.cancel(SLEEP_NOTIFICATION_ID);
     // Create the (mandatory) silent notification channel; tag kept as is, so that channel id is unchanged
@@ -72,7 +72,7 @@ class NotificationChannels {
       REQUEST_CODE,
       new Intent(context, MainActivity.class).setFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP),
       PendingIntent.FLAG_CANCEL_CURRENT | PendingIntent.FLAG_IMMUTABLE);
-    // Title: radio name (with remote suffix), text: stream information, see Radio.getMediaMetadataBuilder
+    // Title: radio name (with remote suffix), text: stream information
     final DefaultMediaNotificationProvider provider = new DefaultMediaNotificationProvider.Builder(context)
       .setNotificationId(PLAYER_NOTIFICATION_ID)
       .setChannelId(channelId)

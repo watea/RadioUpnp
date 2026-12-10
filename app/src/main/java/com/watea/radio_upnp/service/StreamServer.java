@@ -97,9 +97,7 @@ public class StreamServer extends HttpServer {
     this.streamContext = null;
   }
 
-  // Must be called early before any session is started.
-  // Returns the CapturingAudioSink.Callback to wire directly to that session's own
-  // CapturingAudioSink — each session's sink talks only to its own StreamContext.
+  // Must be called early before any session is started
   @NonNull
   CapturingAudioSink.Callback launch(@NonNull Radio radio, @NonNull Listener listener, @NonNull String lockKey) {
     Log.d(LOG_TAG, "launch: " + lockKey);

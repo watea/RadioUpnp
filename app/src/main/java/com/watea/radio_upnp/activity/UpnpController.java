@@ -137,7 +137,6 @@ class UpnpController {
           upnpService.search();
         }
       });
-    // Also required by Cast: receivers fetch the stream from the local server
     if (!hasLocalNetworkPermission()) {
       localNetworkPermissionLauncher.launch(Manifest.permission.ACCESS_LOCAL_NETWORK);
     }

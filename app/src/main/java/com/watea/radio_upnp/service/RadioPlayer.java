@@ -302,7 +302,6 @@ public class RadioPlayer extends SimpleBasePlayer {
         COMMAND_SEEK_TO_PREVIOUS_MEDIA_ITEM,
         COMMAND_GET_CURRENT_MEDIA_ITEM,
         COMMAND_GET_METADATA);
-    // No play/pause while buffering, as in app UI
     if (sessionDeviceState != SessionDevice.State.BUFFERING) {
       builder.add(COMMAND_PLAY_PAUSE);
     }

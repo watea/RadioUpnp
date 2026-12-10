@@ -44,7 +44,7 @@ import com.watea.radio_upnp.R;
 import com.watea.radio_upnp.model.Radios;
 import com.watea.radio_upnp.service.RadioService;
 
-// Sleep timer UI: duration dialog and set/cancel toggle; the timer runs in RadioService
+// Sleep timer UI: duration dialog and set/cancel toggle
 class SleepController {
   private static final int SLEEP_MIN = 5;
   private static final int SLEEP_MAX = 90;
@@ -78,7 +78,6 @@ class SleepController {
       // Restore checked item
       .setOnDismissListener(dialogInterface -> mainActivity.checkNavigationMenu())
       .create();
-    // Duration dialog shown whatever the answer: only the notification needs the permission
     notificationPermissionLauncher = mainActivity.registerForActivityResult(
       new ActivityResultContracts.RequestPermission(),
       isGranted -> alertDialog.show());

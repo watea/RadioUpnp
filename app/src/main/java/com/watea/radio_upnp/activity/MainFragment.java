@@ -197,7 +197,6 @@ public class MainFragment extends MainActivityFragment {
         }
       }
     });
-    // Cast item - only visible in "full" flavor
     final MenuItem castItem = menu.findItem(R.id.action_cast);
     if (castItem != null) {
       if (BuildConfig.HAS_CAST) {

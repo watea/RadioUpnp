@@ -315,7 +315,6 @@ public class RadioService extends MediaLibraryService {
   public void onCreate() {
     super.onCreate();
     Log.d(LOG_TAG, "onCreate");
-    // Off the main thread: reads system CA certificates from disk
     new Thread(SessionDevice::warmUpHttpDataSourceFactory).start();
     // Create RadioPlayer and MediaLibrarySession
     radioPlayer = new RadioPlayer(radioPlayerCommands, getString(R.string.remote));

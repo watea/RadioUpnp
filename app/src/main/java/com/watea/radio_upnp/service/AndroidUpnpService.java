@@ -143,7 +143,6 @@ public class AndroidUpnpService extends android.app.Service {
     return binder;
   }
 
-  // LAN changes (Wi-Fi A -> B, Wi-Fi -> Ethernet) are handled by SsdpClient.start()
   private void updateSsdp() {
     final NetworkInterface lanNetworkInterface = networkProxy.getLanNetworkInterface();
     if (lanNetworkInterface == null) {

@@ -160,7 +160,6 @@ class PlayerController implements RadiosMainAdapter.CurrentRadioListenerSetter {
     // Manage dynamic data
     @Override
     public void onMediaMetadataChanged(@NonNull MediaMetadata mediaMetadata) {
-      // Use display title metadata (ICY info only, not radio name)
       final CharSequence displayTitle = mediaMetadata.displayTitle;
       playedRadioInformationTextView.setText((displayTitle == null) ? "" : displayTitle);
       if ((displayTitle != null) && !displayTitle.toString().isEmpty()) {

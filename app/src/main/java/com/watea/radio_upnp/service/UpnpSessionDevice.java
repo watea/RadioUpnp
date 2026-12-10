@@ -207,7 +207,6 @@ class UpnpSessionDevice extends RemoteSessionDevice {
 
   @Override
   boolean prepare() {
-    // super.prepare() blocks until the upstream HTTP connection is established
     if (super.prepare()) {
       scheduleActionGetProtocolInfo();
       scheduleActionPrepareForConnection();
@@ -462,7 +461,7 @@ class UpnpSessionDevice extends RemoteSessionDevice {
       Log.d(LOG_TAG, "resolvePcmFormat: no PCM format declared in Sink, WAV as best effort");
       return onPcmMime(PCM_MIME);
     }
-    // audio/L16 is 16-bit by definition; toBigEndian16() also assumes it
+    // audio/L16 is 16-bit by definition
     if (bitsPerSample != L16_BITS_PER_SAMPLE) {
       Log.d(LOG_TAG, "resolvePcmFormat: audio/L16 not possible with " + bitsPerSample + "-bit PCM, WAV as best effort");
       return onPcmMime(PCM_MIME);

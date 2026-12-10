@@ -130,7 +130,6 @@ public class MainActivity extends AppCompatActivity {
   @SuppressLint({"InflateParams", "NonConstantResourceId"})
   protected void onCreate(Bundle savedInstanceState) {
     Log.d(LOG_TAG, "onCreate");
-    // Must be before super.onCreate: fragment restoration calls Radios.getInstance()
     Radios.setInstance(this, getLoadingAlertDialog());
     super.onCreate(savedInstanceState);
     // Settings
@@ -254,7 +253,6 @@ public class MainActivity extends AppCompatActivity {
   @Override
   protected void onStart() {
     super.onStart();
-    // Finalize donations whose payment completed while app was not listening
     DonationFragment.consumePendingPurchases(this);
     // Bind to UPnP service
     upnpController.onActivityStart();
