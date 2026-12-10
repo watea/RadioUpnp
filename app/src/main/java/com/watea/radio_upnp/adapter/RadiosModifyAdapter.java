@@ -23,11 +23,8 @@
 
 package com.watea.radio_upnp.adapter;
 
-import android.content.Context;
 import android.graphics.Canvas;
-import android.hardware.display.DisplayManager;
-import android.util.DisplayMetrics;
-import android.view.Display;
+import android.graphics.Rect;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageButton;
@@ -63,13 +60,6 @@ public class RadiosModifyAdapter extends RadiosDisplayAdapter<RadiosModifyAdapte
     this.onRemove = onRemove;
     // RecyclerView shall be defined for Adapter
     new ItemTouchHelper(new RadioItemTouchHelperCallback()).attachToRecyclerView(recyclerView);
-  }
-
-  @NonNull
-  private static DisplayMetrics getDisplayMetrics(@NonNull Context context) {
-    final DisplayManager displayManager = (DisplayManager) context.getSystemService(Context.DISPLAY_SERVICE);
-    final Display defaultDisplay = displayManager.getDisplay(Display.DEFAULT_DISPLAY);
-    return context.createDisplayContext(defaultDisplay).getResources().getDisplayMetrics();
   }
 
   @Override
@@ -144,21 +134,18 @@ public class RadiosModifyAdapter extends RadiosDisplayAdapter<RadiosModifyAdapte
       int actionState,
       boolean isCurrentlyActive) {
       super.onChildDraw(c, recyclerView, viewHolder, dX, dY, actionState, isCurrentlyActive);
-      // Scroll up or down.
-      // Caution: algorithm is dedicated to this specific layout.
       if (actionState == ItemTouchHelper.ACTION_STATE_DRAG) {
-        final int screenHeight = getDisplayMetrics(recyclerView.getContext()).heightPixels;
+        final Rect visible = new Rect();
+        nestedScrollView.getGlobalVisibleRect(visible);
         final View itemView = viewHolder.itemView;
         final int[] location = new int[2];
-        itemView.getLocationOnScreen(location);
-        final int itemTop = itemView.getTop();
-        final int itemAbsoluteLocation = location[1];
-        final int threshold = screenHeight / 6;
-        final int dy = threshold / 10;
-        if ((Integer.min(itemTop, itemAbsoluteLocation) < threshold) && (dY < 0)) {
-          nestedScrollView.smoothScrollBy(0, -dy);
-        } else if ((itemAbsoluteLocation > screenHeight - threshold) && (dY > 0)) {
-          nestedScrollView.smoothScrollBy(0, dy);
+        itemView.getLocationInWindow(location);
+        final int itemHeight = itemView.getHeight();
+        final int step = itemHeight / 6;
+        if ((dY < 0) && (location[1] < visible.top + itemHeight)) {
+          nestedScrollView.smoothScrollBy(0, -step);
+        } else if ((dY > 0) && (location[1] + itemHeight > visible.bottom - nestedScrollView.getPaddingBottom() - itemHeight)) {
+          nestedScrollView.smoothScrollBy(0, step);
         }
       }
     }
