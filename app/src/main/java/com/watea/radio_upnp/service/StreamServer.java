@@ -195,7 +195,7 @@ public class StreamServer extends HttpServer {
       final boolean isGet = "GET".equals(method);
       if (streamContext.hasLockKey(incomingLockKey) && (isHead || isGet) && accept(request.getPath())) {
         Log.d(LOG_TAG, className + ": handle valid");
-        handleStream(response, isHead, streamContext);
+        handleStream(request, response, isHead, streamContext);
       }
       Log.d(LOG_TAG, className + ": handle exit - " + method + " - " + incomingLockKey);
     }
@@ -204,6 +204,7 @@ public class StreamServer extends HttpServer {
     abstract boolean accept(@NonNull String path);
 
     abstract void handleStream(
+      @NonNull HttpServer.Request request,
       @NonNull HttpServer.Response response,
       boolean isHead,
       @NonNull StreamContext streamContext) throws IOException;
@@ -369,6 +370,7 @@ public class StreamServer extends HttpServer {
 
     @Override
     void handleStream(
+      @NonNull HttpServer.Request request,
       @NonNull HttpServer.Response response,
       boolean isHead,
       @NonNull StreamContext streamContext) throws IOException {
@@ -401,12 +403,15 @@ public class StreamServer extends HttpServer {
 
     @Override
     void handleStream(
+      @NonNull HttpServer.Request request,
       @NonNull HttpServer.Response response,
       boolean isHead,
       @NonNull StreamContext streamContext) throws IOException {
       // HEAD
       response.addHeader(Response.CONTENT_LENGTH, String.valueOf(Long.MAX_VALUE)); // Fake length for streaming PCM
-      response.addHeader("Accept-Ranges", "none");
+      if (request.getHeader("Range") != null) {
+        response.addHeader("Accept-Ranges", "none");
+      }
       sendDlnaResponse(response, streamContext.getPcmMime(), streamContext);
       if (isHead) {
         return;
@@ -508,6 +513,7 @@ public class StreamServer extends HttpServer {
 
     @Override
     void handleStream(
+      @NonNull HttpServer.Request request,
       @NonNull HttpServer.Response response,
       boolean isHead,
       @NonNull StreamContext streamContext) throws IOException {
