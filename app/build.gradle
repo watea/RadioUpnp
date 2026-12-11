@@ -10,8 +10,8 @@ android {
         applicationId = 'com.watea.radio_upnp'
         minSdk = 26
         targetSdk = 37
-        versionCode = 302037
-        versionName = '3.02.037'
+        versionCode = 302038
+        versionName = '3.02.038'
     }
 
     buildTypes {
@@ -80,5 +80,5 @@ dependencies {
     // okhttp
     implementation 'com.squareup.okhttp3:okhttp:5.5.1'
     // Billing
-    fullImplementation 'com.android.billingclient:billing:9.1.0'
+    fullImplementation 'com.android.billingclient:billing:9.2.1'
 }
