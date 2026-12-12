@@ -19,7 +19,9 @@
     <string name="dlna_selection">Sélection du périphérique UPnP/DLNA:\n%s</string>
     <string name="no_dlna_selection">Aucun périphérique UPnP/DLNA sélectionné.</string>
     <string name="radio_name">NOM DE LA RADIO</string>
-    <string name="searched_words">MOTS À RECHERCHER</string>
+    <string name="searched_word_1">MOT PRINCIPAL</string>
+    <string name="searched_word_2">FILTRE</string>
+    <string name="and">ET</string>
     <string name="radio_service_notification_name">Affichage et contrôle de la radio</string>
     <string name="alarm_service_notification_name">Alarme</string>
     <string name="optional"><b>Facultatif:</b></string>

@@ -19,7 +19,9 @@
     <string name="dlna_selection">UPnP/DLNA 设备选择：\n%s</string>
     <string name="no_dlna_selection">未选择 UPnP/DLNA 设备。</string>
     <string name="radio_name">电台名称</string>
-    <string name="searched_words">搜索关键词</string>
+    <string name="searched_word_1">主关键词</string>
+    <string name="searched_word_2">筛选词</string>
+    <string name="and">且</string>
     <string name="radio_service_notification_name">电台显示与控制</string>
     <string name="alarm_service_notification_name">闹钟</string>
     <string name="optional"><b>可选：</b></string>

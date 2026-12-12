@@ -42,13 +42,31 @@
             android:visibility="gone">
 
             <EditText
-                android:id="@+id/name_edit_text"
+                android:id="@+id/word1_edit_text"
                 android:layout_width="300dp"
                 android:layout_height="wrap_content"
-                android:hint="@string/searched_words"
+                android:layout_gravity="center_horizontal"
+                android:hint="@string/searched_word_1"
                 android:importantForAutofill="no"
-                android:inputType="textCapCharacters"
-                android:textSize="30sp" />
+                android:inputType="textCapCharacters|textNoSuggestions"
+                android:textSize="22sp" />
+
+            <TextView
+                android:layout_width="300dp"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:gravity="center_horizontal"
+                android:text="@string/and" />
+
+            <EditText
+                android:id="@+id/word2_edit_text"
+                android:layout_width="300dp"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:hint="@string/searched_word_2"
+                android:importantForAutofill="no"
+                android:inputType="textCapCharacters|textNoSuggestions"
+                android:textSize="22sp" />
 
             <Spinner
                 android:id="@+id/country_spinner"

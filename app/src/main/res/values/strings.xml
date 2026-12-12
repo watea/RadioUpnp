@@ -29,7 +29,9 @@
     <string name="dlna_selection">UPnP/DLNA device selection:\n%s</string>
     <string name="no_dlna_selection">No UPnP/DLNA device selected.</string>
     <string name="radio_name">RADIO NAME</string>
-    <string name="searched_words">WORDS TO SEARCH</string>
+    <string name="searched_word_1">MAIN WORD</string>
+    <string name="searched_word_2">FILTER</string>
+    <string name="and">AND</string>
     <string name="radio_service_notification_name">Radio display and control</string>
     <string name="alarm_service_notification_name">Alarm</string>
     <string name="optional"><b>Optional:</b></string>

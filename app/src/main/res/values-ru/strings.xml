@@ -19,7 +19,9 @@
     <string name="dlna_selection">Выбор устройства UPnP/DLNA:\n%s</string>
     <string name="no_dlna_selection">Не выбрано ни одного устройства UPnP/DLNA.</string>
     <string name="radio_name">НАЗВАНИЕ РАДИОСТАНЦИИ</string>
-    <string name="searched_words">СЛОВА ДЛЯ ПОИСКА</string>
+    <string name="searched_word_1">ГЛАВНОЕ СЛОВО</string>
+    <string name="searched_word_2">ФИЛЬТР</string>
+    <string name="and">И</string>
     <string name="radio_service_notification_name">Экран радио и управление</string>
     <string name="alarm_service_notification_name">Будильник</string>
     <string name="optional"><b>Необязательно:</b></string>
