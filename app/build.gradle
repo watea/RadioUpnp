@@ -10,8 +10,8 @@ android {
         applicationId = 'com.watea.radio_upnp'
         minSdk = 26
         targetSdk = 37
-        versionCode = 302038
-        versionName = '3.02.038'
+        versionCode = 302039
+        versionName = '3.02.039'
     }
 
     buildTypes {
