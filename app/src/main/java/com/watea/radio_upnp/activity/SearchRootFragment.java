@@ -137,6 +137,11 @@ public abstract class SearchRootFragment extends MainActivityFragment {
     progressBar = searchView.findViewById(R.id.progressBar);
     linearLayout = searchView.findViewById(R.id.linearLayout);
     radiosSearchAdapter = new RadiosSearchAdapter(radiosRecyclerView);
+    radiosSearchAdapter.setSelectionListener(() -> {
+      if (getActivity() != null) {
+        getActivity().invalidateOptionsMenu();
+      }
+    });
     searchAlertDialog = searchAlertDialogBuilder
       .setView(searchView)
       .setPositiveButton(R.string.action_go, (dialogInterface, i) -> search())
@@ -150,6 +155,9 @@ public abstract class SearchRootFragment extends MainActivityFragment {
 
   void onCreateMenu(@NonNull Menu menu, @NonNull MenuInflater menuInflater) {
     menuInflater.inflate(R.menu.menu_search, menu);
+    // "OK" only makes sense once something is checked
+    menu.findItem(R.id.action_all).setVisible(radiosSearchAdapter.hasRadios());
+    menu.findItem(R.id.action_done).setVisible(!radiosSearchAdapter.getSelectedRadios().isEmpty());
   }
 
   boolean onMenuItemSelected(@NonNull MenuItem item) {

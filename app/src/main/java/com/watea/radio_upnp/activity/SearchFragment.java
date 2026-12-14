@@ -26,7 +26,6 @@ package com.watea.radio_upnp.activity;
 import android.annotation.SuppressLint;
 import android.content.Context;
 import android.graphics.Bitmap;
-import android.text.InputFilter;
 import android.util.Log;
 import android.view.View;
 import android.view.ViewGroup;
@@ -71,16 +70,6 @@ public class SearchFragment extends SearchRootFragment {
   private static final int MAX_RADIOS = 200;
   private static final int MAX_AND_RADIOS = 1000;
   private static final int MAX_TAGS = 200;
-  private static final InputFilter NO_SPACE_INPUT_FILTER = (source, start, end, dest, dstart, dend) -> {
-    final StringBuilder stringBuilder = new StringBuilder();
-    for (int i = start; i < end; i++) {
-      final char c = source.charAt(i);
-      if (!Character.isWhitespace(c)) {
-        stringBuilder.append(c);
-      }
-    }
-    return (stringBuilder.length() == end - start) ? null : stringBuilder;
-  };
   private final List<String> countries = new ArrayList<>();
   private final List<String> radioTags = new ArrayList<>();
   private final List<String> bitrates = new ArrayList<>();
@@ -132,9 +121,6 @@ public class SearchFragment extends SearchRootFragment {
     bitrateSpinner = searchView.findViewById(R.id.rate_spinner);
     word1EditText = searchView.findViewById(R.id.word1_edit_text);
     word2EditText = searchView.findViewById(R.id.word2_edit_text);
-    for (final EditText editText : List.of(word1EditText, word2EditText)) {
-      editText.setFilters(new InputFilter[]{NO_SPACE_INPUT_FILTER});
-    }
   }
 
   @Override

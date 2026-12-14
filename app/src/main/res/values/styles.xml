@@ -9,7 +9,7 @@
         <item name="alertDialogTheme">@style/AlertDialogTheme</item>
         <item name="android:textColorHighlight">@color/warm_amber</item>
         <item name="android:textColorPrimaryDisableOnly">@color/warm_amber</item>
-        <item name="android:textColorHint">@color/warm_amber</item>
+        <item name="android:textColorHint">@color/hint_text</item>
         <item name="android:listDivider">@color/warm_amber</item>
         <item name="mediaRouteTheme">@style/MediaRouterTheme</item>
     </style>

@@ -29,6 +29,7 @@ import android.view.ViewGroup;
 import android.widget.CheckBox;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.watea.radio_upnp.R;
@@ -41,6 +42,8 @@ import java.util.Set;
 
 public class RadiosSearchAdapter extends RadiosAdapter<RadiosSearchAdapter.ViewHolder> {
   private final Set<Radio> selectedRadios = new HashSet<>();
+  @Nullable
+  private Runnable selectionListener;
 
   public RadiosSearchAdapter(@NonNull RecyclerView recyclerView) {
     super(ArrayList::new, R.layout.row_search_radio, recyclerView);
@@ -50,6 +53,10 @@ public class RadiosSearchAdapter extends RadiosAdapter<RadiosSearchAdapter.ViewH
     getRadios().add(radio);
     getRadios().sort(Comparator.comparing(Radio::getName));
     notifyItemInserted(indexOf(radio));
+    // First result: actions become available
+    if (getRadios().size() == 1) {
+      onSelectionChanged();
+    }
   }
 
   @SuppressLint("NotifyDataSetChanged")
@@ -57,6 +64,7 @@ public class RadiosSearchAdapter extends RadiosAdapter<RadiosSearchAdapter.ViewH
     getRadios().clear();
     selectedRadios.clear();
     notifyDataSetChanged();
+    onSelectionChanged();
   }
 
   @Override
@@ -74,6 +82,22 @@ public class RadiosSearchAdapter extends RadiosAdapter<RadiosSearchAdapter.ViewH
   public void selectAll() {
     selectedRadios.addAll(getRadios());
     notifyDataSetChanged();
+    onSelectionChanged();
+  }
+
+  public boolean hasRadios() {
+    return !getRadios().isEmpty();
+  }
+
+  // Called when results or selection change
+  public void setSelectionListener(@Nullable Runnable selectionListener) {
+    this.selectionListener = selectionListener;
+  }
+
+  private void onSelectionChanged() {
+    if (selectionListener != null) {
+      selectionListener.run();
+    }
   }
 
   public class ViewHolder extends RadiosAdapter.ViewHolder {
@@ -89,6 +113,7 @@ public class RadiosSearchAdapter extends RadiosAdapter<RadiosSearchAdapter.ViewH
         } else {
           selectedRadios.remove(radio);
         }
+        onSelectionChanged();
       });
     }
 

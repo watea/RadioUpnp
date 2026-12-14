@@ -27,7 +27,6 @@ import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.Intent;
 import android.graphics.drawable.BitmapDrawable;
-import android.graphics.drawable.Drawable;
 import android.net.Uri;
 import android.os.Bundle;
 import android.view.Menu;
@@ -232,11 +231,8 @@ public class MainFragment extends MainActivityFragment {
   }
 
   private void setPreferredMenuItem() {
-    // Dimmed when not filtering
-    final Drawable icon = preferredMenuItem.getIcon();
-    if (icon != null) {
-      icon.mutate().setAlpha(Radios.isPreferred() ? 255 : 128);
-    }
+    // Text button: says what a tap will show
+    preferredMenuItem.setTitle(Radios.isPreferred() ? R.string.action_show_all : R.string.action_show_favorites);
   }
 
   private static class VarColumnGridLayoutManager extends GridLayoutManager {

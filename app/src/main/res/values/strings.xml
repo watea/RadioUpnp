@@ -36,11 +36,11 @@
     <string name="alarm_service_notification_name">Alarm</string>
     <string name="optional"><b>Optional</b></string>
     <string name="legend_streaming_url">Streaming URL</string>
-    <string name="legend_streaming_url_example">http://direct.myradio.fr/live/myradio.mp3</string>
+    <string name="legend_streaming_url_example">e.g. https://stream.myradio.com/live.mp3</string>
     <string name="legend_page_url">Station website (used to find the logo)</string>
-    <string name="legend_page_url_example">http://direct.myradio.fr</string>
+    <string name="legend_page_url_example">e.g. https://www.myradio.com</string>
     <string name="icon_url">Logo image URL, or pick a file with Browse</string>
-    <string name="icon_url_example">https://www.my_cloud.com/icons/my_icon.png</string>
+    <string name="icon_url_example">e.g. https://www.myradio.com/logo.png</string>
     <string name="radio_definition_error">Radio definition not well formed!</string>
     <string name="device_no_device_yet">No device found yet.</string>
     <string name="live_streaming">Live streaming</string>
@@ -163,4 +163,6 @@
     <string name="nav_radios">Radios</string>
     <string name="player_play_pause">Play or pause</string>
     <string name="player_track_history">Recently played tracks</string>
+    <string name="action_show_favorites">Favorites</string>
+    <string name="action_show_all">All radios</string>
 </resources>
