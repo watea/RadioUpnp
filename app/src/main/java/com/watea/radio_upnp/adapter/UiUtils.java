@@ -36,7 +36,7 @@ public final class UiUtils {
   }
 
   public static int getStarResource(boolean isPreferred) {
-    return isPreferred ? R.drawable.ic_star_white_24dp : R.drawable.ic_star_border_white_24dp;
+    return isPreferred ? R.drawable.ic_favorite_white_24dp : R.drawable.ic_favorite_border_white_24dp;
   }
 
   public static int getThemeAttributeColor(@NonNull Context context, int attr) {

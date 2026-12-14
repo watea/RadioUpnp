@@ -76,6 +76,8 @@ class PlayerController implements RadiosMainAdapter.CurrentRadioListenerSetter {
   private static final String LOG_TAG = PlayerController.class.getSimpleName();
   private static final Handler HANDLER = new Handler(Looper.getMainLooper());
   @NonNull
+  private final View playerBarView;
+  @NonNull
   private final ImageButton playImageButton;
   @NonNull
   private final ImageButton preferredImageButton;
@@ -184,6 +186,7 @@ class PlayerController implements RadiosMainAdapter.CurrentRadioListenerSetter {
   PlayerController(@NonNull MainActivity mainActivity, @NonNull View view, @NonNull SleepController sleepController) {
     this.mainActivity = mainActivity;
     this.sleepController = sleepController;
+    playerBarView = view;
     // Build alert dialogs
     playLongPressUserHint = new UserHint(mainActivity, R.string.key_play_long_press_got_it, R.string.play_long_press);
     informationPressUserHint = new UserHint(mainActivity, R.string.key_information_press_got_it, R.string.information_press, 40);
@@ -489,6 +492,8 @@ class PlayerController implements RadiosMainAdapter.CurrentRadioListenerSetter {
     final Radio radio = getCurrentRadio();
     // Manage radio description
     final boolean isVisible = (radio != null);
+    // Bar is hidden until a radio has been selected
+    playerBarView.setVisibility(isVisible ? View.VISIBLE : View.GONE);
     albumArtImageView.setVisibility(MainActivityFragment.getVisibleFrom(isVisible));
     playedRadioLinearLayout.setVisibility(MainActivityFragment.getVisibleFrom(isVisible));
     if (isVisible) {

@@ -7,70 +7,75 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
-    <androidx.coordinatorlayout.widget.CoordinatorLayout
+    <!-- Main column: toolbar / content / player bar / bottom navigation -->
+    <LinearLayout
+        android:id="@+id/main_column"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:fitsSystemWindows="true">
-
-        <!-- The main content view -->
-        <androidx.core.widget.NestedScrollView
-            android:id="@+id/nested_scroll_view"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:clipToPadding="false"
-            app:layout_behavior="@string/appbar_scrolling_view_behavior">
-
-            <!-- Fragment container -->
-            <FrameLayout
-                android:id="@+id/content_frame"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent" />
-
-        </androidx.core.widget.NestedScrollView>
+        android:background="?attr/colorPrimary"
+        android:orientation="vertical">
 
         <!-- Actionbar -->
         <com.google.android.material.appbar.AppBarLayout
             android:id="@+id/appbar_layout"
             android:layout_width="match_parent"
-            android:layout_height="200dp"
+            android:layout_height="wrap_content"
+            android:background="?attr/colorPrimary"
             android:theme="@style/AppTheme.AppBarOverlay">
 
-            <com.google.android.material.appbar.CollapsingToolbarLayout
-                android:id="@+id/actionbar_layout"
+            <androidx.appcompat.widget.Toolbar
+                android:id="@+id/actionbar"
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                app:contentScrim="?attr/colorPrimary"
-                app:layout_scrollFlags="scroll|exitUntilCollapsed"
-                app:toolbarId="@+id/actionbar">
-
-                <include layout="@layout/view_player" />
-
-                <androidx.appcompat.widget.Toolbar
-                    android:id="@id/actionbar"
-                    android:layout_width="match_parent"
-                    android:layout_height="?android:attr/actionBarSize"
-                    app:layout_collapseMode="pin"
-                    app:popupTheme="@style/ThemeOverlay.AppCompat.DayNight" />
-
-            </com.google.android.material.appbar.CollapsingToolbarLayout>
+                android:layout_height="?android:attr/actionBarSize"
+                app:popupTheme="@style/ThemeOverlay.AppCompat.DayNight" />
 
         </com.google.android.material.appbar.AppBarLayout>
 
-        <!-- FAB -->
-        <com.google.android.material.floatingactionbutton.FloatingActionButton
-            android:id="@+id/floating_action_button"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="bottom|end"
-            android:layout_marginEnd="@dimen/app_margin"
-            android:layout_marginBottom="@dimen/app_bottom_margin"
-            app:backgroundTint="?attr/colorAccent"
-            app:tint="?android:attr/textColorPrimary"
-            tools:ignore="ContentDescription" />
+        <!-- Content area, FAB floats over it -->
+        <androidx.coordinatorlayout.widget.CoordinatorLayout
+            android:id="@+id/content_coordinator"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:background="?android:attr/windowBackground">
 
-    </androidx.coordinatorlayout.widget.CoordinatorLayout>
+            <androidx.core.widget.NestedScrollView
+                android:id="@+id/nested_scroll_view"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clipToPadding="false"
+                android:paddingBottom="88dp">
 
-    <!-- Navigation menu -->
+                <!-- Fragment container -->
+                <FrameLayout
+                    android:id="@+id/content_frame"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent" />
+
+            </androidx.core.widget.NestedScrollView>
+
+            <!-- FAB -->
+            <com.google.android.material.floatingactionbutton.FloatingActionButton
+                android:id="@+id/floating_action_button"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="bottom|end"
+                android:layout_margin="16dp"
+                app:backgroundTint="?attr/colorAccent"
+                app:tint="?android:attr/textColorPrimary"
+                tools:ignore="ContentDescription" />
+
+        </androidx.coordinatorlayout.widget.CoordinatorLayout>
+
+        <!-- Now playing bar, always visible while a radio is selected -->
+        <include layout="@layout/view_player" />
+
+        <!-- Bottom navigation -->
+        <include layout="@layout/view_bottom_navigation" />
+
+    </LinearLayout>
+
+    <!-- Navigation menu (secondary features) -->
     <com.google.android.material.navigation.NavigationView
         android:id="@+id/navigation_view"
         android:layout_width="wrap_content"

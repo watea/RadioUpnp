@@ -23,23 +23,23 @@
     <string name="radio_connection_waiting">Radio service is starting, please wait&#8230;</string>
     <string name="radio_no_radio">No radio</string>
     <string name="radio_no_playlist">No playlist available!</string>
-    <string name="radio_search_1">Search with online radio database (max. 200 results):</string>
+    <string name="radio_search_1">Search the radio-browser.info directory (up to 200 results).</string>
     <string name="radio_search_2" translatable="false">https://www.radio-browser.info/</string>
-    <string name="radio_search_3">Please consider that <b>RadioUpnp</b> is not responsible for the contents; they may be outdated or invalid.</string>
+    <string name="radio_search_3">Results come from a public directory; some may be outdated or not work.</string>
     <string name="dlna_selection">UPnP/DLNA device selection:\n%s</string>
     <string name="no_dlna_selection">No UPnP/DLNA device selected.</string>
-    <string name="radio_name">RADIO NAME</string>
-    <string name="searched_word_1">MAIN WORD</string>
-    <string name="searched_word_2">FILTER</string>
-    <string name="and">AND</string>
+    <string name="radio_name">Radio name</string>
+    <string name="searched_word_1">Search for a radio</string>
+    <string name="searched_word_2">Also containing (optional)</string>
+    <string name="and">and</string>
     <string name="radio_service_notification_name">Radio display and control</string>
     <string name="alarm_service_notification_name">Alarm</string>
-    <string name="optional"><b>Optional:</b></string>
+    <string name="optional"><b>Optional</b></string>
     <string name="legend_streaming_url">Streaming URL</string>
     <string name="legend_streaming_url_example">http://direct.myradio.fr/live/myradio.mp3</string>
-    <string name="legend_page_url">Web page URL (<b>SEARCH ICON</b> to fetch icon)</string>
+    <string name="legend_page_url">Station website (used to find the logo)</string>
     <string name="legend_page_url_example">http://direct.myradio.fr</string>
-    <string name="icon_url">Icon URL (<b>SEARCH ICON</b> to fetch), or <b>BROWSE</b></string>
+    <string name="icon_url">Logo image URL, or pick a file with Browse</string>
     <string name="icon_url_example">https://www.my_cloud.com/icons/my_icon.png</string>
     <string name="radio_definition_error">Radio definition not well formed!</string>
     <string name="device_no_device_yet">No device found yet.</string>
@@ -74,7 +74,7 @@
     <string name="export_done">Export file created: %s</string>
     <string name="export_failed">Export failed!</string>
     <string name="export_failed_not_created">Export failed; unable to create file!</string>
-    <string name="icon_search">Search icon</string>
+    <string name="icon_search">Find logo from website</string>
     <string name="google_play" translatable="false">Google Play</string>
     <string name="liberapay" translatable="false">liberapay.com</string>
     <string name="paypal" translatable="false">paypal.com</string>
@@ -131,7 +131,7 @@
     <string name="local_network_permission_required_radio">Local network access is required to play this radio.</string>
     <!-- Menu titles -->
     <string name="title_preferred">Preferred radios</string>
-    <string name="title_main">Play</string>
+    <string name="title_main">Radios</string>
     <string name="title_item_add">Add</string>
     <string name="title_modify">Modify</string>
     <string name="title_donate">Donate</string>
@@ -160,4 +160,7 @@
     <string name="action_json_export" translatable="false">.JSON</string>
     <string name="drawer_open">Open navigation drawer</string>
     <string name="drawer_close">Close navigation drawer</string>
+    <string name="nav_radios">Radios</string>
+    <string name="player_play_pause">Play or pause</string>
+    <string name="player_track_history">Recently played tracks</string>
 </resources>

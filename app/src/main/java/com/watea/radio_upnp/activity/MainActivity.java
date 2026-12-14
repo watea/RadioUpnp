@@ -56,7 +56,6 @@ import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentTransaction;
 
 import com.google.android.material.appbar.AppBarLayout;
-import com.google.android.material.appbar.CollapsingToolbarLayout;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.android.material.navigation.NavigationView;
 import com.google.android.material.snackbar.Snackbar;
@@ -67,6 +66,7 @@ import com.watea.radio_upnp.model.Radios;
 import com.watea.radio_upnp.service.NetworkProxy;
 
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.Map;
 
 public class MainActivity extends AppCompatActivity {
@@ -81,6 +81,16 @@ public class MainActivity extends AppCompatActivity {
         put(DonationFragment.class, R.id.action_donate);
       }
     };
+  // Bottom navigation item -> fragment
+  private static final Map<Integer, Class<? extends Fragment>> BOTTOM_NAVIGATION_FRAGMENTS =
+    new LinkedHashMap<>() {
+      {
+        put(R.id.nav_radios, MainFragment.class);
+        put(R.id.nav_search, SearchFragment.class);
+        put(R.id.nav_add, ItemAddFragment.class);
+        put(R.id.nav_modify, ModifyFragment.class);
+      }
+    };
   private DrawerLayout drawerLayout;
   private ActionBarDrawerToggle drawerToggle;
   private FloatingActionButton floatingActionButton;
@@ -88,8 +98,6 @@ public class MainActivity extends AppCompatActivity {
   @Nullable
   private AlertDialog loadingAlertDialog;
   private AlertDialog aboutAlertDialog;
-  private UserHint toolbarUserHint;
-  private CollapsingToolbarLayout actionBarLayout;
   private AppBarLayout appBarLayout;
   private PlayerController playerController;
   private SleepController sleepController;
@@ -98,7 +106,6 @@ public class MainActivity extends AppCompatActivity {
   private ImportExportController importExportController;
   private ReportController reportController;
   private UpnpController upnpController;
-  private boolean isToolbarExpanded = true;
   private int navigationMenuCheckedId;
   private NetworkProxy networkProxy;
 
@@ -147,27 +154,25 @@ public class MainActivity extends AppCompatActivity {
     setContentView(R.layout.activity_main);
     drawerLayout = findViewById(R.id.main_activity);
     // Edge-to-edge: the end of the scrolled content must stay above the navigation bar
-    final View nestedScrollView = findViewById(R.id.nested_scroll_view);
+    final View mainColumn = findViewById(R.id.main_column);
+    final View bottomNavigation = findViewById(R.id.bottom_navigation);
     ViewCompat.setOnApplyWindowInsetsListener(drawerLayout, (view, windowInsets) -> {
-      nestedScrollView.setPadding(0, 0, 0, windowInsets.getInsets(WindowInsetsCompat.Type.navigationBars()).bottom);
+      mainColumn.setPadding(0, windowInsets.getInsets(WindowInsetsCompat.Type.statusBars()).top, 0, 0);
+      bottomNavigation.setPadding(0, 0, 0, windowInsets.getInsets(WindowInsetsCompat.Type.navigationBars()).bottom);
       return windowInsets;
     });
     // ActionBar
     setSupportActionBar(findViewById(R.id.actionbar));
-    actionBarLayout = findViewById(R.id.actionbar_layout);
     sleepController = new SleepController(this);
-    playerController = new PlayerController(this, actionBarLayout, sleepController);
+    playerController = new PlayerController(this, findViewById(R.id.player_bar), sleepController);
     assert getSupportActionBar() != null;
     getSupportActionBar().setDisplayHomeAsUpEnabled(true);
     // AppBarLayout and Toolbar
-    toolbarUserHint = new UserHint(this, R.string.key_toolbar_got_it, R.string.toolbar_press, 50);
-    (appBarLayout = findViewById(R.id.appbar_layout)).addOnOffsetChangedListener(
-      (localAppBarLayout, verticalOffset) -> {
-        isToolbarExpanded = (verticalOffset == 0);
-        toolbarUserHint.show();
-      });
-    // Toggle expansion state, animate the transition
-    findViewById(R.id.actionbar).setOnClickListener(v -> setToolbarExpanded(!isToolbarExpanded));
+    appBarLayout = findViewById(R.id.appbar_layout);
+    // Bottom navigation
+    for (final Map.Entry<Integer, Class<? extends Fragment>> entry : BOTTOM_NAVIGATION_FRAGMENTS.entrySet()) {
+      findViewById(entry.getKey()).setOnClickListener(v -> onBottomNavigationSelected(entry.getValue()));
+    }
     // Alarm
     alarmController = new AlarmController(this);
     // Import/export
@@ -288,7 +293,9 @@ public class MainActivity extends AppCompatActivity {
 
   void onFragmentResume(@NonNull MainActivityFragment mainActivityFragment) {
     invalidateOptionsMenu();
-    actionBarLayout.setTitle(getResources().getString(mainActivityFragment.getTitle()));
+    assert getSupportActionBar() != null;
+    getSupportActionBar().setTitle(mainActivityFragment.getTitle());
+    updateBottomNavigation(mainActivityFragment);
     floatingActionButton.setOnClickListener(mainActivityFragment.getFloatingActionButtonOnClickListener());
     floatingActionButton.setOnLongClickListener(mainActivityFragment.getFloatingActionButtonOnLongClickListener());
     final int resource = mainActivityFragment.getFloatingActionButtonResource();
@@ -433,7 +440,48 @@ public class MainActivity extends AppCompatActivity {
 
   private void checkNavigationMenu(int id) {
     navigationMenuCheckedId = id;
-    navigationMenu.findItem(navigationMenuCheckedId).setChecked(true);
+    // Main destinations are in the bottom navigation, not in the drawer
+    final MenuItem menuItem = navigationMenu.findItem(navigationMenuCheckedId);
+    if ((menuItem != null) && menuItem.isVisible()) {
+      menuItem.setChecked(true);
+    }
+  }
+
+  // Main destinations: always start from the radio list, so the back stack stays short
+  private void onBottomNavigationSelected(@NonNull Class<? extends Fragment> fragmentClass) {
+    final Fragment currentFragment = getCurrentFragment();
+    if ((currentFragment != null) && (currentFragment.getClass() == fragmentClass)) {
+      return;
+    }
+    final FragmentManager fragmentManager = getSupportFragmentManager();
+    if (!(currentFragment instanceof MainFragment)) {
+      // Avoid two ScrollView at same time (as for back)
+      if (currentFragment != null) {
+        fragmentManager.beginTransaction().remove(currentFragment).commit();
+      }
+      fragmentManager.popBackStackImmediate(null, FragmentManager.POP_BACK_STACK_INCLUSIVE);
+    }
+    if (fragmentClass != MainFragment.class) {
+      setFragment(fragmentClass);
+    }
+  }
+
+  private void updateBottomNavigation(@NonNull MainActivityFragment mainActivityFragment) {
+    final int selectedId;
+    if (mainActivityFragment instanceof MainFragment) {
+      selectedId = R.id.nav_radios;
+    } else if (mainActivityFragment instanceof SearchRootFragment) {
+      selectedId = R.id.nav_search;
+    } else if (mainActivityFragment instanceof ItemAddFragment) {
+      selectedId = R.id.nav_add;
+    } else if ((mainActivityFragment instanceof ModifyFragment) || (mainActivityFragment instanceof ItemModifyFragment)) {
+      selectedId = R.id.nav_modify;
+    } else {
+      selectedId = View.NO_ID;
+    }
+    for (final int id : BOTTOM_NAVIGATION_FRAGMENTS.keySet()) {
+      findViewById(id).setSelected(id == selectedId);
+    }
   }
 
   @Nullable
