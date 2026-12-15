@@ -165,7 +165,7 @@ public abstract class MainActivityFragment extends Fragment {
 
   void onBackPressed() {
     assert getActivity() != null;
-    getActivity().getOnBackPressedDispatcher().onBackPressed();
+    getMainActivity().goBack();
   }
 
   void flushKeyboard() {

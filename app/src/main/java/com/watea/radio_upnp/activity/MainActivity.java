@@ -138,7 +138,7 @@ public class MainActivity extends AppCompatActivity {
     }
     // Back arrow (drawer indicator off): always go back
     if (item.getItemId() == android.R.id.home) {
-      getOnBackPressedDispatcher().onBackPressed();
+      goBack();
       return true;
     }
     return super.onOptionsItemSelected(item);
@@ -228,20 +228,8 @@ public class MainActivity extends AppCompatActivity {
     getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
       @Override
       public void handleOnBackPressed() {
-        // One press = one screen back. Pending screen changes are applied first,
-        // so a quick press never acts on a stale screen
-        final FragmentManager fragmentManager = getSupportFragmentManager();
-        executePendingTransactions();
-        if (fragmentManager.getBackStackEntryCount() > 0) {
-          if (!fragmentManager.isStateSaved()) {
-            final boolean popped = fragmentManager.popBackStackImmediate();
-            debug("back popped=" + popped + " now: " + debugState());
-          } else {
-            debug("back SKIPPED (state saved)");
-          }
-        } else {
-          finish();
-        }
+        debug("system back");
+        goBack();
       }
     });
     // PlayerController init
@@ -577,6 +565,25 @@ public class MainActivity extends AppCompatActivity {
     return super.dispatchTouchEvent(ev);
   }
 
+  // One press = one screen back. Pending screen changes are applied first,
+  // so a quick press never acts on a stale screen.
+  // Called directly (arrow, pages), not through the shared back dispatcher:
+  // another registered callback could take the event and drop it
+  void goBack() {
+    final FragmentManager fragmentManager = getSupportFragmentManager();
+    executePendingTransactions();
+    if (fragmentManager.getBackStackEntryCount() > 0) {
+      if (!fragmentManager.isStateSaved()) {
+        final boolean popped = fragmentManager.popBackStackImmediate();
+        debug("back popped=" + popped + " now: " + debugState());
+      } else {
+        debug("back SKIPPED (state saved)");
+      }
+    } else {
+      finish();
+    }
+  }
+
   // Arrow on other screens, drawer on the radio list; decided at tap time
   private void onNavigationTap() {
     debug("TAP before: " + debugState());
@@ -588,7 +595,7 @@ public class MainActivity extends AppCompatActivity {
         drawerLayout.openDrawer(GravityCompat.START);
       }
     } else {
-      getOnBackPressedDispatcher().onBackPressed();
+      goBack();
     }
   }
 
@@ -669,7 +676,7 @@ public class MainActivity extends AppCompatActivity {
   void closePage(@NonNull Page page) {
     final Fragment currentFragment = getCurrentFragment();
     if ((currentFragment instanceof PageFragment) && (((PageFragment) currentFragment).getPage() == page)) {
-      getOnBackPressedDispatcher().onBackPressed();
+      goBack();
     }
   }
 
