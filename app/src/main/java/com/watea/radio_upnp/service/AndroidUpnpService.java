@@ -47,7 +47,6 @@ import com.watea.radio_upnp.upnp.RequestController;
 
 import java.net.NetworkInterface;
 import java.util.HashSet;
-import java.util.List;
 import java.util.Set;
 import java.util.concurrent.CopyOnWriteArraySet;
 import java.util.concurrent.ExecutionException;
@@ -57,8 +56,7 @@ import java.util.concurrent.Future;
 import java.util.concurrent.RejectedExecutionException;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
-import java.util.function.BiConsumer;
-import java.util.stream.Collectors;
+import java.util.function.Consumer;
 import java.util.stream.Stream;
 
 public class AndroidUpnpService extends android.app.Service {
@@ -81,7 +79,28 @@ public class AndroidUpnpService extends android.app.Service {
   // listener notifications are dispatched from background threads while
   // add/remove can happen from binder threads concurrently
   private final Set<Listener> listeners = new CopyOnWriteArraySet<>();
-  private final ExecutorService deviceExecutor = Executors.newCachedThreadPool(); // Bounded executor for device HTTP fetches — prevents unbounded raw thread creation
+  private final Listener broadcaster = new Listener() {
+    @Override
+    public void onDeviceAdd(@NonNull Device device) {
+      listeners.forEach(listener -> listener.onDeviceAdd(device));
+    }
+
+    @Override
+    public void onDeviceRemove(@NonNull Device device) {
+      listeners.forEach(listener -> listener.onDeviceRemove(device));
+    }
+
+    @Override
+    public void onFatalError() {
+      listeners.forEach(Listener::onFatalError);
+    }
+
+    @Override
+    public void onSelectedDeviceChange(@Nullable Device previousDevice, @Nullable Device device) {
+      listeners.forEach(listener -> listener.onSelectedDeviceChange(previousDevice, device));
+    }
+  };
+  private final ExecutorService deviceExecutor = Executors.newCachedThreadPool(); // Device HTTP fetches; each one bounded by DEVICE_FETCH_TIMEOUT_S
   private final ConnectivityManager.NetworkCallback connectivityManagerNetworkCallback = new NetworkCallback();
   private final SsdpClient.Listener ssdpClientListener = new SsdpClient.Listener() {
     @Override
@@ -99,13 +118,12 @@ public class AndroidUpnpService extends android.app.Service {
     @Override
     public void onFatalError() {
       Log.e(LOG_TAG, "onFatalError");
-      listeners.forEach(Listener::onFatalError);
+      broadcaster.onFatalError();
     }
 
     @Override
     public void onStop() {
       Log.d(LOG_TAG, "onStop");
-      devices.forEach(device -> tellListeners(device, Listener::onDeviceRemove));
       devices.clear();
     }
   };
@@ -152,16 +170,6 @@ public class AndroidUpnpService extends android.app.Service {
     }
   }
 
-  // Tells device and its embedded devices
-  private void tellListeners(@NonNull Device device, @NonNull BiConsumer<Listener, Device> callback) {
-    // Pre-capture embedded devices while the set is still populated
-    final List<Device> embedded = devices.getEmbeddedDevicesStream(device).collect(Collectors.toList());
-    listeners.forEach(listener -> {
-      callback.accept(listener, device);
-      embedded.forEach(embeddedDevice -> callback.accept(listener, embeddedDevice));
-    });
-  }
-
   public interface Listener {
     default void onDeviceAdd(@NonNull Device device) {
     }
@@ -194,7 +202,7 @@ public class AndroidUpnpService extends android.app.Service {
       final Device previousDevice = getSelectedDevice();
       final SharedPreferences sharedPreferences = getSharedPreferences(getString(R.string.app_name), Context.MODE_PRIVATE);
       sharedPreferences.edit().putString(getString(R.string.key_selected_device), selectedDeviceIdentity).apply();
-      listeners.forEach(listener -> listener.onSelectedDeviceChange(previousDevice, getSelectedDevice()));
+      broadcaster.onSelectedDeviceChange(previousDevice, getSelectedDevice());
     }
 
     // Returns null if no device is persisted or if the persisted identity is no longer known
@@ -244,10 +252,16 @@ public class AndroidUpnpService extends android.app.Service {
       if (added) {
         Log.d(LOG_TAG, "Device added: " + device.getDisplayString() + " => " + device.isAlive());
         if (device.isAlive()) {
-          listeners.forEach(listener -> listener.onDeviceAdd(device));
+          broadcaster.onDeviceAdd(device);
         }
       }
       return added;
+    }
+
+    @Override
+    public synchronized void clear() {
+      forEachAlive(broadcaster::onDeviceRemove);
+      super.clear();
     }
 
     @Nullable
@@ -277,7 +291,7 @@ public class AndroidUpnpService extends android.app.Service {
           Log.d(LOG_TAG, "Device fetch already in progress for UUID: " + uUID);
           return;
         }
-        // Submit the blocking HTTP fetch to the bounded executor and
+        // Submit the blocking HTTP fetch to the executor and
         // enforce a timeout via a second executor task to avoid hanging threads.
         // RejectedExecutionException can occur if the executor is shut down while
         // an SSDP event is still being delivered (race between onDestroy and SsdpClient thread).
@@ -317,19 +331,23 @@ public class AndroidUpnpService extends android.app.Service {
         }
       } else if (knownDevice.isAlive() != isAlive) {
         Log.d(LOG_TAG, "Device announcement: " + knownDevice.getDisplayString() + " => " + status);
-        knownDevice.setAlive(isAlive);
-        tellListeners(knownDevice, isAlive ? Listener::onDeviceAdd : Listener::onDeviceRemove);
+        final Consumer<Device> callback = isAlive ? broadcaster::onDeviceAdd : broadcaster::onDeviceRemove;
+        Stream.concat(Stream.of(knownDevice), knownDevice.getEmbeddedDevices().stream().filter(this::contains))
+          .filter(device -> device.isAlive() != isAlive)
+          .forEach(device -> {
+            device.setAlive(isAlive);
+            callback.accept(device);
+          });
       }
     }
 
     synchronized void addListener(@NonNull Listener listener) {
-      stream().filter(Device::isAlive).forEach(listener::onDeviceAdd);
+      forEachAlive(listener::onDeviceAdd);
       listeners.add(listener);
     }
 
-    @NonNull
-    synchronized Stream<Device> getEmbeddedDevicesStream(@NonNull Device device) {
-      return device.getEmbeddedDevices().stream().filter(this::contains);
+    private void forEachAlive(@NonNull Consumer<Device> action) {
+      stream().filter(Device::isAlive).forEach(action);
     }
   }
 }
