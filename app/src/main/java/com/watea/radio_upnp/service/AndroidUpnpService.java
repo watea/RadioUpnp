@@ -49,13 +49,9 @@ import java.net.NetworkInterface;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.concurrent.CopyOnWriteArraySet;
-import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
-import java.util.concurrent.Future;
 import java.util.concurrent.RejectedExecutionException;
-import java.util.concurrent.TimeUnit;
-import java.util.concurrent.TimeoutException;
 import java.util.function.Consumer;
 import java.util.stream.Stream;
 
@@ -64,9 +60,6 @@ public class AndroidUpnpService extends android.app.Service {
   private static final String DEVICE = "urn:schemas-upnp-org:device:MediaRenderer:";
   private static final String DEVICE_VERSION = "1";
   private static final String AV_TRANSPORT_SERVICE_ID = "AVTransport";
-  // s, max time to wait for a device HTTP description fetch before giving up
-  // => device HTTP description fetch may be slow on some renderers at startup
-  private static final long DEVICE_FETCH_TIMEOUT_S = 20L;
   private final NetworkRequest networkRequest = new NetworkRequest.Builder()
     .addCapability(NetworkCapabilities.NET_CAPABILITY_NOT_VPN) // Not a VPN
     .addCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED) // Validated
@@ -100,7 +93,7 @@ public class AndroidUpnpService extends android.app.Service {
       listeners.forEach(listener -> listener.onSelectedDeviceChange(previousDevice, device));
     }
   };
-  private final ExecutorService deviceExecutor = Executors.newCachedThreadPool(); // Device HTTP fetches; each one bounded by DEVICE_FETCH_TIMEOUT_S
+  private final ExecutorService deviceExecutor = Executors.newCachedThreadPool(); // Device HTTP fetches
   private final ConnectivityManager.NetworkCallback connectivityManagerNetworkCallback = new NetworkCallback();
   private final SsdpClient.Listener ssdpClientListener = new SsdpClient.Listener() {
     @Override
@@ -237,36 +230,20 @@ public class AndroidUpnpService extends android.app.Service {
     }
   }
 
-  private class Devices extends HashSet<Device> {
+  private class Devices {
+    private final Set<Device> deviceSet = new HashSet<>();
     // Tracks UUIDs currently being fetched to prevent duplicate Device
     // construction when two SSDP announcements for the same UUID arrive in quick succession
     private final Set<String> pendingUUIDs = new HashSet<>();
 
-    // Adds device if it has the expected device type and is not already known
-    @Override
-    public synchronized boolean add(Device device) {
-      final boolean added = !device.isOnError() &&
-        device.getDeviceType().startsWith(DEVICE) &&
-        (device.getShortService(AV_TRANSPORT_SERVICE_ID) != null) &&
-        super.add(device);
-      if (added) {
-        Log.d(LOG_TAG, "Device added: " + device.getDisplayString() + " => " + device.isAlive());
-        if (device.isAlive()) {
-          broadcaster.onDeviceAdd(device);
-        }
-      }
-      return added;
-    }
-
-    @Override
-    public synchronized void clear() {
+    synchronized void clear() {
       forEachAlive(broadcaster::onDeviceRemove);
-      super.clear();
+      deviceSet.clear();
     }
 
     @Nullable
     synchronized Device get(@NonNull String uUID) {
-      return stream().filter(device -> device.hasUUID(uUID)).findFirst().orElse(null);
+      return deviceSet.stream().filter(device -> device.hasUUID(uUID)).findFirst().orElse(null);
     }
 
     synchronized void process(@NonNull SsdpService service) {
@@ -291,32 +268,22 @@ public class AndroidUpnpService extends android.app.Service {
           Log.d(LOG_TAG, "Device fetch already in progress for UUID: " + uUID);
           return;
         }
-        // Submit the blocking HTTP fetch to the executor and
-        // enforce a timeout via a second executor task to avoid hanging threads.
+        // Submit the blocking HTTP fetch to the executor.
         // RejectedExecutionException can occur if the executor is shut down while
         // an SSDP event is still being delivered (race between onDestroy and SsdpClient thread).
-        final Future<Device> future;
-        try {
-          future = deviceExecutor.submit(() -> new Device(service));
-        } catch (RejectedExecutionException ignored) {
-          pendingUUIDs.remove(uUID);
-          return;
-        }
         try {
           deviceExecutor.execute(() -> {
             try {
-              final Device device = future.get(DEVICE_FETCH_TIMEOUT_S, TimeUnit.SECONDS);
+              final Device device = new Device(service);
               final Set<Device> embeddedDevices = device.getEmbeddedDevices();
               Log.d(LOG_TAG, "Device found (embedded: " + embeddedDevices.size() + ", onError: " + device.isOnError() + "): " + device.getDisplayString());
-              add(device);
-              addAll(embeddedDevices);
-            } catch (TimeoutException timeoutException) {
-              Log.w(LOG_TAG, "Device fetch timed out: " + service);
-              future.cancel(true);
-            } catch (ExecutionException executionException) {
-              Log.e(LOG_TAG, "process: add device failed", executionException.getCause());
-            } catch (InterruptedException interruptedException) {
-              Thread.currentThread().interrupt();
+              synchronized (Devices.this) {
+                add(device);
+                embeddedDevices.forEach(this::add);
+              }
+            } catch (Exception exception) {
+              // Broad catch: an uncaught exception in an executor thread would crash the app
+              Log.e(LOG_TAG, "process: add device failed", exception);
             } finally {
               // Always release the pending guard, even on failure, so
               // subsequent announcements for this UUID are not permanently blocked
@@ -326,13 +293,12 @@ public class AndroidUpnpService extends android.app.Service {
             }
           });
         } catch (RejectedExecutionException ignored) {
-          future.cancel(true);
           pendingUUIDs.remove(uUID);
         }
       } else if (knownDevice.isAlive() != isAlive) {
         Log.d(LOG_TAG, "Device announcement: " + knownDevice.getDisplayString() + " => " + status);
         final Consumer<Device> callback = isAlive ? broadcaster::onDeviceAdd : broadcaster::onDeviceRemove;
-        Stream.concat(Stream.of(knownDevice), knownDevice.getEmbeddedDevices().stream().filter(this::contains))
+        Stream.concat(Stream.of(knownDevice), knownDevice.getEmbeddedDevices().stream().filter(deviceSet::contains))
           .filter(device -> device.isAlive() != isAlive)
           .forEach(device -> {
             device.setAlive(isAlive);
@@ -346,8 +312,21 @@ public class AndroidUpnpService extends android.app.Service {
       listeners.add(listener);
     }
 
+    // Adds device if it has the expected device type and is not already known
+    private void add(@NonNull Device device) {
+      if (!device.isOnError() &&
+        device.getDeviceType().startsWith(DEVICE) &&
+        (device.getShortService(AV_TRANSPORT_SERVICE_ID) != null) &&
+        deviceSet.add(device)) {
+        Log.d(LOG_TAG, "Device added: " + device.getDisplayString() + " => " + device.isAlive());
+        if (device.isAlive()) {
+          broadcaster.onDeviceAdd(device);
+        }
+      }
+    }
+
     private void forEachAlive(@NonNull Consumer<Device> action) {
-      stream().filter(Device::isAlive).forEach(action);
+      deviceSet.stream().filter(Device::isAlive).forEach(action);
     }
   }
 }
