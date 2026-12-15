@@ -33,6 +33,8 @@ import android.graphics.BitmapFactory;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.provider.MediaStore;
+import android.view.MotionEvent;
+import android.widget.ImageButton;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.Menu;
@@ -94,6 +96,7 @@ public class MainActivity extends AppCompatActivity {
       }
     };
   private DrawerLayout drawerLayout;
+  private Toolbar toolbar;
   private ActionBarDrawerToggle drawerToggle;
   private FloatingActionButton floatingActionButton;
   private Menu navigationMenu;
@@ -195,21 +198,10 @@ public class MainActivity extends AppCompatActivity {
     drawerToggle = new ActionBarDrawerToggle(this, drawerLayout, R.string.drawer_open, R.string.drawer_close);
     // Set the drawer toggle as the DrawerListener
     drawerLayout.addDrawerListener(drawerToggle);
-    // Toolbar arrow / hamburger handled directly (not through the options menu):
-    // decided on the screen actually shown when tapped
-    final Toolbar toolbar = findViewById(R.id.actionbar);
-    toolbar.setNavigationOnClickListener(v -> {
-      executePendingTransactions();
-      if (getCurrentFragment() instanceof MainFragment) {
-        if (drawerLayout.isDrawerOpen(GravityCompat.START)) {
-          drawerLayout.closeDrawer(GravityCompat.START);
-        } else {
-          drawerLayout.openDrawer(GravityCompat.START);
-        }
-      } else {
-        getOnBackPressedDispatcher().onBackPressed();
-      }
-    });
+    // Toolbar arrow / hamburger handled directly (not through the options menu)
+    toolbar = findViewById(R.id.actionbar);
+    toolbar.setNavigationOnClickListener(v -> onNavigationTap());
+    attachNavigationTouch();
     // Navigation drawer
     final NavigationView navigationView = findViewById(R.id.navigation_view);
     navigationView.setNavigationItemSelectedListener(this::onNavigationItemSelected);
@@ -339,6 +331,7 @@ public class MainActivity extends AppCompatActivity {
     // Back button?
     final boolean isMainFragment = mainActivityFragment instanceof MainFragment;
     drawerToggle.setDrawerIndicatorEnabled(isMainFragment);
+    toolbar.post(this::attachNavigationTouch);
     drawerLayout.setDrawerLockMode(isMainFragment ? DrawerLayout.LOCK_MODE_UNLOCKED : DrawerLayout.LOCK_MODE_LOCKED_CLOSED);
   }
 
@@ -529,6 +522,54 @@ public class MainActivity extends AppCompatActivity {
     final FragmentManager fragmentManager = getSupportFragmentManager();
     if (!(currentFragment instanceof MainFragment) && !fragmentManager.isStateSaved()) {
       fragmentManager.popBackStackImmediate(null, FragmentManager.POP_BACK_STACK_INCLUSIVE);
+    }
+  }
+
+  // Arrow on other screens, drawer on the radio list; decided at tap time
+  private void onNavigationTap() {
+    executePendingTransactions();
+    if (getCurrentFragment() instanceof MainFragment) {
+      if (drawerLayout.isDrawerOpen(GravityCompat.START)) {
+        drawerLayout.closeDrawer(GravityCompat.START);
+      } else {
+        drawerLayout.openDrawer(GravityCompat.START);
+      }
+    } else {
+      getOnBackPressedDispatcher().onBackPressed();
+    }
+  }
+
+  // The navigation button keeps the whole gesture: parents (drawer edge detection...)
+  // may not intercept it, and the action runs on finger up, not on a posted click
+  @SuppressLint("ClickableViewAccessibility")
+  private void attachNavigationTouch() {
+    for (int i = 0; i < toolbar.getChildCount(); i++) {
+      final View child = toolbar.getChildAt(i);
+      if ((child instanceof ImageButton) &&
+        (((ImageButton) child).getDrawable() == toolbar.getNavigationIcon()) &&
+        (child.getTag(R.id.actionbar) == null)) {
+        child.setTag(R.id.actionbar, Boolean.TRUE);
+        child.setOnTouchListener((view, event) -> {
+          switch (event.getActionMasked()) {
+            case MotionEvent.ACTION_DOWN:
+              view.getParent().requestDisallowInterceptTouchEvent(true);
+              view.setPressed(true);
+              break;
+            case MotionEvent.ACTION_UP:
+              view.setPressed(false);
+              if ((event.getX() >= 0) && (event.getX() <= view.getWidth()) &&
+                (event.getY() >= 0) && (event.getY() <= view.getHeight())) {
+                onNavigationTap();
+              }
+              break;
+            case MotionEvent.ACTION_CANCEL:
+              view.setPressed(false);
+              break;
+            default:
+          }
+          return true;
+        });
+      }
     }
   }
 
