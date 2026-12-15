@@ -34,18 +34,17 @@ import android.os.Handler;
 import android.os.Looper;
 import android.util.Log;
 import android.view.GestureDetector;
+import android.view.LayoutInflater;
 import android.view.MotionEvent;
 import android.view.View;
 import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
-import android.widget.SimpleAdapter;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.appcompat.app.AlertDialog;
 import androidx.media3.common.MediaItem;
 import androidx.media3.common.MediaMetadata;
 import androidx.media3.common.PlaybackException;
@@ -76,6 +75,8 @@ class PlayerController implements RadiosMainAdapter.CurrentRadioListenerSetter {
   private static final String LOG_TAG = PlayerController.class.getSimpleName();
   private static final Handler HANDLER = new Handler(Looper.getMainLooper());
   @NonNull
+  private final View playerBarView;
+  @NonNull
   private final ImageButton playImageButton;
   @NonNull
   private final ImageButton preferredImageButton;
@@ -98,7 +99,9 @@ class PlayerController implements RadiosMainAdapter.CurrentRadioListenerSetter {
   @NonNull
   private final UserHint informationSelectPressUserHint;
   @NonNull
-  private final AlertDialog playlistAlertDialog;
+  private final Page playlistPage;
+  @NonNull
+  private final LinearLayout playlistLinearLayout;
   @NonNull
   private final MainActivity mainActivity;
   @NonNull
@@ -184,38 +187,15 @@ class PlayerController implements RadiosMainAdapter.CurrentRadioListenerSetter {
   PlayerController(@NonNull MainActivity mainActivity, @NonNull View view, @NonNull SleepController sleepController) {
     this.mainActivity = mainActivity;
     this.sleepController = sleepController;
+    playerBarView = view;
     // Build alert dialogs
     playLongPressUserHint = new UserHint(mainActivity, R.string.key_play_long_press_got_it, R.string.play_long_press);
     informationPressUserHint = new UserHint(mainActivity, R.string.key_information_press_got_it, R.string.information_press, 40);
     informationSelectPressUserHint = new UserHint(mainActivity, R.string.key_information_select_press_got_it, R.string.information_select_press, 2);
-    final AlertDialog.Builder playlistAlertDialogBuilder = new AlertDialog.Builder(mainActivity);
-    final SimpleAdapter playlistAdapter = new SimpleAdapter(
-      playlistAlertDialogBuilder.getContext(),
-      playInformations,
-      R.layout.row_playlist,
-      new String[]{RadioPlayer.DATE, RadioPlayer.INFORMATION},
-      new int[]{R.id.row_playlist_date_text_view, R.id.row_playlist_information_text_view});
-    playlistAlertDialog = playlistAlertDialogBuilder
-      .setAdapter(playlistAdapter, null)
-      .create();
-    playlistAlertDialog.getListView().setOnItemLongClickListener((parent, itemView, position, id) -> {
-      // Concatenate all entries from the playlist
-      copyToClipBoard(playInformations.stream()
-        .map(item -> item.get(RadioPlayer.INFORMATION))
-        .collect(Collectors.joining("\n\n")));
-      // Dismiss the dialog after handling the long press
-      playlistAlertDialog.dismiss();
-      // Indicate that the long press was handled
-      return true;
-    });
-    playlistAlertDialog.getListView().setOnItemClickListener((parent, rowView, position, id) -> {
-      // Get the selected item from the playlist
-      final String selectedInformation = playInformations.get(position).get(RadioPlayer.INFORMATION);
-      assert selectedInformation != null;
-      copyToClipBoard(selectedInformation);
-      // Dismiss the dialog after handling the click
-      playlistAlertDialog.dismiss();
-    });
+    // Recently played: tap copies a title, long press copies all
+    playlistLinearLayout = new LinearLayout(mainActivity);
+    playlistLinearLayout.setOrientation(LinearLayout.VERTICAL);
+    playlistPage = new Page(mainActivity, R.string.title_playlist).setView(playlistLinearLayout);
     // Create view
     albumArtImageView = view.findViewById(R.id.album_art_image_view);
     albumArtImageView.setOnClickListener(v -> {
@@ -233,7 +213,8 @@ class PlayerController implements RadiosMainAdapter.CurrentRadioListenerSetter {
         if (playInformations.isEmpty()) {
           mainActivity.tell(R.string.radio_no_playlist);
         } else {
-          playlistAlertDialog.show();
+          fillPlaylist();
+          playlistPage.show();
           informationSelectPressUserHint.show();
         }
       }
@@ -489,6 +470,8 @@ class PlayerController implements RadiosMainAdapter.CurrentRadioListenerSetter {
     final Radio radio = getCurrentRadio();
     // Manage radio description
     final boolean isVisible = (radio != null);
+    // Bar is hidden until a radio has been selected
+    playerBarView.setVisibility(isVisible ? View.VISIBLE : View.GONE);
     albumArtImageView.setVisibility(MainActivityFragment.getVisibleFrom(isVisible));
     playedRadioLinearLayout.setVisibility(MainActivityFragment.getVisibleFrom(isVisible));
     if (isVisible) {
@@ -504,6 +487,31 @@ class PlayerController implements RadiosMainAdapter.CurrentRadioListenerSetter {
       listener.accept(radio);
     }
     return isVisible;
+  }
+
+  private void fillPlaylist() {
+    playlistLinearLayout.removeAllViews();
+    final LayoutInflater layoutInflater = LayoutInflater.from(mainActivity);
+    for (final Map<String, String> playInformation : playInformations) {
+      final View row = layoutInflater.inflate(R.layout.row_playlist, playlistLinearLayout, false);
+      ((TextView) row.findViewById(R.id.row_playlist_date_text_view)).setText(playInformation.get(RadioPlayer.DATE));
+      ((TextView) row.findViewById(R.id.row_playlist_information_text_view)).setText(playInformation.get(RadioPlayer.INFORMATION));
+      row.setOnClickListener(v -> {
+        final String selectedInformation = playInformation.get(RadioPlayer.INFORMATION);
+        if (selectedInformation != null) {
+          copyToClipBoard(selectedInformation);
+        }
+        playlistPage.dismiss();
+      });
+      row.setOnLongClickListener(v -> {
+        copyToClipBoard(playInformations.stream()
+          .map(item -> item.get(RadioPlayer.INFORMATION))
+          .collect(Collectors.joining("\n\n")));
+        playlistPage.dismiss();
+        return true;
+      });
+      playlistLinearLayout.addView(row);
+    }
   }
 
   private void copyToClipBoard(@NonNull String string) {

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="@color/accent_translucent">
+    <item>
+        <inset
+            android:insetLeft="3dp"
+            android:insetTop="10dp"
+            android:insetRight="3dp"
+            android:insetBottom="10dp">
+            <shape android:shape="rectangle">
+                <solid android:color="?attr/barButtonColor" />
+                <corners android:radius="5dp" />
+            </shape>
+        </inset>
+    </item>
+</ripple>

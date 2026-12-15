@@ -15,6 +15,11 @@ android {
     }
 
     buildTypes {
+        debug {
+            // Test builds install next to the official app
+            applicationIdSuffix = '.ui'
+            versionNameSuffix = '-ui'
+        }
         release {
             minifyEnabled = true
             proguardFiles = [getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro']

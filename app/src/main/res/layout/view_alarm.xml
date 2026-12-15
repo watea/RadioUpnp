@@ -1,32 +1,52 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-
-    android:layout_width="wrap_content"
+    android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:padding="@dimen/app_margin"
-    android:theme="@style/AlertDialogTheme">
+    android:paddingHorizontal="@dimen/app_margin">
 
+    <!-- Radio -->
     <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/alarm_radio" />
+        style="@style/SettingsSection"
+        android:layout_marginTop="4dp"
+        android:text="@string/alarm_heading_radio" />
 
-    <ImageView
-        android:id="@+id/imageView"
-        android:layout_width="@dimen/tile_size"
-        android:layout_height="@dimen/tile_size"
-        android:layout_gravity="center_horizontal"
-        android:importantForAccessibility="no"
-        android:padding="@dimen/app_margin" />
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <ImageView
+            android:id="@+id/imageView"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginEnd="10dp"
+            android:background="@drawable/input_background"
+            android:importantForAccessibility="no"
+            android:padding="4dp"
+            android:scaleType="fitCenter" />
+
+        <Spinner
+            android:id="@+id/alarm_radio_spinner"
+            style="@style/FormDropdown"
+            android:layout_width="0dp"
+            android:layout_weight="1" />
+    </LinearLayout>
 
     <TextView
         android:id="@+id/text_view"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center_horizontal"
-        android:ellipsize="end"
-        android:maxLines="2" />
+        style="@style/PageHint"
+        android:visibility="gone" />
+
+    <TextView
+        style="@style/PageHint"
+        android:text="@string/alarm_radio" />
+
+    <!-- Time -->
+    <TextView
+        style="@style/SettingsSection"
+        android:text="@string/alarm_heading_time" />
 
     <TimePicker
         android:id="@+id/timePicker"
@@ -35,12 +55,16 @@
         android:layout_gravity="center_horizontal"
         android:timePickerMode="spinner" />
 
+    <!-- Days (labels set in code, in locale order) -->
+    <TextView
+        style="@style/SettingsSection"
+        android:text="@string/alarm_heading_days" />
+
     <LinearLayout
         android:id="@+id/days"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:theme="@style/ToggleTheme">
+        android:orientation="horizontal">
 
         <ToggleButton style="@style/DayToggleButton" />
 
@@ -55,14 +79,16 @@
         <ToggleButton style="@style/DayToggleButton" />
 
         <ToggleButton style="@style/DayToggleButton" />
-
-        <androidx.appcompat.widget.SwitchCompat
-            android:id="@+id/on_off_button"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center_vertical"
-            android:contentDescription="@string/alarm_title" />
-
     </LinearLayout>
+
+    <!-- On / off -->
+    <androidx.appcompat.widget.SwitchCompat
+        android:id="@+id/on_off_button"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:layout_marginTop="16dp"
+        android:paddingHorizontal="3dp"
+        android:text="@string/alarm_enabled"
+        android:textSize="16sp" />
 
 </LinearLayout>

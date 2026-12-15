@@ -31,4 +31,5 @@
     <string name="key_pcm_mode" translatable="false">key_pcm_mode</string>
     <string name="key_play_last_radio" translatable="false">key_play_last_radio</string>
     <string name="key_radio_name" translatable="false">radio_name</string>
+    <string name="key_accent_color" translatable="false">key_accent_color</string>
 </resources>

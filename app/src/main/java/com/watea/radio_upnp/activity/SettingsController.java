@@ -26,28 +26,34 @@ package com.watea.radio_upnp.activity;
 import android.annotation.SuppressLint;
 import android.content.SharedPreferences;
 import android.content.res.Configuration;
+import android.content.res.TypedArray;
+import android.graphics.Color;
+import android.graphics.drawable.GradientDrawable;
 import android.view.LayoutInflater;
 import android.view.View;
-import android.widget.CheckBox;
+import android.widget.CompoundButton;
+import android.widget.TextView;
+import android.widget.LinearLayout;
 import android.widget.RadioButton;
 import android.widget.RadioGroup;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.appcompat.app.AlertDialog;
 
 import com.watea.radio_upnp.R;
 import com.watea.radio_upnp.model.Radios;
 import com.watea.radio_upnp.service.RadioService;
 
 class SettingsController {
+  // 7th colour of the palette (cyan)
+  private static final int DEFAULT_ACCENT_INDEX = 6;
   @NonNull
   private final MainActivity mainActivity;
   @NonNull
   private final SharedPreferences sharedPreferences;
   // Built on first show, once activity theme is set
   @Nullable
-  private AlertDialog alertDialog;
+  private Page page;
 
   SettingsController(@NonNull MainActivity mainActivity) {
     this.mainActivity = mainActivity;
@@ -61,6 +67,17 @@ class SettingsController {
       R.style.AppTheme_Light : R.style.AppTheme_Dark;
   }
 
+  // Theme overlay for the accent color chosen in settings
+  int getAccentOverlayResId() {
+    final TypedArray overlays = mainActivity.getResources().obtainTypedArray(R.array.accent_overlays);
+    try {
+      final int index = sharedPreferences.getInt(mainActivity.getString(R.string.key_accent_color), DEFAULT_ACCENT_INDEX);
+      return overlays.getResourceId(((index >= 0) && (index < overlays.length())) ? index : DEFAULT_ACCENT_INDEX, 0);
+    } finally {
+      overlays.recycle();
+    }
+  }
+
   boolean isTileLayout() {
     return getLayout() == Layout.TILE;
   }
@@ -70,10 +87,10 @@ class SettingsController {
   }
 
   void show() {
-    if (alertDialog == null) {
-      alertDialog = build();
+    if (page == null) {
+      page = build();
     }
-    alertDialog.show();
+    page.show();
   }
 
   @NonNull
@@ -88,17 +105,16 @@ class SettingsController {
 
   @NonNull
   @SuppressLint("InflateParams")
-  private AlertDialog build() {
-    final AlertDialog.Builder builder = new AlertDialog.Builder(mainActivity);
-    final View view = LayoutInflater.from(builder.getContext()).inflate(R.layout.view_settings, null);
+  private Page build() {
+    final View view = LayoutInflater.from(mainActivity).inflate(R.layout.view_settings, null);
     // Theme
     ((RadioButton) view.findViewById(getTheme().radioButtonId)).setChecked(true);
     ((RadioGroup) view.findViewById(R.id.theme_radio_group)).setOnCheckedChangeListener((group, checkedId) -> {
       final Theme theme = Theme.fromRadioButtonId(checkedId);
       if (theme != getTheme()) {
         sharedPreferences.edit().putString(mainActivity.getString(R.string.key_theme), theme.toString()).apply();
-        assert alertDialog != null;
-        alertDialog.dismiss();
+        assert page != null;
+        page.dismiss();
         mainActivity.recreate();
       }
     });
@@ -114,23 +130,59 @@ class SettingsController {
           .ifPresent(mainFragment -> ((MainFragment) mainFragment).setLayoutManager());
       }
     });
+    // Accent color: rows of round swatches
+    final LinearLayout accentContainer = view.findViewById(R.id.accent_color_container);
+    final int[] colors = mainActivity.getResources().getIntArray(R.array.accent_colors);
+    final int selected = sharedPreferences.getInt(mainActivity.getString(R.string.key_accent_color), DEFAULT_ACCENT_INDEX);
+    final float density = mainActivity.getResources().getDisplayMetrics().density;
+    final int size = Math.round(42 * density);
+    final int margin = Math.round(5 * density);
+    LinearLayout row = null;
+    for (int i = 0; i < colors.length; i++) {
+      if ((i % 6) == 0) {
+        row = new LinearLayout(mainActivity);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        accentContainer.addView(row);
+      }
+      final GradientDrawable swatch = new GradientDrawable();
+      swatch.setShape(GradientDrawable.RECTANGLE);
+      swatch.setCornerRadius(5 * density);
+      swatch.setColor(colors[i]);
+      if (i == selected) {
+        swatch.setStroke(Math.round(3 * density), Color.WHITE);
+      }
+      final View swatchView = new View(mainActivity);
+      swatchView.setBackground(swatch);
+      final LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(size, size);
+      layoutParams.setMargins(margin, margin, margin, margin);
+      final int index = i;
+      swatchView.setOnClickListener(v -> {
+        if (index != sharedPreferences.getInt(mainActivity.getString(R.string.key_accent_color), DEFAULT_ACCENT_INDEX)) {
+          sharedPreferences.edit().putInt(mainActivity.getString(R.string.key_accent_color), index).apply();
+          assert page != null;
+          page.dismiss();
+          mainActivity.recreate();
+        }
+      });
+      row.addView(swatchView, layoutParams);
+    }
     // PCM
     final boolean isPcm = sharedPreferences.getBoolean(mainActivity.getString(R.string.key_pcm_mode), RadioService.KEY_PCM_MODE_DEFAULT);
     ((RadioButton) view.findViewById(isPcm ? R.id.pcm_radio_button : R.id.passthrough_radio_button)).setChecked(true);
-    ((RadioGroup) view.findViewById(R.id.pcm_radio_group)).setOnCheckedChangeListener((group, checkedId) ->
-      sharedPreferences.edit().putBoolean(mainActivity.getString(R.string.key_pcm_mode), (checkedId == R.id.pcm_radio_button)).commit());
+    // One explanation, for the chosen mode
+    final TextView streamModeHint = view.findViewById(R.id.stream_mode_hint);
+    streamModeHint.setText(isPcm ? R.string.pcm_radio_button_hint : R.string.passthrough_radio_button_hint);
+    ((RadioGroup) view.findViewById(R.id.pcm_radio_group)).setOnCheckedChangeListener((group, checkedId) -> {
+      final boolean isPcmChecked = (checkedId == R.id.pcm_radio_button);
+      streamModeHint.setText(isPcmChecked ? R.string.pcm_radio_button_hint : R.string.passthrough_radio_button_hint);
+      sharedPreferences.edit().putBoolean(mainActivity.getString(R.string.key_pcm_mode), isPcmChecked).commit();
+    });
     // Play last radio
-    final CheckBox playLastRadioCheckBox = view.findViewById(R.id.play_last_radio_check_box);
+    final CompoundButton playLastRadioCheckBox = view.findViewById(R.id.play_last_radio_check_box);
     playLastRadioCheckBox.setChecked(isPlayLastRadio());
     playLastRadioCheckBox.setOnCheckedChangeListener((buttonView, isChecked) ->
       sharedPreferences.edit().putBoolean(mainActivity.getString(R.string.key_play_last_radio), isChecked).apply());
-    return builder
-      .setTitle(R.string.title_settings)
-      .setIcon(R.drawable.ic_settings_white_24dp)
-      .setView(view)
-      // Restore checked item
-      .setOnDismissListener(dialogInterface -> mainActivity.checkNavigationMenu())
-      .create();
+    return new Page(mainActivity, R.string.title_settings).setView(view);
   }
 
   private enum Layout {

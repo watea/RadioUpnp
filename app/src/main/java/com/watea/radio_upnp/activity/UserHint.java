@@ -23,44 +23,50 @@
 
 package com.watea.radio_upnp.activity;
 
-import android.content.Context;
 import android.content.SharedPreferences;
 
 import androidx.annotation.NonNull;
-import androidx.appcompat.app.AlertDialog;
+import androidx.annotation.Nullable;
 
+import com.google.android.material.snackbar.Snackbar;
 import com.watea.radio_upnp.R;
 import com.watea.radio_upnp.model.Radios;
 
+// Tip shown once in a snackbar (no pop-up), until "Got it"
 class UserHint {
   @NonNull
-  private final AlertDialog alertDialog;
+  private final MainActivity mainActivity;
+  @NonNull
+  private final SharedPreferences sharedPreferences;
+  @NonNull
+  private final String keyString;
+  private final int message;
   private final int delay;
   private boolean gotIt;
   private int count;
+  @Nullable
+  private Snackbar snackbar;
 
-  // Context must be an activity (dialog)
-  UserHint(@NonNull Context context, int key, int message, int delay) {
+  UserHint(@NonNull MainActivity mainActivity, int key, int message, int delay) {
+    this.mainActivity = mainActivity;
+    this.message = message;
     this.delay = delay;
-    final SharedPreferences sharedPreferences = Radios.getAppPreferences(context);
-    final String keyString = context.getString(key);
+    sharedPreferences = Radios.getAppPreferences(mainActivity);
+    keyString = mainActivity.getString(key);
     gotIt = sharedPreferences.getBoolean(keyString, false);
-    alertDialog = new AlertDialog.Builder(context)
-      .setMessage(message)
-      .setPositiveButton(
-        R.string.action_got_it,
-        (dialogInterface, i) -> sharedPreferences.edit().putBoolean(keyString, (gotIt = true)).apply())
-      .create();
   }
 
-  UserHint(@NonNull Context context, int key, int message) {
-    this(context, key, message, 0);
+  UserHint(@NonNull MainActivity mainActivity, int key, int message) {
+    this(mainActivity, key, message, 0);
   }
 
   void show() {
     count = (count < delay) ? count + 1 : count;
-    if (!alertDialog.isShowing() && !gotIt && (count >= delay)) {
-      alertDialog.show();
+    if (((snackbar == null) || !snackbar.isShown()) && !gotIt && (count >= delay)) {
+      snackbar = mainActivity.hint(
+        mainActivity.getString(message),
+        R.string.action_got_it,
+        () -> sharedPreferences.edit().putBoolean(keyString, (gotIt = true)).apply());
     }
   }
 }

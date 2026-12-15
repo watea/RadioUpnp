@@ -27,17 +27,18 @@ import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.Intent;
 import android.graphics.drawable.BitmapDrawable;
-import android.graphics.drawable.Drawable;
 import android.net.Uri;
 import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
+import android.content.res.ColorStateList;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
 
 import androidx.annotation.NonNull;
+import androidx.core.view.MenuItemCompat;
 import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -45,6 +46,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.watea.radio_upnp.BuildConfig;
 import com.watea.radio_upnp.R;
+import com.watea.radio_upnp.adapter.UiUtils;
 import com.watea.radio_upnp.adapter.RadiosMainAdapter;
 import com.watea.radio_upnp.cast.CastManager;
 import com.watea.radio_upnp.model.Radio;
@@ -94,6 +96,10 @@ public class MainFragment extends MainActivityFragment {
     assert getActivity() != null;
     // Force column count
     onConfigurationChanged(getActivity().getResources().getConfiguration());
+    // Layout (tile/row) may have changed in the Settings page
+    if (radiosRecyclerView != null) {
+      setLayoutManager();
+    }
   }
 
   @Override
@@ -173,6 +179,8 @@ public class MainFragment extends MainActivityFragment {
   @SuppressLint("NotifyDataSetChanged")
   void setLayoutManager() {
     final int tileSize = getResources().getDimensionPixelSize(R.dimen.tile_size);
+    final int margin = getResources().getDimensionPixelSize(R.dimen.app_horizontal_margin);
+    radiosRecyclerView.setPadding(margin, margin, margin, margin);
     radiosRecyclerView.setLayoutManager(getMainActivity().isTileLayout() ?
       new VarColumnGridLayoutManager(getContext(), tileSize) :
       new LinearLayoutManager(getContext(), LinearLayoutManager.VERTICAL, false));
@@ -232,11 +240,12 @@ public class MainFragment extends MainActivityFragment {
   }
 
   private void setPreferredMenuItem() {
-    // Dimmed when not filtering
-    final Drawable icon = preferredMenuItem.getIcon();
-    if (icon != null) {
-      icon.mutate().setAlpha(Radios.isPreferred() ? 255 : 128);
-    }
+    // Filled heart while showing favorites only; title is the long-press tooltip
+    final boolean isPreferred = Radios.isPreferred();
+    // Filled heart; accent colour while only favorites are shown
+    MenuItemCompat.setIconTintList(preferredMenuItem, ColorStateList.valueOf(
+      UiUtils.getThemeAttributeColor(requireContext(), isPreferred ? R.attr.appAccent : R.attr.barForeground)));
+    preferredMenuItem.setTitle(isPreferred ? R.string.action_show_all : R.string.action_show_favorites);
   }
 
   private static class VarColumnGridLayoutManager extends GridLayoutManager {

@@ -1,150 +1,105 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-
-    android:layout_width="wrap_content"
+    android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:padding="@dimen/app_margin"
-    android:theme="@style/AlertDialogTheme">
+    android:paddingHorizontal="@dimen/app_margin"
+    android:paddingBottom="@dimen/app_margin">
 
+    <!-- Theme -->
     <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="start"
-        android:text="@string/Theme"
-        android:textStyle="bold" />
+        style="@style/SettingsSection"
+        android:layout_marginTop="4dp"
+        android:text="@string/Theme" />
 
     <RadioGroup
         android:id="@+id/theme_radio_group"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content">
+        style="@style/SegmentGroup">
 
         <RadioButton
             android:id="@+id/system_radio_button"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:padding="@dimen/app_margin"
+            style="@style/SegmentButton"
             android:text="@string/system_radio_button" />
 
         <RadioButton
             android:id="@+id/dark_radio_button"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:padding="@dimen/app_margin"
+            style="@style/SegmentButton"
             android:text="@string/dark_radio_button" />
 
         <RadioButton
             android:id="@+id/light_radio_button"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:padding="@dimen/app_margin"
+            style="@style/SegmentButton"
             android:text="@string/light_radio_button" />
-
     </RadioGroup>
 
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:background="?android:attr/textColorPrimary" />
-
+    <!-- Accent color -->
     <TextView
+        style="@style/SettingsSection"
+        android:text="@string/accent_color" />
+
+    <!-- Swatches are added in code (SettingsController) -->
+    <LinearLayout
+        android:id="@+id/accent_color_container"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_gravity="start"
-        android:text="@string/Layout"
-        android:textStyle="bold" />
+        android:layout_gravity="center_horizontal"
+        android:orientation="vertical" />
+
+    <!-- Layout -->
+    <TextView
+        style="@style/SettingsSection"
+        android:text="@string/Layout" />
 
     <RadioGroup
         android:id="@+id/layout_radio_group"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content">
+        style="@style/SegmentGroup">
 
         <RadioButton
             android:id="@+id/tile_radio_button"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:padding="@dimen/app_margin"
+            style="@style/SegmentButton"
             android:text="@string/tile_radio_button" />
 
         <RadioButton
             android:id="@+id/row_radio_button"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:padding="@dimen/app_margin"
+            style="@style/SegmentButton"
             android:text="@string/row_radio_button" />
-
     </RadioGroup>
 
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:background="?android:attr/textColorPrimary" />
-
+    <!-- UPnP stream mode -->
     <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="start"
-        android:text="@string/upnp_stream_mode"
-        android:textStyle="bold" />
+        style="@style/SettingsSection"
+        android:text="@string/upnp_stream_mode" />
 
     <RadioGroup
         android:id="@+id/pcm_radio_group"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content">
+        style="@style/SegmentGroup">
 
         <RadioButton
             android:id="@+id/pcm_radio_button"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:padding="@dimen/app_margin"
+            style="@style/SegmentButton"
             android:text="@string/pcm_radio_button" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:paddingStart="@dimen/app_margin"
-            android:paddingEnd="@dimen/app_margin"
-            android:paddingBottom="@dimen/app_margin"
-            android:text="@string/pcm_radio_button_hint"
-            android:textAppearance="?android:attr/textAppearanceSmall"
-            android:textStyle="italic" />
 
         <RadioButton
             android:id="@+id/passthrough_radio_button"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:padding="@dimen/app_margin"
+            style="@style/SegmentButton"
             android:text="@string/passthrough_radio_button" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:paddingStart="@dimen/app_margin"
-            android:paddingEnd="@dimen/app_margin"
-            android:paddingBottom="@dimen/app_margin"
-            android:text="@string/passthrough_radio_button_hint"
-            android:textAppearance="?android:attr/textAppearanceSmall"
-            android:textStyle="italic" />
-
     </RadioGroup>
 
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:background="?android:attr/textColorPrimary" />
-
     <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="start"
-        android:text="@string/Miscellaneous"
-        android:textStyle="bold" />
+        android:id="@+id/stream_mode_hint"
+        style="@style/SettingsHint" />
 
-    <CheckBox
+    <!-- Startup -->
+    <TextView
+        style="@style/SettingsSection"
+        android:text="@string/Miscellaneous" />
+
+    <androidx.appcompat.widget.SwitchCompat
         android:id="@+id/play_last_radio_check_box"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:padding="@dimen/app_margin"
-        android:text="@string/play_last_radio_check_box" />
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:paddingHorizontal="3dp"
+        android:text="@string/play_last_radio_check_box"
+        android:textSize="15sp" />
 
 </LinearLayout>

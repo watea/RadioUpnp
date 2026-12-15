@@ -3,7 +3,8 @@
 
     <group
         android:id="@+id/main"
-        android:checkableBehavior="single">
+        android:checkableBehavior="single"
+        android:visible="false">
 
         <item
             android:id="@+id/action_home"

@@ -2,61 +2,87 @@
 <resources>
     <!-- Base application theme -->
     <style name="AppTheme" parent="Theme.AppCompat.DayNight.NoActionBar">
-        <item name="colorControlHighlight">@color/warm_amber</item>
-        <item name="colorAccent">@color/warm_orange</item>
+        <item name="colorControlHighlight">@color/accent_translucent</item>
+        <item name="appAccent">@color/accent_cyan</item>
+        <item name="colorAccent">?attr/appAccent</item>
         <item name="colorError">@color/dark_red</item>
         <item name="imageButtonStyle">@style/Widget.AppCompat.Button.Borderless</item>
         <item name="alertDialogTheme">@style/AlertDialogTheme</item>
-        <item name="android:textColorHighlight">@color/warm_amber</item>
-        <item name="android:textColorPrimaryDisableOnly">@color/warm_amber</item>
-        <item name="android:textColorHint">@color/warm_amber</item>
-        <item name="android:listDivider">@color/warm_amber</item>
+        <item name="android:textColorHighlight">?attr/appAccent</item>
+        <item name="colorControlActivated">?attr/appAccent</item>
+        <item name="android:textColorHint">@color/hint_text</item>
+        <item name="android:listDivider">?attr/appAccent</item>
         <item name="mediaRouteTheme">@style/MediaRouterTheme</item>
+        <item name="drawerArrowStyle">@style/BarDrawerArrow</item>
     </style>
 
     <style name="AppTheme.Dark" parent="AppTheme">
-        <item name="colorPrimary">@color/dark_brown</item>
-        <item name="colorPrimaryDark">@color/dark_brown</item>
-        <item name="android:textColor">@color/warm_beige</item>
-        <item name="android:textColorPrimary">@color/warm_beige</item>
-        <item name="android:textColorSecondary">@color/warm_beige</item>
-        <item name="android:colorAccent">@color/warm_amber</item>
-        <item name="android:windowBackground">@color/black</item>
+        <item name="barColor">@color/dark_bar</item>
+        <item name="barButtonColor">@color/dark_bar_button</item>
+        <item name="barForeground">@color/white</item>
+        <item name="colorPrimary">@color/dark_bar</item>
+        <item name="colorPrimaryDark">@color/dark_bar</item>
+        <item name="android:textColor">@color/dark_text</item>
+        <item name="android:textColorPrimary">@color/dark_text</item>
+        <item name="android:textColorSecondary">@color/dark_text</item>
+        <item name="android:colorAccent">?attr/appAccent</item>
+        <item name="android:textColorPrimaryDisableOnly">@color/dark_text</item>
+        <item name="android:windowBackground">@color/dark_window</item>
     </style>
 
     <style name="AppTheme.Light" parent="AppTheme">
-        <item name="colorPrimary">@color/warm_orange</item>
-        <item name="colorPrimaryDark">@color/warm_orange</item>
-        <item name="android:textColor">@color/dark_brown</item>
-        <item name="android:textColorPrimary">@color/dark_brown</item>
-        <item name="android:textColorSecondary">@color/dark_brown</item>
-        <item name="android:colorAccent">@color/dark_brown</item>
-        <item name="android:windowBackground">@color/warm_beige</item>
+        <item name="barColor">@color/light_bar</item>
+        <item name="barButtonColor">@color/light_bar_button</item>
+        <item name="barForeground">@color/light_text</item>
+        <item name="colorPrimary">@color/light_bar</item>
+        <item name="colorPrimaryDark">@color/light_bar</item>
+        <item name="android:textColor">@color/light_text</item>
+        <item name="android:textColorPrimary">@color/light_text</item>
+        <item name="android:textColorSecondary">@color/light_text</item>
+        <item name="android:colorAccent">?attr/appAccent</item>
+        <item name="android:textColorPrimaryDisableOnly">@color/light_text</item>
+        <item name="android:windowBackground">@color/light_window</item>
     </style>
 
     <style name="AppTheme.AppBarOverlay" parent="ThemeOverlay.AppCompat.DayNight.ActionBar">
-        <item name="colorButtonNormal">@color/white</item>
-        <item name="android:textColorPrimary">@color/white</item>
+        <item name="colorButtonNormal">?attr/barForeground</item>
+        <item name="colorControlNormal">?attr/barForeground</item>
+        <item name="android:textColorPrimary">?attr/barForeground</item>
+        <item name="actionMenuTextColor">?attr/barForeground</item>
+        <item name="drawerArrowStyle">@style/BarDrawerArrow</item>
+        <item name="actionButtonStyle">@style/ToolbarButton</item>
+    </style>
+
+    <style name="BarDrawerArrow" parent="Widget.AppCompat.DrawerArrowToggle">
+        <item name="color">?attr/barForeground</item>
+    </style>
+
+    <!-- Toolbar actions drawn as rounded buttons, not bare labels -->
+    <style name="ToolbarButton" parent="Widget.AppCompat.ActionButton">
+        <item name="android:background">@drawable/toolbar_button_background</item>
+        <item name="android:minWidth">52dp</item>
+        <item name="android:paddingStart">14dp</item>
+        <item name="android:paddingEnd">14dp</item>
     </style>
 
     <style name="SpinnerTheme" parent="@android:style/Widget.Holo.DropDownItem.Spinner">
         <item name="android:textSize">30sp</item>
-        <item name="android:textColor">@color/warm_amber</item>
-        <item name="android:popupBackground">@color/dark_brown</item>
+        <item name="android:textColor">?attr/appAccent</item>
+        <item name="android:popupBackground">?attr/barColor</item>
     </style>
 
     <style name="MediaRouterTheme" parent="Theme.MediaRouter">
-        <item name="android:colorBackground">@color/dark_brown</item>
-        <item name="android:textColor">@color/warm_beige</item>
-        <item name="android:textColorPrimary">@color/warm_beige</item>
-        <item name="android:textColorSecondary">@color/warm_amber</item>
+        <item name="android:colorBackground">@color/dark_bar</item>
+        <item name="android:textColor">@color/dark_text</item>
+        <item name="android:textColorPrimary">@color/dark_text</item>
+        <item name="android:textColorSecondary">?attr/appAccent</item>
     </style>
 
     <style name="AlertDialogTheme" parent="Theme.AppCompat.Dialog.Alert">
-        <item name="colorControlActivated">@color/warm_orange</item>
-        <item name="android:textColor">@color/warm_beige</item>
-        <item name="android:textColorPrimary">@color/warm_beige</item>
-        <item name="android:textColorHighlight">@color/warm_amber</item>
+        <item name="colorControlActivated">?attr/appAccent</item>
+        <item name="android:textColor">@color/dark_text</item>
+        <item name="android:textColorPrimary">@color/dark_text</item>
+        <item name="android:textColorHighlight">?attr/appAccent</item>
     </style>
 
     <!-- Checked is white, unchecked is grey -->
@@ -68,10 +94,109 @@
     <!-- Day labels are set in code, in locale order -->
     <style name="DayToggleButton">
         <item name="android:layout_width">0dp</item>
-        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_height">44dp</item>
         <item name="android:layout_weight">1</item>
+        <item name="android:layout_marginStart">2dp</item>
+        <item name="android:layout_marginEnd">2dp</item>
         <item name="android:minWidth">0dp</item>
-        <item name="android:textColor">@animator/day_selector</item>
+        <item name="android:minHeight">0dp</item>
+        <item name="android:background">@drawable/segment_background</item>
+        <item name="android:stateListAnimator">@null</item>
+        <item name="android:textColor">@color/segment_text</item>
+        <item name="android:textSize">15sp</item>
     </style>
 
+    <!-- Alarm / sleep: centred hint under a control -->
+    <style name="PageHint" parent="SettingsHint">
+        <item name="android:gravity">center_horizontal</item>
+    </style>
+
+
+    <!-- Settings: section title -->
+    <style name="SettingsSection">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">20dp</item>
+        <item name="android:layout_marginBottom">8dp</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:letterSpacing">0.05</item>
+        <item name="android:textColor">?attr/appAccent</item>
+    </style>
+
+    <!-- Settings: segmented button group -->
+    <style name="SegmentGroup">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:orientation">horizontal</item>
+    </style>
+
+    <style name="SegmentButton">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">44dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_marginStart">3dp</item>
+        <item name="android:layout_marginEnd">3dp</item>
+        <item name="android:button">@null</item>
+        <item name="android:background">@drawable/segment_background</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textColor">@color/segment_text</item>
+        <item name="android:textSize">15sp</item>
+    </style>
+
+    <!-- Settings: small explanation under a control -->
+    <style name="SettingsHint">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">6dp</item>
+        <item name="android:paddingHorizontal">3dp</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:alpha">0.7</item>
+    </style>
+
+    <!-- Form: field label -->
+    <style name="FormLabel">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">14dp</item>
+        <item name="android:layout_marginBottom">6dp</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:alpha">0.8</item>
+    </style>
+
+    <!-- Form: boxed text field -->
+    <style name="FormInput">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">48dp</item>
+        <item name="android:background">@drawable/input_background</item>
+        <item name="android:paddingHorizontal">12dp</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:singleLine">true</item>
+        <item name="android:importantForAutofill">no</item>
+    </style>
+
+    <!-- Same filled button as on pages -->
+    <style name="FormButton">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">44dp</item>
+        <item name="android:minWidth">96dp</item>
+        <item name="android:paddingHorizontal">16dp</item>
+        <item name="android:background">@drawable/page_button_background</item>
+        <item name="android:stateListAnimator">@null</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="android:textSize">15sp</item>
+    </style>
+
+    <!-- Form: dropdown, same box as text fields -->
+    <style name="FormDropdown">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">48dp</item>
+        <item name="android:background">@drawable/dropdown_background</item>
+        <item name="android:paddingEnd">40dp</item>
+        <item name="android:popupBackground">@drawable/dropdown_popup_background</item>
+        <item name="android:dropDownVerticalOffset">50dp</item>
+        <item name="android:spinnerMode">dropdown</item>
+    </style>
 </resources>

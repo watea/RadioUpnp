@@ -33,6 +33,8 @@ import android.graphics.BitmapFactory;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.provider.MediaStore;
+import android.view.MotionEvent;
+import android.widget.ImageButton;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.Menu;
@@ -43,6 +45,8 @@ import android.widget.TextView;
 import androidx.activity.EdgeToEdge;
 import androidx.activity.OnBackPressedCallback;
 import androidx.activity.SystemBarStyle;
+import androidx.appcompat.widget.Toolbar;
+import androidx.core.view.GravityCompat;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.ActionBarDrawerToggle;
@@ -56,7 +60,6 @@ import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentTransaction;
 
 import com.google.android.material.appbar.AppBarLayout;
-import com.google.android.material.appbar.CollapsingToolbarLayout;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.android.material.navigation.NavigationView;
 import com.google.android.material.snackbar.Snackbar;
@@ -67,6 +70,7 @@ import com.watea.radio_upnp.model.Radios;
 import com.watea.radio_upnp.service.NetworkProxy;
 
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.Map;
 
 public class MainActivity extends AppCompatActivity {
@@ -81,15 +85,34 @@ public class MainActivity extends AppCompatActivity {
         put(DonationFragment.class, R.id.action_donate);
       }
     };
+  // Bottom navigation item -> fragment
+  private static final Map<Integer, Class<? extends Fragment>> BOTTOM_NAVIGATION_FRAGMENTS =
+    new LinkedHashMap<>() {
+      {
+        put(R.id.nav_radios, MainFragment.class);
+        put(R.id.nav_search, SearchFragment.class);
+        put(R.id.nav_add, ItemAddFragment.class);
+        put(R.id.nav_modify, ModifyFragment.class);
+      }
+    };
   private DrawerLayout drawerLayout;
+  private Toolbar toolbar;
   private ActionBarDrawerToggle drawerToggle;
   private FloatingActionButton floatingActionButton;
   private Menu navigationMenu;
   @Nullable
   private AlertDialog loadingAlertDialog;
-  private AlertDialog aboutAlertDialog;
-  private UserHint toolbarUserHint;
-  private CollapsingToolbarLayout actionBarLayout;
+  private Page aboutPage;
+  // Permission request page (replaces the small snackbar)
+  private Page permissionPage;
+  private TextView permissionMessageTextView;
+  @Nullable
+  private Runnable permissionAction;
+  // Run once when coming back from a system permission screen
+  @Nullable
+  private Runnable afterPermissionReturn;
+  // Pages replacing pop-up dialogs, by id
+  private final Map<Integer, Page> pages = new HashMap<>();
   private AppBarLayout appBarLayout;
   private PlayerController playerController;
   private SleepController sleepController;
@@ -98,7 +121,6 @@ public class MainActivity extends AppCompatActivity {
   private ImportExportController importExportController;
   private ReportController reportController;
   private UpnpController upnpController;
-  private boolean isToolbarExpanded = true;
   private int navigationMenuCheckedId;
   private NetworkProxy networkProxy;
 
@@ -116,7 +138,15 @@ public class MainActivity extends AppCompatActivity {
   public boolean onOptionsItemSelected(@NonNull MenuItem item) {
     // Pass the event to ActionBarDrawerToggle, if it returns
     // true, then it has handled the app icon touch event
-    return drawerToggle.onOptionsItemSelected(item) || super.onOptionsItemSelected(item);
+    if (drawerToggle.onOptionsItemSelected(item)) {
+      return true;
+    }
+    // Back arrow (drawer indicator off): always go back
+    if (item.getItemId() == android.R.id.home) {
+      goBack();
+      return true;
+    }
+    return super.onOptionsItemSelected(item);
   }
 
   @Override
@@ -136,6 +166,7 @@ public class MainActivity extends AppCompatActivity {
     settingsController = new SettingsController(this);
     final int themeResId = settingsController.getThemeResId();
     setTheme(themeResId);
+    getTheme().applyStyle(settingsController.getAccentOverlayResId(), true);
     // System bars are drawn over windowBackground: icons follow the app theme, not the system one
     final SystemBarStyle systemBarStyle = (themeResId == R.style.AppTheme_Light) ?
       SystemBarStyle.light(Color.TRANSPARENT, Color.BLACK) :
@@ -147,27 +178,25 @@ public class MainActivity extends AppCompatActivity {
     setContentView(R.layout.activity_main);
     drawerLayout = findViewById(R.id.main_activity);
     // Edge-to-edge: the end of the scrolled content must stay above the navigation bar
-    final View nestedScrollView = findViewById(R.id.nested_scroll_view);
+    final View mainColumn = findViewById(R.id.main_column);
+    final View bottomNavigation = findViewById(R.id.bottom_navigation);
     ViewCompat.setOnApplyWindowInsetsListener(drawerLayout, (view, windowInsets) -> {
-      nestedScrollView.setPadding(0, 0, 0, windowInsets.getInsets(WindowInsetsCompat.Type.navigationBars()).bottom);
+      mainColumn.setPadding(0, windowInsets.getInsets(WindowInsetsCompat.Type.statusBars()).top, 0, 0);
+      bottomNavigation.setPadding(0, 0, 0, windowInsets.getInsets(WindowInsetsCompat.Type.navigationBars()).bottom);
       return windowInsets;
     });
     // ActionBar
     setSupportActionBar(findViewById(R.id.actionbar));
-    actionBarLayout = findViewById(R.id.actionbar_layout);
     sleepController = new SleepController(this);
-    playerController = new PlayerController(this, actionBarLayout, sleepController);
+    playerController = new PlayerController(this, findViewById(R.id.player_bar), sleepController);
     assert getSupportActionBar() != null;
     getSupportActionBar().setDisplayHomeAsUpEnabled(true);
     // AppBarLayout and Toolbar
-    toolbarUserHint = new UserHint(this, R.string.key_toolbar_got_it, R.string.toolbar_press, 50);
-    (appBarLayout = findViewById(R.id.appbar_layout)).addOnOffsetChangedListener(
-      (localAppBarLayout, verticalOffset) -> {
-        isToolbarExpanded = (verticalOffset == 0);
-        toolbarUserHint.show();
-      });
-    // Toggle expansion state, animate the transition
-    findViewById(R.id.actionbar).setOnClickListener(v -> setToolbarExpanded(!isToolbarExpanded));
+    appBarLayout = findViewById(R.id.appbar_layout);
+    // Bottom navigation
+    for (final Map.Entry<Integer, Class<? extends Fragment>> entry : BOTTOM_NAVIGATION_FRAGMENTS.entrySet()) {
+      findViewById(entry.getKey()).setOnClickListener(v -> onBottomNavigationSelected(entry.getValue()));
+    }
     // Alarm
     alarmController = new AlarmController(this);
     // Import/export
@@ -177,22 +206,33 @@ public class MainActivity extends AppCompatActivity {
     drawerToggle = new ActionBarDrawerToggle(this, drawerLayout, R.string.drawer_open, R.string.drawer_close);
     // Set the drawer toggle as the DrawerListener
     drawerLayout.addDrawerListener(drawerToggle);
+    // Toolbar arrow / hamburger handled directly (not through the options menu)
+    toolbar = findViewById(R.id.actionbar);
+    toolbar.setNavigationOnClickListener(v -> onNavigationTap());
+    attachNavigationTouch();
     // Navigation drawer
     final NavigationView navigationView = findViewById(R.id.navigation_view);
     navigationView.setNavigationItemSelectedListener(this::onNavigationItemSelected);
     navigationMenu = navigationView.getMenu();
-    // Build about dialog
-    final AlertDialog.Builder aboutAlertDialogBuilder = new AlertDialog.Builder(this);
-    final View aboutView = LayoutInflater.from(aboutAlertDialogBuilder.getContext()).inflate(R.layout.view_about, null);
+    // About page
+    final View aboutView = LayoutInflater.from(this).inflate(R.layout.view_about, null);
     ((TextView) aboutView.findViewById(R.id.version_name_text_view))
       .setText(BuildConfig.VERSION_NAME);
-    aboutAlertDialog = aboutAlertDialogBuilder
-      .setView(aboutView)
-      // Restore checked item
-      .setOnDismissListener(dialogInterface -> checkNavigationMenu())
-      .create();
+    aboutPage = new Page(this, R.string.title_about).setView(aboutView);
+    // Permission page
+    final View permissionView = LayoutInflater.from(this).inflate(R.layout.view_permission, null);
+    permissionMessageTextView = permissionView.findViewById(R.id.permission_message);
+    permissionPage = new Page(this, R.string.permission_page_title)
+      .setView(permissionView)
+      .addAction(R.string.action_not_now, false, () -> afterPermissionReturn = null)
+      .addAction(R.string.action_allow, true, () -> {
+        if (permissionAction != null) {
+          permissionAction.run();
+        }
+      });
     // UPnP
     upnpController = new UpnpController(this, playerController);
+    findViewById(R.id.nav_speakers).setOnClickListener(v -> onBottomNavigationSelected(this::showSpeakers));
     // FAB
     floatingActionButton = findViewById(R.id.floating_action_button);
     // Set fragment if context is not restored by Android
@@ -203,17 +243,7 @@ public class MainActivity extends AppCompatActivity {
     getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
       @Override
       public void handleOnBackPressed() {
-        final FragmentManager fragmentManager = getSupportFragmentManager();
-        // Avoid two ScrollView at same time
-        final Fragment currentFragment = getCurrentFragment();
-        if (currentFragment != null) {
-          fragmentManager.beginTransaction().remove(currentFragment).commit();
-        }
-        // Back or finish
-        fragmentManager.popBackStack();
-        if (fragmentManager.getBackStackEntryCount() == 0) {
-          finish();
-        }
+        goBack();
       }
     });
     // PlayerController init
@@ -288,9 +318,16 @@ public class MainActivity extends AppCompatActivity {
 
   void onFragmentResume(@NonNull MainActivityFragment mainActivityFragment) {
     invalidateOptionsMenu();
-    actionBarLayout.setTitle(getResources().getString(mainActivityFragment.getTitle()));
+    assert getSupportActionBar() != null;
+    getSupportActionBar().setTitle(mainActivityFragment.getTitle());
+    updateBottomNavigation(mainActivityFragment);
     floatingActionButton.setOnClickListener(mainActivityFragment.getFloatingActionButtonOnClickListener());
     floatingActionButton.setOnLongClickListener(mainActivityFragment.getFloatingActionButtonOnLongClickListener());
+    if (mainActivityFragment.hasFloatingActionButton()) {
+      floatingActionButton.show();
+    } else {
+      floatingActionButton.hide();
+    }
     final int resource = mainActivityFragment.getFloatingActionButtonResource();
     if (resource != MainActivityFragment.DEFAULT_RESOURCE) {
       floatingActionButton.setImageResource(resource);
@@ -301,9 +338,18 @@ public class MainActivity extends AppCompatActivity {
       checkNavigationMenu(menuId);
     }
     // Back button?
-    final boolean isMainFragment = getCurrentFragment() instanceof MainFragment;
+    final boolean isMainFragment = mainActivityFragment instanceof MainFragment;
     drawerToggle.setDrawerIndicatorEnabled(isMainFragment);
+    toolbar.post(this::attachNavigationTouch);
+    if (!isMainFragment) {
+      drawerLayout.closeDrawer(GravityCompat.START, false);
+    }
     drawerLayout.setDrawerLockMode(isMainFragment ? DrawerLayout.LOCK_MODE_UNLOCKED : DrawerLayout.LOCK_MODE_LOCKED_CLOSED);
+  }
+
+  // Back to the radio list (bottom navigation "Radios")
+  void showRadios() {
+    onBottomNavigationSelected(MainFragment.class);
   }
 
   void tell(int message) {
@@ -321,7 +367,6 @@ public class MainActivity extends AppCompatActivity {
 
   @NonNull
   Fragment setFragment(@NonNull Class<? extends Fragment> fragmentClass) {
-    final Fragment currentFragment = getCurrentFragment();
     final Fragment fragment;
     try {
       fragment = fragmentClass.getConstructor().newInstance();
@@ -330,6 +375,20 @@ public class MainActivity extends AppCompatActivity {
       Log.e(LOG_TAG, "setFragment: internal failure", exception);
       throw new RuntimeException();
     }
+    showFragment(fragment);
+    return fragment;
+  }
+
+  private void showFragment(@NonNull Fragment fragment) {
+    executePendingTransactions();
+    final Fragment currentFragment = getCurrentFragment();
+    // Same screen already shown: don't stack it twice (would need two back presses)
+    if ((currentFragment != null) && (currentFragment.getClass() == fragment.getClass())) {
+      if (!(fragment instanceof PageFragment) ||
+        (((PageFragment) currentFragment).getPageId() == ((PageFragment) fragment).getPageId())) {
+        return;
+      }
+    }
     final FragmentTransaction fragmentTransaction = getSupportFragmentManager().beginTransaction();
     // Register back if fragment exists
     if (currentFragment != null) {
@@ -337,7 +396,6 @@ public class MainActivity extends AppCompatActivity {
     }
     // Set
     fragmentTransaction.replace(R.id.content_frame, fragment).commit();
-    return fragment;
   }
 
   @NonNull
@@ -370,10 +428,41 @@ public class MainActivity extends AppCompatActivity {
 
   // onOk launches the system permission request, after the user has read why
   void showPermissionDialog(int message, @NonNull Runnable onOk) {
-    new AlertDialog.Builder(this)
-      .setMessage(message)
-      .setPositiveButton(android.R.string.ok, (dialogInterface, which) -> onOk.run())
-      .show();
+    showPermissionDialog(message, onOk, null);
+  }
+
+  // onReturn runs when the user comes back from the system screen opened by onOk
+  void showPermissionDialog(int message, @NonNull Runnable onOk, @Nullable Runnable onReturn) {
+    permissionMessageTextView.setText(message);
+    permissionAction = () -> {
+      afterPermissionReturn = onReturn;
+      onOk.run();
+    };
+    permissionPage.show();
+  }
+
+  @Override
+  protected void onResume() {
+    super.onResume();
+    if (afterPermissionReturn != null) {
+      final Runnable runnable = afterPermissionReturn;
+      afterPermissionReturn = null;
+      runnable.run();
+    }
+  }
+
+  // Message that stays until acted on or swiped (no pop-up)
+  @NonNull
+  Snackbar hint(@NonNull String message, int action, @NonNull Runnable onAction) {
+    final Snackbar snackbar = Snackbar.make(getWindow().getDecorView().getRootView(), message, Snackbar.LENGTH_INDEFINITE)
+      .setAction(action, view -> onAction.run());
+    final TextView textView = snackbar.getView().findViewById(com.google.android.material.R.id.snackbar_text);
+    if (textView != null) {
+      textView.setMaxLines(6);
+    }
+    snackbar.setActionTextColor(UiUtils.getThemeAttributeColor(this, R.attr.appAccent));
+    tell(snackbar);
+    return snackbar;
   }
 
   void runSafelyOnUiThread(@NonNull Runnable runnable) {
@@ -416,7 +505,7 @@ public class MainActivity extends AppCompatActivity {
     } else if (id == R.id.action_settings) {
       settingsController.show();
     } else if (id == R.id.action_about) {
-      aboutAlertDialog.show();
+      aboutPage.show();
     } else if (id == R.id.action_log) {
       reportController.send();
     } else {
@@ -427,13 +516,176 @@ public class MainActivity extends AppCompatActivity {
         }
       }
     }
-    drawerLayout.closeDrawers();
-    return true;
+    // Closed at once: a drawer still sliding when the page locks it would swallow taps
+    drawerLayout.closeDrawer(GravityCompat.START, false);
+    // Only fragment destinations stay checked
+    return FRAGMENT_MENU_IDS.containsValue(id);
   }
 
   private void checkNavigationMenu(int id) {
     navigationMenuCheckedId = id;
-    navigationMenu.findItem(navigationMenuCheckedId).setChecked(true);
+    // Main destinations are in the bottom navigation, not in the drawer
+    final MenuItem menuItem = navigationMenu.findItem(navigationMenuCheckedId);
+    if ((menuItem != null) && menuItem.isVisible()) {
+      menuItem.setChecked(true);
+    }
+  }
+
+  // Main destinations: always start from the radio list, so the back stack stays short
+  private void onBottomNavigationSelected(@NonNull Class<? extends Fragment> fragmentClass) {
+    final Fragment currentFragment = getCurrentFragment();
+    if ((currentFragment != null) && (currentFragment.getClass() == fragmentClass) && !(currentFragment instanceof PageFragment)) {
+      return;
+    }
+    onBottomNavigationSelected(() -> {
+      if (fragmentClass != MainFragment.class) {
+        setFragment(fragmentClass);
+      }
+    });
+  }
+
+  private void onBottomNavigationSelected(@NonNull Runnable then) {
+    backToRadios();
+    then.run();
+  }
+
+  private void backToRadios() {
+    executePendingTransactions();
+    final Fragment currentFragment = getCurrentFragment();
+    final FragmentManager fragmentManager = getSupportFragmentManager();
+    if (!(currentFragment instanceof MainFragment) && !fragmentManager.isStateSaved()) {
+      fragmentManager.popBackStackImmediate(null, FragmentManager.POP_BACK_STACK_INCLUSIVE);
+    }
+  }
+
+  // One press = one screen back. Pending screen changes are applied first,
+  // so a quick press never acts on a stale screen.
+  // Called directly (arrow, pages), not through the shared back dispatcher:
+  // another registered callback could take the event and drop it
+  void goBack() {
+    final FragmentManager fragmentManager = getSupportFragmentManager();
+    executePendingTransactions();
+    if (fragmentManager.getBackStackEntryCount() > 0) {
+      if (!fragmentManager.isStateSaved()) {
+        fragmentManager.popBackStackImmediate();
+      }
+    } else {
+      finish();
+    }
+  }
+
+  // Arrow on other screens, drawer on the radio list; decided at tap time
+  private void onNavigationTap() {
+    executePendingTransactions();
+    if (getCurrentFragment() instanceof MainFragment) {
+      if (drawerLayout.isDrawerOpen(GravityCompat.START)) {
+        drawerLayout.closeDrawer(GravityCompat.START);
+      } else {
+        drawerLayout.openDrawer(GravityCompat.START);
+      }
+    } else {
+      goBack();
+    }
+  }
+
+  // The navigation button keeps the whole gesture: parents (drawer edge detection...)
+  // may not intercept it, and the action runs on finger up, not on a posted click
+  @SuppressLint("ClickableViewAccessibility")
+  private void attachNavigationTouch() {
+    for (int i = 0; i < toolbar.getChildCount(); i++) {
+      final View child = toolbar.getChildAt(i);
+      if ((child instanceof ImageButton) &&
+        (((ImageButton) child).getDrawable() == toolbar.getNavigationIcon()) &&
+        (child.getTag(R.id.actionbar) == null)) {
+        child.setTag(R.id.actionbar, Boolean.TRUE);
+        child.setOnTouchListener((view, event) -> {
+          switch (event.getActionMasked()) {
+            case MotionEvent.ACTION_DOWN:
+              view.getParent().requestDisallowInterceptTouchEvent(true);
+              view.setPressed(true);
+              break;
+            case MotionEvent.ACTION_UP:
+              view.setPressed(false);
+              if ((event.getX() >= 0) && (event.getX() <= view.getWidth()) &&
+                (event.getY() >= 0) && (event.getY() <= view.getHeight())) {
+                onNavigationTap();
+              }
+              break;
+            case MotionEvent.ACTION_CANCEL:
+              view.setPressed(false);
+              break;
+            default:
+          }
+          return true;
+        });
+      }
+    }
+  }
+
+  // Applies queued fragment transactions; not possible while they are executing
+  private void executePendingTransactions() {
+    try {
+      getSupportFragmentManager().executePendingTransactions();
+    } catch (IllegalStateException illegalStateException) {
+      Log.d(LOG_TAG, "executePendingTransactions: not now", illegalStateException);
+    }
+  }
+
+  // UPnP/DLNA speakers (bottom navigation)
+  private void showSpeakers() {
+    if (networkProxy.isOnLan()) {
+      upnpController.showDialog();
+    } else {
+      tell(R.string.lan_required);
+    }
+  }
+
+  int registerPage(@NonNull Page page) {
+    final int id = pages.size();
+    pages.put(id, page);
+    return id;
+  }
+
+  @Nullable
+  Page getPage(int id) {
+    return pages.get(id);
+  }
+
+  void showPage(@NonNull Page page) {
+    final Fragment currentFragment = getCurrentFragment();
+    if ((currentFragment instanceof PageFragment) && (((PageFragment) currentFragment).getPage() == page)) {
+      return;
+    }
+    showFragment(PageFragment.newInstance(page.getId()));
+  }
+
+  void closePage(@NonNull Page page) {
+    final Fragment currentFragment = getCurrentFragment();
+    if ((currentFragment instanceof PageFragment) && (((PageFragment) currentFragment).getPage() == page)) {
+      goBack();
+    }
+  }
+
+  private void updateBottomNavigation(@NonNull MainActivityFragment mainActivityFragment) {
+    final int selectedId;
+    if (mainActivityFragment instanceof MainFragment) {
+      selectedId = R.id.nav_radios;
+    } else if (mainActivityFragment instanceof SearchRootFragment) {
+      selectedId = R.id.nav_search;
+    } else if (mainActivityFragment instanceof ItemAddFragment) {
+      selectedId = R.id.nav_add;
+    } else if ((mainActivityFragment instanceof ModifyFragment) || (mainActivityFragment instanceof ItemModifyFragment)) {
+      selectedId = R.id.nav_modify;
+    } else if ((mainActivityFragment instanceof PageFragment) && (((PageFragment) mainActivityFragment).getPage() != null)) {
+      //noinspection DataFlowIssue
+      selectedId = ((PageFragment) mainActivityFragment).getPage().bottomNavigationId;
+    } else {
+      selectedId = View.NO_ID;
+    }
+    for (final int id : BOTTOM_NAVIGATION_FRAGMENTS.keySet()) {
+      findViewById(id).setSelected(id == selectedId);
+    }
+    findViewById(R.id.nav_speakers).setSelected(R.id.nav_speakers == selectedId);
   }
 
   @Nullable

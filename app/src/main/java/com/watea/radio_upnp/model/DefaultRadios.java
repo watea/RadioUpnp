@@ -57,11 +57,6 @@ class DefaultRadios {
       "https://icecast.radiofrance.fr/francemusique-hifi.aac?id=radiofrance&cy-pub=0",
       "https://www.francemusique.fr/"),
     new DefaultRadio(
-      "EUROPE1",
-      R.drawable.logo_europe1,
-      "http://europe1.lmn.fm/europe1.mp3",
-      "https://www.europe1.fr/"),
-    new DefaultRadio(
       "RFM",
       R.drawable.logo_rfm,
       "http://rfm.lmn.fm/rfm.mp3",
@@ -110,7 +105,12 @@ class DefaultRadios {
       "FIP ROCK",
       R.drawable.logo_fip,
       "https://stream.radiofrance.fr/fiprock/fiprock_hifi.m3u8?id=radiofrance",
-      "https://www.radiofrance.fr/fip/radio-rock"));
+      "https://www.radiofrance.fr/fip/radio-rock"),
+    new DefaultRadio(
+      "LE MELLOTRON",
+      R.drawable.logo_mellotron,
+      "https://listen.radioking.com/radio/477719/stream/534044",
+      "https://www.lemellotron.com/"));
 
   @NonNull
   static List<Radio> get(@NonNull Context context) {

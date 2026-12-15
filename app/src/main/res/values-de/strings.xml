@@ -69,9 +69,9 @@
     <string name="radio_not_defined">Sender konnte in der Datenbank nicht gefunden werden!</string>
     <string name="copied_to_clipboard">Information wurde in die Zwischenablage kopiert!</string>
     <string name="server_not_available">Server ist nicht verfügbar. Bitte später probieren&#8230;</string>
-    <string name="country">[Bitte Land auswählen]</string>
-    <string name="radio_tag">[Bitte Tag auswählen]</string>
-    <string name="bitrate">[Bitte Bitrate auswählen]</string>
+    <string name="country">Bitte Land auswählen</string>
+    <string name="radio_tag">Bitte Tag auswählen</string>
+    <string name="bitrate">Bitte Bitrate auswählen</string>
     <string name="no_radio_found">Kein Sender gefunden!</string>
     <string name="alarm_title">Wecker</string>
     <string name="alarm_not_available">Wecker nicht verfügbar, bitte später probieren&#8230;</string>

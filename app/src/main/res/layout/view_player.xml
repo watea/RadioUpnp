@@ -1,85 +1,103 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- Now playing bar: [logo] [name / track / bitrate] [favourite] [play] -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
 
+    android:id="@+id/player_bar"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:layout_marginTop="40dp">
+    android:layout_height="76dp"
+    android:background="?attr/barColor"
+    android:elevation="0dp"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingStart="8dp"
+    android:paddingEnd="4dp"
+    android:theme="@style/AppTheme.AppBarOverlay"
+    android:visibility="gone">
 
     <ImageView
         android:id="@+id/album_art_image_view"
-        android:layout_width="@dimen/tile_size"
-        android:layout_height="@dimen/tile_size"
-        android:layout_alignParentStart="true"
-        android:layout_margin="@dimen/app_horizontal_margin"
+        android:layout_width="60dp"
+        android:layout_height="60dp"
+        android:contentDescription="@string/player_track_history"
+        android:scaleType="fitCenter"
         tools:ignore="ContentDescription" />
 
     <LinearLayout
         android:id="@+id/played_radio_linear_layout"
-        android:layout_width="wrap_content"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_toEndOf="@id/album_art_image_view"
+        android:layout_marginStart="12dp"
+        android:layout_weight="1"
         android:orientation="vertical"
         android:visibility="invisible">
 
         <TextView
             android:id="@+id/played_radio_name_text_view"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:ellipsize="marquee"
             android:singleLine="true"
-            android:textAllCaps="true"
-            android:textSize="20sp"
+            android:textColor="?attr/barForeground"
+            android:textSize="17sp"
             android:textStyle="bold" />
 
         <TextView
             android:id="@+id/played_radio_information_text_view"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:alpha="0.9"
             android:ellipsize="marquee"
             android:marqueeRepeatLimit="marquee_forever"
-            android:singleLine="true" />
+            android:singleLine="true"
+            android:textColor="?attr/barForeground"
+            android:textSize="14sp" />
 
         <TextView
             android:id="@+id/played_radio_rate_text_view"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content" />
-
-        <ImageButton
-            android:id="@+id/preferred_image_button"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_gravity="start"
-            android:contentDescription="@string/preferred"
-            app:srcCompat="@drawable/ic_star_border_white_24dp" />
+            android:alpha="0.6"
+            android:singleLine="true"
+            android:textColor="?attr/barForeground"
+            android:textSize="11sp" />
 
     </LinearLayout>
 
+    <!-- Favourite toggle (heart, distinct from the list filter) -->
+    <ImageButton
+        android:id="@+id/preferred_image_button"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:contentDescription="@string/preferred"
+        app:srcCompat="@drawable/ic_favorite_border_white_24dp"
+        app:tint="?attr/barForeground" />
+
     <FrameLayout
         android:id="@+id/play_frame_layout"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_alignParentEnd="true"
-        android:layout_alignParentBottom="true"
-        android:layout_margin="@dimen/app_horizontal_margin">
+        android:layout_width="56dp"
+        android:layout_height="56dp">
 
         <ImageButton
             android:id="@+id/play_image_button"
-            android:layout_width="@dimen/tile_size"
-            android:layout_height="@dimen/tile_size"
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:contentDescription="@string/player_play_pause"
+            android:scaleType="fitCenter"
+            android:padding="8dp"
             android:visibility="invisible"
             app:srcCompat="@drawable/ic_play_arrow_white_24dp"
-            app:tint="@animator/play_selector"
-            tools:ignore="ContentDescription" />
+            app:tint="@animator/play_selector" />
 
         <ProgressBar
             android:id="@+id/progress_bar"
-            android:layout_width="@dimen/tile_size"
-            android:layout_height="@dimen/tile_size"
-            android:indeterminateTint="?attr/android:textColorSecondary"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_gravity="center"
+            android:indeterminateTint="?attr/barForeground"
             android:visibility="invisible" />
 
     </FrameLayout>
 
-</RelativeLayout>
+</LinearLayout>

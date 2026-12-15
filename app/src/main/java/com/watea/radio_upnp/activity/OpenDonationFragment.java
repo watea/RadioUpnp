@@ -51,6 +51,11 @@ public class OpenDonationFragment extends MainActivityFragment {
   }
 
   @Override
+  boolean hasFloatingActionButton() {
+    return true;
+  }
+
+  @Override
   int getFloatingActionButtonResource() {
     return R.drawable.ic_email_white_24dp;
   }

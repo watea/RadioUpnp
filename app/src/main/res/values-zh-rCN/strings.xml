@@ -69,9 +69,9 @@
     <string name="radio_not_defined">在数据库中找不到该电台！</string>
     <string name="copied_to_clipboard">信息已复制到剪贴板！</string>
     <string name="server_not_available">服务器不可用。请稍后重试&#8230;</string>
-    <string name="country">[请选择国家]</string>
-    <string name="radio_tag">[请选择标签]</string>
-    <string name="bitrate">[请选择比特率]</string>
+    <string name="country">请选择国家</string>
+    <string name="radio_tag">请选择标签</string>
+    <string name="bitrate">请选择比特率</string>
     <string name="no_radio_found">未找到电台！</string>
     <string name="alarm_title">闹钟</string>
     <string name="alarm_not_available">闹钟不可用，请稍后重试&#8230;</string>

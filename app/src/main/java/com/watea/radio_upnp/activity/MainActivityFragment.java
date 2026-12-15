@@ -118,6 +118,11 @@ public abstract class MainActivityFragment extends Fragment {
 
   abstract int getFloatingActionButtonResource();
 
+  // Floating button is only used where no other place fits
+  boolean hasFloatingActionButton() {
+    return false;
+  }
+
   abstract int getTitle();
 
   abstract void onCreateView(@NonNull View view, @Nullable ViewGroup container);
@@ -160,7 +165,7 @@ public abstract class MainActivityFragment extends Fragment {
 
   void onBackPressed() {
     assert getActivity() != null;
-    getActivity().getOnBackPressedDispatcher().onBackPressed();
+    getMainActivity().goBack();
   }
 
   void flushKeyboard() {

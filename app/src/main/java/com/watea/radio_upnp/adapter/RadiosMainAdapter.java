@@ -25,7 +25,9 @@ package com.watea.radio_upnp.adapter;
 
 import android.content.Context;
 import android.graphics.Bitmap;
+import android.graphics.Color;
 import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.GradientDrawable;
 import android.net.Uri;
 import android.view.View;
 import android.view.ViewGroup;
@@ -33,6 +35,7 @@ import android.view.ViewGroup;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.DiffUtil;
+import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.watea.radio_upnp.R;
@@ -46,6 +49,8 @@ import java.util.function.Consumer;
 import java.util.function.Supplier;
 
 public class RadiosMainAdapter extends RadiosDisplayAdapter<RadiosMainAdapter.ViewHolder> {
+  @Nullable
+  private RecyclerView attachedRecyclerView;
   @NonNull
   private final CurrentRadioListenerSetter currentRadioListenerSetter;
   @NonNull
@@ -140,18 +145,25 @@ public class RadiosMainAdapter extends RadiosDisplayAdapter<RadiosMainAdapter.Vi
     boolean onLongClick(@Nullable Uri webPageUri);
   }
 
+  @Override
+  public void onAttachedToRecyclerView(@NonNull RecyclerView recyclerView) {
+    super.onAttachedToRecyclerView(recyclerView);
+    attachedRecyclerView = recyclerView;
+  }
+
   public class ViewHolder extends RadiosDisplayAdapter<?>.ViewHolder {
     private final int backgroundColor;
-    private final int windowBackgroundColor;
+    private final int currentBackgroundColor;
     private final int textColor;
     @NonNull
     private final Context context;
 
     ViewHolder(@NonNull View itemView) {
       super(itemView, R.id.row_radio_name_text_view);
-      backgroundColor = getTextViewColor(android.R.attr.colorPrimary);
+      // Neutral tiles; the playing radio uses the accent colour
+      backgroundColor = getTextViewColor(R.attr.barColor);
+      currentBackgroundColor = getTextViewColor(R.attr.appAccent);
       textColor = getTextViewColor(android.R.attr.textColorPrimary);
-      windowBackgroundColor = getTextViewColor(android.R.attr.windowBackground);
       radioTextView.setOnLongClickListener(v -> ((Listener) listener).onLongClick(radio.getWebPageUri()));
       context = itemView.getContext();
     }
@@ -159,16 +171,25 @@ public class RadiosMainAdapter extends RadiosDisplayAdapter<RadiosMainAdapter.Vi
     @Override
     void setView(@NonNull Radio radio) {
       super.setView(radio);
-      // Change background color for current radio
-      final int radioBackgroundColor = (radio == currentRadio) ? backgroundColor : getDominantColor(this.radio.getIcon());
-      radioTextView.setBackgroundColor(radioBackgroundColor);
-      radioTextView.setTextColor(
-        (UiUtils.hasSufficientContrast(textColor, radioBackgroundColor) ||
-          UiUtils.isMoreThanHalfTransparent(radioBackgroundColor)) ?
-          textColor : windowBackgroundColor);
-      final int tileSize = context.getResources().getDimensionPixelSize(R.dimen.tile_size);
+      final boolean isCurrent = (radio == currentRadio);
+      final float density = context.getResources().getDisplayMetrics().density;
+      final GradientDrawable background = new GradientDrawable();
+      background.setColor(isCurrent ? currentBackgroundColor : backgroundColor);
+      background.setCornerRadius(5 * density);
+      radioTextView.setBackground(background);
+      radioTextView.setTextColor(isCurrent ? Color.WHITE : textColor);
       final boolean isTile = isTileLayout.getAsBoolean();
-      radioTextView.getLayoutParams().width = isTile ? tileSize : ViewGroup.LayoutParams.MATCH_PARENT;
+      final int margin = context.getResources().getDimensionPixelSize(R.dimen.app_horizontal_margin);
+      // Tiles fill their grid cell: same gap between tiles in both directions
+      int tileSize = context.getResources().getDimensionPixelSize(R.dimen.tile_size);
+      if (isTile && (attachedRecyclerView != null) && (attachedRecyclerView.getLayoutManager() instanceof GridLayoutManager)) {
+        final int innerWidth = attachedRecyclerView.getWidth() - attachedRecyclerView.getPaddingStart() - attachedRecyclerView.getPaddingEnd();
+        final int spanCount = ((GridLayoutManager) attachedRecyclerView.getLayoutManager()).getSpanCount();
+        if (innerWidth > 0) {
+          tileSize = (innerWidth / spanCount) - 2 * margin;
+        }
+      }
+      radioTextView.getLayoutParams().width = ViewGroup.LayoutParams.MATCH_PARENT;
       radioTextView.getLayoutParams().height = isTile ? tileSize : context.getResources().getDimensionPixelSize(R.dimen.row_height);
     }
 

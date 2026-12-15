@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Selected tab: bar-button tone behind it, plus ripple on touch -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="@color/accent_translucent">
+    <item>
+        <selector>
+            <item android:state_selected="true">
+                <inset
+                    android:insetLeft="4dp"
+                    android:insetTop="5dp"
+                    android:insetRight="4dp"
+                    android:insetBottom="5dp">
+                    <shape android:shape="rectangle">
+                        <solid android:color="?attr/barButtonColor" />
+                        <corners android:radius="5dp" />
+                    </shape>
+                </inset>
+            </item>
+            <item>
+                <color android:color="@android:color/transparent" />
+            </item>
+        </selector>
+    </item>
+</ripple>

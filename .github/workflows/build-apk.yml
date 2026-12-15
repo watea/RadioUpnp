@@ -1,0 +1,33 @@
+name: Build APK
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools'
+          log-accepted-android-sdk-licenses: false
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Build APK (open flavor, debug-signed)
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleOpenDebug
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RadioUpnp-apk
+          path: app/build/outputs/apk/open/debug/*.apk

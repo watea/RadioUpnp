@@ -31,8 +31,8 @@
             android:layout_toStartOf="@+id/row_modify_radio_move_image_button"
             android:contentDescription="@string/preferred"
             android:gravity="center"
-            app:srcCompat="@drawable/ic_star_border_white_24dp"
-            app:tint="?attr/colorControlHighlight" />
+            app:srcCompat="@drawable/ic_favorite_border_white_24dp"
+            app:tint="?android:attr/textColorPrimary" />
 
         <ImageButton
             android:id="@id/row_modify_radio_move_image_button"
@@ -43,13 +43,13 @@
             android:contentDescription="@string/action_move"
             android:gravity="center"
             app:srcCompat="@drawable/ic_drag_indicator_white_24dp"
-            app:tint="?attr/colorControlHighlight" />
+            app:tint="?android:attr/textColorPrimary" />
 
     </RelativeLayout>
 
     <View
         android:layout_width="match_parent"
         android:layout_height="1dp"
-        android:background="?attr/colorPrimary" />
+        android:background="?attr/appAccent" />
 
 </LinearLayout>

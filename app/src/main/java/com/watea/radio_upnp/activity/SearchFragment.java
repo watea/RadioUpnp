@@ -26,7 +26,6 @@ package com.watea.radio_upnp.activity;
 import android.annotation.SuppressLint;
 import android.content.Context;
 import android.graphics.Bitmap;
-import android.text.InputFilter;
 import android.util.Log;
 import android.view.View;
 import android.view.ViewGroup;
@@ -71,22 +70,11 @@ public class SearchFragment extends SearchRootFragment {
   private static final int MAX_RADIOS = 200;
   private static final int MAX_AND_RADIOS = 1000;
   private static final int MAX_TAGS = 200;
-  private static final InputFilter NO_SPACE_INPUT_FILTER = (source, start, end, dest, dstart, dend) -> {
-    final StringBuilder stringBuilder = new StringBuilder();
-    for (int i = start; i < end; i++) {
-      final char c = source.charAt(i);
-      if (!Character.isWhitespace(c)) {
-        stringBuilder.append(c);
-      }
-    }
-    return (stringBuilder.length() == end - start) ? null : stringBuilder;
-  };
   private final List<String> countries = new ArrayList<>();
   private final List<String> radioTags = new ArrayList<>();
   private final List<String> bitrates = new ArrayList<>();
   private RadioBrowserClient radioBrowserClient;
   private EditText word1EditText;
-  private EditText word2EditText;
   private Spinner countrySpinner;
   private Spinner radioTagSpinner;
   private Spinner bitrateSpinner;
@@ -131,10 +119,6 @@ public class SearchFragment extends SearchRootFragment {
     radioTagSpinner = searchView.findViewById(R.id.radio_tag_spinner);
     bitrateSpinner = searchView.findViewById(R.id.rate_spinner);
     word1EditText = searchView.findViewById(R.id.word1_edit_text);
-    word2EditText = searchView.findViewById(R.id.word2_edit_text);
-    for (final EditText editText : List.of(word1EditText, word2EditText)) {
-      editText.setFilters(new InputFilter[]{NO_SPACE_INPUT_FILTER});
-    }
   }
 
   @Override
@@ -147,17 +131,38 @@ public class SearchFragment extends SearchRootFragment {
     } catch (NumberFormatException numberFormatException) {
       Log.w(LOG_TAG, "getStations: invalid bitrate format: " + bitrate);
     }
-    final String word1 = getWord(word1EditText);
-    final String word2 = getWord(word2EditText);
-    if (word1.isEmpty() || word2.isEmpty()) {
-      return getStations(word1.isEmpty() ? word2 : word1, MAX_RADIOS);
+    // Several keywords: directory name search uses the longest one,
+    // then every keyword must appear in name, tags or location
+    final String text = getWord(word1EditText);
+    final List<String> keywords = new ArrayList<>();
+    for (final String keyword : text.split("\\s+")) {
+      if (!keyword.isEmpty()) {
+        keywords.add(normalize(keyword));
+      }
     }
-    final JSONArray stations = getStations(word1, MAX_AND_RADIOS);
+    if (keywords.size() <= 1) {
+      return getStations(text, MAX_RADIOS);
+    }
+    String longest = keywords.get(0);
+    for (final String keyword : keywords) {
+      if (keyword.length() > longest.length()) {
+        longest = keyword;
+      }
+    }
+    final JSONArray stations = getStations(longest, MAX_AND_RADIOS);
     final JSONArray result = new JSONArray();
-    final String normalizedWord2 = normalize(word2);
     for (int i = 0; (i < stations.length()) && (result.length() < MAX_RADIOS); i++) {
       final JSONObject station = stations.getJSONObject(i);
-      if (normalize(station.optString("name")).contains(normalizedWord2)) {
+      final String haystack = normalize(station.optString("name") + " " + station.optString("tags") + " " +
+        station.optString("state") + " " + station.optString("country"));
+      boolean isMatching = true;
+      for (final String keyword : keywords) {
+        if (!haystack.contains(keyword)) {
+          isMatching = false;
+          break;
+        }
+      }
+      if (isMatching) {
         result.put(station);
       }
     }

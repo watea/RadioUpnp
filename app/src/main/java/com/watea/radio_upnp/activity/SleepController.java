@@ -36,7 +36,6 @@ import android.widget.NumberPicker;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
-import androidx.appcompat.app.AlertDialog;
 import androidx.media3.session.MediaController;
 import androidx.media3.session.SessionCommand;
 
@@ -53,7 +52,7 @@ class SleepController {
   @NonNull
   private final SharedPreferences sharedPreferences;
   @NonNull
-  private final AlertDialog alertDialog;
+  private final Page page;
   @NonNull
   private final ActivityResultLauncher<String> notificationPermissionLauncher;
 
@@ -61,26 +60,20 @@ class SleepController {
   SleepController(@NonNull MainActivity mainActivity) {
     this.mainActivity = mainActivity;
     sharedPreferences = Radios.getAppPreferences(mainActivity);
-    final AlertDialog.Builder builder = new AlertDialog.Builder(mainActivity);
-    final View view = LayoutInflater.from(builder.getContext()).inflate(R.layout.view_sleep, null);
+    final View view = LayoutInflater.from(mainActivity).inflate(R.layout.view_sleep, null);
     final NumberPicker minutePicker = view.findViewById(R.id.numberPicker);
     minutePicker.setMinValue(SLEEP_MIN);
     minutePicker.setMaxValue(SLEEP_MAX);
     minutePicker.setValue(getSleep());
     minutePicker.setOnValueChangedListener((picker, oldVal, newVal) ->
       sharedPreferences.edit().putInt(mainActivity.getString(R.string.key_sleep), newVal).apply());
-    alertDialog = builder
-      .setTitle(R.string.title_sleep)
-      .setIcon(R.drawable.ic_hourglass_bottom_white_24dp)
+    page = new Page(mainActivity, R.string.title_sleep)
       .setView(view)
-      .setPositiveButton(R.string.action_start, (dialogInterface, i) -> mainActivity.getPlayerController().setSleep(true))
-      .setNegativeButton(R.string.action_stop, (dialogInterface, i) -> mainActivity.getPlayerController().setSleep(false))
-      // Restore checked item
-      .setOnDismissListener(dialogInterface -> mainActivity.checkNavigationMenu())
-      .create();
+      .addAction(R.string.action_stop, false, () -> mainActivity.getPlayerController().setSleep(false))
+      .addAction(R.string.action_start, true, () -> mainActivity.getPlayerController().setSleep(true));
     notificationPermissionLauncher = mainActivity.registerForActivityResult(
       new ActivityResultContracts.RequestPermission(),
-      isGranted -> alertDialog.show());
+      isGranted -> page.show());
   }
 
   void show() {
@@ -88,7 +81,7 @@ class SleepController {
       (mainActivity.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED)) {
       notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS);
     } else {
-      alertDialog.show();
+      page.show();
     }
   }
 
