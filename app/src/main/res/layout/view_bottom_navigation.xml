@@ -22,7 +22,7 @@
         android:singleLine="true"
         android:text="@string/nav_radios"
         android:textColor="@color/bottom_nav_item"
-        android:textSize="12sp"
+        android:textSize="11sp"
         app:drawableTint="@color/bottom_nav_item"
         app:drawableTopCompat="@drawable/ic_radio_white_24dp" />
 
@@ -39,7 +39,7 @@
         android:singleLine="true"
         android:text="@string/title_search"
         android:textColor="@color/bottom_nav_item"
-        android:textSize="12sp"
+        android:textSize="11sp"
         app:drawableTint="@color/bottom_nav_item"
         app:drawableTopCompat="@drawable/ic_search_white_24dp" />
 
@@ -56,7 +56,7 @@
         android:singleLine="true"
         android:text="@string/title_item_add"
         android:textColor="@color/bottom_nav_item"
-        android:textSize="12sp"
+        android:textSize="11sp"
         app:drawableTint="@color/bottom_nav_item"
         app:drawableTopCompat="@drawable/ic_playlist_add_white_24dp" />
 
@@ -73,8 +73,25 @@
         android:singleLine="true"
         android:text="@string/title_modify"
         android:textColor="@color/bottom_nav_item"
-        android:textSize="12sp"
+        android:textSize="11sp"
         app:drawableTint="@color/bottom_nav_item"
         app:drawableTopCompat="@drawable/ic_edit_white_24dp" />
+
+    <TextView
+        android:id="@+id/nav_speakers"
+        android:layout_width="0dp"
+        android:layout_height="64dp"
+        android:layout_weight="1"
+        android:background="@drawable/bottom_nav_item_background"
+        android:drawablePadding="2dp"
+        android:gravity="center"
+        android:paddingTop="10dp"
+        android:paddingBottom="8dp"
+        android:singleLine="true"
+        android:text="@string/nav_speakers"
+        android:textColor="@color/bottom_nav_item"
+        android:textSize="11sp"
+        app:drawableTint="@color/bottom_nav_item"
+        app:drawableTopCompat="@drawable/ic_cast_warm_24dp" />
 
 </LinearLayout>

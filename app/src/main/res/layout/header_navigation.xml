@@ -5,7 +5,7 @@
     android:layout_width="fill_parent"
     android:layout_height="140dp"
     android:layout_alignParentTop="true"
-    android:background="@drawable/wallhaven">
+    android:background="?attr/appAccent">
 
     <ImageView
         android:layout_width="@dimen/tile_size"

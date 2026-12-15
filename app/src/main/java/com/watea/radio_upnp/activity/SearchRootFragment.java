@@ -36,7 +36,6 @@ import android.widget.ProgressBar;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.appcompat.app.AlertDialog;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -58,13 +57,13 @@ import java.util.concurrent.Future;
 public abstract class SearchRootFragment extends MainActivityFragment {
   private static final String LOG_TAG = SearchRootFragment.class.getSimpleName();
   private final ExecutorService searchExecutor = Executors.newSingleThreadExecutor();
-  private FrameLayout defaultFrameLayout;
+  private View defaultFrameLayout;
+  private View searchButton;
   private ProgressBar progressBar;
   private LinearLayout linearLayout;
   private int searchSessionId;
   @Nullable
   private Future<?> currentSearchFuture;
-  private AlertDialog searchAlertDialog;
   private RadiosSearchAdapter radiosSearchAdapter;
   private boolean isServerAvailable;
 
@@ -73,7 +72,7 @@ public abstract class SearchRootFragment extends MainActivityFragment {
     super.onResume();
     // Build search dialog if not yet done
     if (!isServerAvailable) {
-      handleSearchAlertDialog();
+      loadSearchForm();
     }
   }
 
@@ -99,19 +98,19 @@ public abstract class SearchRootFragment extends MainActivityFragment {
 
   @Override
   int getLayout() {
-    return R.layout.content_main;
+    return R.layout.content_search;
+  }
+
+  // Form is on the page
+  @Override
+  boolean hasFloatingActionButton() {
+    return false;
   }
 
   @Override
   @NonNull
   View.OnClickListener getFloatingActionButtonOnClickListener() {
     return v -> {
-      // If search dialog already built, use it, or else build it
-      if (isServerAvailable) {
-        searchAlertDialog.show();
-      } else {
-        handleSearchAlertDialog();
-      }
     };
   }
 
@@ -132,9 +131,15 @@ public abstract class SearchRootFragment extends MainActivityFragment {
     radiosRecyclerView.setLayoutManager(new LinearLayoutManager(view.getContext()));
     defaultFrameLayout = view.findViewById(R.id.default_frame_layout);
     assert getContext() != null;
-    final AlertDialog.Builder searchAlertDialogBuilder = new AlertDialog.Builder(getContext());
-    final View searchView = LayoutInflater.from(searchAlertDialogBuilder.getContext()).inflate(viewId, null);
+    final ViewGroup formContainer = view.findViewById(R.id.search_form_container);
+    final View searchView = LayoutInflater.from(getContext()).inflate(viewId, formContainer, false);
+    formContainer.addView(searchView);
     progressBar = searchView.findViewById(R.id.progressBar);
+    searchButton = searchView.findViewById(R.id.search_button);
+    searchButton.setOnClickListener(v -> {
+      flushKeyboard();
+      search();
+    });
     linearLayout = searchView.findViewById(R.id.linearLayout);
     radiosSearchAdapter = new RadiosSearchAdapter(radiosRecyclerView);
     radiosSearchAdapter.setSelectionListener(() -> {
@@ -142,16 +147,6 @@ public abstract class SearchRootFragment extends MainActivityFragment {
         getActivity().invalidateOptionsMenu();
       }
     });
-    searchAlertDialog = searchAlertDialogBuilder
-      .setView(searchView)
-      .setPositiveButton(R.string.action_go, (dialogInterface, i) -> search())
-      // Closing the form with nothing to show: leave Search
-      .setOnCancelListener(dialogInterface -> {
-        if (!radiosSearchAdapter.hasRadios() && isResumed()) {
-          onBackPressed();
-        }
-      })
-      .create();
     return searchView;
   }
 
@@ -182,7 +177,7 @@ public abstract class SearchRootFragment extends MainActivityFragment {
   private void search() {
     final int currentSession = ++searchSessionId;
     radiosSearchAdapter.clear();
-    defaultFrameLayout.setVisibility(View.VISIBLE);
+    defaultFrameLayout.setVisibility(View.GONE);
     tell(R.string.wait_search);
     cancelSearch();
     currentSearchFuture = searchExecutor.submit(() -> {
@@ -206,17 +201,17 @@ public abstract class SearchRootFragment extends MainActivityFragment {
                 return;
               }
               radiosSearchAdapter.add(radio);
-              if (defaultFrameLayout.getVisibility() == View.VISIBLE) {
-                defaultFrameLayout.setVisibility(View.INVISIBLE);
-              }
             });
           }
         } catch (JSONException | MalformedURLException exception) {
           Log.w(LOG_TAG, "search: malformed JSON for radio");
         }
       }
-      protectedRunOnUiThread(() ->
-        tell(((currentSession == searchSessionId) && (radiosSearchAdapter.getItemCount() == 0)) ? R.string.no_radio_found : R.string.search_done));
+      protectedRunOnUiThread(() -> {
+        final boolean isEmpty = (currentSession == searchSessionId) && (radiosSearchAdapter.getItemCount() == 0);
+        defaultFrameLayout.setVisibility(isEmpty ? View.VISIBLE : View.GONE);
+        tell(isEmpty ? R.string.no_radio_found : R.string.search_done);
+      });
     });
   }
 
@@ -227,31 +222,28 @@ public abstract class SearchRootFragment extends MainActivityFragment {
     }
   }
 
-  private void handleSearchAlertDialog() {
+  private void loadSearchForm() {
     clearDialog();
     linearLayout.setVisibility(View.GONE);
     progressBar.setVisibility(View.VISIBLE);
-    searchAlertDialog.show();
-    searchAlertDialog.getButton(AlertDialog.BUTTON_POSITIVE).setVisibility(View.GONE);
     currentSearchFuture = searchExecutor.submit(() -> {
       try {
         fetchDialogItems();
         isServerAvailable = true;
       } catch (IOException | JSONException exception) {
-        Log.w(LOG_TAG, "handleSearchAlertDialog: radioBrowserServer fetch error", exception);
+        Log.w(LOG_TAG, "loadSearchForm: radioBrowserServer fetch error", exception);
         isServerAvailable = false;
       }
       protectedRunOnUiThread(() -> {
+        progressBar.setVisibility(View.GONE);
         if (isServerAvailable) {
           setDialogItems();
           linearLayout.setVisibility(View.VISIBLE);
-          progressBar.setVisibility(View.INVISIBLE);
-          searchAlertDialog.getButton(AlertDialog.BUTTON_POSITIVE).setVisibility(View.VISIBLE);
         } else {
           tell(R.string.server_not_available);
-          searchAlertDialog.hide();
         }
       });
     });
   }
+
 }

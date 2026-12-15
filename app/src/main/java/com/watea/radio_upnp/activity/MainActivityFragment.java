@@ -118,8 +118,9 @@ public abstract class MainActivityFragment extends Fragment {
 
   abstract int getFloatingActionButtonResource();
 
+  // Floating button is only used where no other place fits
   boolean hasFloatingActionButton() {
-    return true;
+    return false;
   }
 
   abstract int getTitle();

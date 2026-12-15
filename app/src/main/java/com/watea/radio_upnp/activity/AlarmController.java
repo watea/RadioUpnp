@@ -46,7 +46,6 @@ import android.widget.ToggleButton;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.widget.SwitchCompat;
 
 import com.watea.radio_upnp.R;
@@ -70,7 +69,7 @@ class AlarmController {
   @NonNull
   private final ToggleButton[] dayButtons = new ToggleButton[7];
   @NonNull
-  private final AlertDialog alertDialog;
+  private final Page page;
   @NonNull
   private final UserHint batteryOptimisationUserHint;
   @NonNull
@@ -80,7 +79,7 @@ class AlarmController {
     public void onServiceConnected(ComponentName componentName, IBinder service) {
       alarmService = (AlarmService.AlarmServiceBinder) service;
       alarmService.setListener(() -> {
-        if (alertDialog.isShowing()) {
+        if (page.isShowing) {
           onOffButton.setChecked(false);
         }
       });
@@ -103,8 +102,7 @@ class AlarmController {
     this.mainActivity = mainActivity;
     // Build alert dialogs
     batteryOptimisationUserHint = new UserHint(mainActivity, R.string.key_battery_optimization_press_got_it, R.string.battery_optimization);
-    final AlertDialog.Builder alertDialogBuilder = new AlertDialog.Builder(mainActivity);
-    final View view = LayoutInflater.from(alertDialogBuilder.getContext()).inflate(R.layout.view_alarm, null);
+    final View view = LayoutInflater.from(mainActivity).inflate(R.layout.view_alarm, null);
     timePicker = view.findViewById(R.id.timePicker);
     timePicker.setIs24HourView(true);
     onOffButton = view.findViewById(R.id.on_off_button);
@@ -138,13 +136,7 @@ class AlarmController {
       dayButton.setOnClickListener(v -> onDaysChanged());
       dayButtons[day - 1] = dayButton;
     }
-    alertDialog = alertDialogBuilder
-      .setTitle(R.string.title_alarm)
-      .setIcon(R.drawable.ic_alarm_white_24dp)
-      .setView(view)
-      // Restore checked item
-      .setOnDismissListener(dialogInterface -> mainActivity.checkNavigationMenu())
-      .create();
+    page = new Page(mainActivity, R.string.title_alarm).setView(view);
   }
 
   void launch() {
@@ -185,7 +177,7 @@ class AlarmController {
     if (isPossible) {
       timePicker.setOnTimeChangedListener(timePickerOnTimeChangedListener);
     }
-    alertDialog.show();
+    page.show();
   }
 
   void onActivityStart() {
@@ -246,7 +238,7 @@ class AlarmController {
 
   // Closes the dialog, which would hide the message
   private void abort(int message) {
-    alertDialog.dismiss();
+    page.dismiss();
     mainActivity.tell(message);
   }
 

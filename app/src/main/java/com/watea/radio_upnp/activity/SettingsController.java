@@ -38,7 +38,6 @@ import android.widget.RadioGroup;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.appcompat.app.AlertDialog;
 
 import com.watea.radio_upnp.R;
 import com.watea.radio_upnp.model.Radios;
@@ -51,7 +50,7 @@ class SettingsController {
   private final SharedPreferences sharedPreferences;
   // Built on first show, once activity theme is set
   @Nullable
-  private AlertDialog alertDialog;
+  private Page page;
 
   SettingsController(@NonNull MainActivity mainActivity) {
     this.mainActivity = mainActivity;
@@ -85,10 +84,10 @@ class SettingsController {
   }
 
   void show() {
-    if (alertDialog == null) {
-      alertDialog = build();
+    if (page == null) {
+      page = build();
     }
-    alertDialog.show();
+    page.show();
   }
 
   @NonNull
@@ -103,17 +102,16 @@ class SettingsController {
 
   @NonNull
   @SuppressLint("InflateParams")
-  private AlertDialog build() {
-    final AlertDialog.Builder builder = new AlertDialog.Builder(mainActivity);
-    final View view = LayoutInflater.from(builder.getContext()).inflate(R.layout.view_settings, null);
+  private Page build() {
+    final View view = LayoutInflater.from(mainActivity).inflate(R.layout.view_settings, null);
     // Theme
     ((RadioButton) view.findViewById(getTheme().radioButtonId)).setChecked(true);
     ((RadioGroup) view.findViewById(R.id.theme_radio_group)).setOnCheckedChangeListener((group, checkedId) -> {
       final Theme theme = Theme.fromRadioButtonId(checkedId);
       if (theme != getTheme()) {
         sharedPreferences.edit().putString(mainActivity.getString(R.string.key_theme), theme.toString()).apply();
-        assert alertDialog != null;
-        alertDialog.dismiss();
+        assert page != null;
+        page.dismiss();
         mainActivity.recreate();
       }
     });
@@ -144,7 +142,8 @@ class SettingsController {
         accentContainer.addView(row);
       }
       final GradientDrawable swatch = new GradientDrawable();
-      swatch.setShape(GradientDrawable.OVAL);
+      swatch.setShape(GradientDrawable.RECTANGLE);
+      swatch.setCornerRadius(5 * density);
       swatch.setColor(colors[i]);
       if (i == selected) {
         swatch.setStroke(Math.round(3 * density), Color.WHITE);
@@ -157,8 +156,8 @@ class SettingsController {
       swatchView.setOnClickListener(v -> {
         if (index != sharedPreferences.getInt(mainActivity.getString(R.string.key_accent_color), 0)) {
           sharedPreferences.edit().putInt(mainActivity.getString(R.string.key_accent_color), index).apply();
-          assert alertDialog != null;
-          alertDialog.dismiss();
+          assert page != null;
+          page.dismiss();
           mainActivity.recreate();
         }
       });
@@ -174,13 +173,7 @@ class SettingsController {
     playLastRadioCheckBox.setChecked(isPlayLastRadio());
     playLastRadioCheckBox.setOnCheckedChangeListener((buttonView, isChecked) ->
       sharedPreferences.edit().putBoolean(mainActivity.getString(R.string.key_play_last_radio), isChecked).apply());
-    return builder
-      .setTitle(R.string.title_settings)
-      .setIcon(R.drawable.ic_settings_white_24dp)
-      .setView(view)
-      // Restore checked item
-      .setOnDismissListener(dialogInterface -> mainActivity.checkNavigationMenu())
-      .create();
+    return new Page(mainActivity, R.string.title_settings).setView(view);
   }
 
   private enum Layout {

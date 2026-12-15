@@ -97,7 +97,9 @@ public class MainActivity extends AppCompatActivity {
   private Menu navigationMenu;
   @Nullable
   private AlertDialog loadingAlertDialog;
-  private AlertDialog aboutAlertDialog;
+  private Page aboutPage;
+  // Pages replacing pop-up dialogs, by id
+  private final Map<Integer, Page> pages = new HashMap<>();
   private AppBarLayout appBarLayout;
   private PlayerController playerController;
   private SleepController sleepController;
@@ -195,18 +197,14 @@ public class MainActivity extends AppCompatActivity {
     final NavigationView navigationView = findViewById(R.id.navigation_view);
     navigationView.setNavigationItemSelectedListener(this::onNavigationItemSelected);
     navigationMenu = navigationView.getMenu();
-    // Build about dialog
-    final AlertDialog.Builder aboutAlertDialogBuilder = new AlertDialog.Builder(this);
-    final View aboutView = LayoutInflater.from(aboutAlertDialogBuilder.getContext()).inflate(R.layout.view_about, null);
+    // About page
+    final View aboutView = LayoutInflater.from(this).inflate(R.layout.view_about, null);
     ((TextView) aboutView.findViewById(R.id.version_name_text_view))
       .setText(BuildConfig.VERSION_NAME);
-    aboutAlertDialog = aboutAlertDialogBuilder
-      .setView(aboutView)
-      // Restore checked item
-      .setOnDismissListener(dialogInterface -> checkNavigationMenu())
-      .create();
+    aboutPage = new Page(this, R.string.title_about).setView(aboutView);
     // UPnP
     upnpController = new UpnpController(this, playerController);
+    findViewById(R.id.nav_speakers).setOnClickListener(v -> onBottomNavigationSelected(this::showSpeakers));
     // FAB
     floatingActionButton = findViewById(R.id.floating_action_button);
     // Set fragment if context is not restored by Android
@@ -347,7 +345,6 @@ public class MainActivity extends AppCompatActivity {
 
   @NonNull
   Fragment setFragment(@NonNull Class<? extends Fragment> fragmentClass) {
-    final Fragment currentFragment = getCurrentFragment();
     final Fragment fragment;
     try {
       fragment = fragmentClass.getConstructor().newInstance();
@@ -356,6 +353,12 @@ public class MainActivity extends AppCompatActivity {
       Log.e(LOG_TAG, "setFragment: internal failure", exception);
       throw new RuntimeException();
     }
+    showFragment(fragment);
+    return fragment;
+  }
+
+  private void showFragment(@NonNull Fragment fragment) {
+    final Fragment currentFragment = getCurrentFragment();
     final FragmentTransaction fragmentTransaction = getSupportFragmentManager().beginTransaction();
     // Register back if fragment exists
     if (currentFragment != null) {
@@ -363,7 +366,6 @@ public class MainActivity extends AppCompatActivity {
     }
     // Set
     fragmentTransaction.replace(R.id.content_frame, fragment).commit();
-    return fragment;
   }
 
   @NonNull
@@ -396,10 +398,21 @@ public class MainActivity extends AppCompatActivity {
 
   // onOk launches the system permission request, after the user has read why
   void showPermissionDialog(int message, @NonNull Runnable onOk) {
-    new AlertDialog.Builder(this)
-      .setMessage(message)
-      .setPositiveButton(android.R.string.ok, (dialogInterface, which) -> onOk.run())
-      .show();
+    hint(getString(message), android.R.string.ok, onOk);
+  }
+
+  // Message that stays until acted on or swiped (no pop-up)
+  @NonNull
+  Snackbar hint(@NonNull String message, int action, @NonNull Runnable onAction) {
+    final Snackbar snackbar = Snackbar.make(getWindow().getDecorView().getRootView(), message, Snackbar.LENGTH_INDEFINITE)
+      .setAction(action, view -> onAction.run());
+    final TextView textView = snackbar.getView().findViewById(com.google.android.material.R.id.snackbar_text);
+    if (textView != null) {
+      textView.setMaxLines(6);
+    }
+    snackbar.setActionTextColor(UiUtils.getThemeAttributeColor(this, R.attr.appAccent));
+    tell(snackbar);
+    return snackbar;
   }
 
   void runSafelyOnUiThread(@NonNull Runnable runnable) {
@@ -442,7 +455,7 @@ public class MainActivity extends AppCompatActivity {
     } else if (id == R.id.action_settings) {
       settingsController.show();
     } else if (id == R.id.action_about) {
-      aboutAlertDialog.show();
+      aboutPage.show();
     } else if (id == R.id.action_log) {
       reportController.send();
     } else {
@@ -454,7 +467,8 @@ public class MainActivity extends AppCompatActivity {
       }
     }
     drawerLayout.closeDrawers();
-    return true;
+    // Only fragment destinations stay checked
+    return FRAGMENT_MENU_IDS.containsValue(id);
   }
 
   private void checkNavigationMenu(int id) {
@@ -469,9 +483,23 @@ public class MainActivity extends AppCompatActivity {
   // Main destinations: always start from the radio list, so the back stack stays short
   private void onBottomNavigationSelected(@NonNull Class<? extends Fragment> fragmentClass) {
     final Fragment currentFragment = getCurrentFragment();
-    if ((currentFragment != null) && (currentFragment.getClass() == fragmentClass)) {
+    if ((currentFragment != null) && (currentFragment.getClass() == fragmentClass) && !(currentFragment instanceof PageFragment)) {
       return;
     }
+    onBottomNavigationSelected(() -> {
+      if (fragmentClass != MainFragment.class) {
+        setFragment(fragmentClass);
+      }
+    });
+  }
+
+  private void onBottomNavigationSelected(@NonNull Runnable then) {
+    backToRadios();
+    then.run();
+  }
+
+  private void backToRadios() {
+    final Fragment currentFragment = getCurrentFragment();
     final FragmentManager fragmentManager = getSupportFragmentManager();
     if (!(currentFragment instanceof MainFragment)) {
       // Avoid two ScrollView at same time (as for back)
@@ -480,8 +508,40 @@ public class MainActivity extends AppCompatActivity {
       }
       fragmentManager.popBackStackImmediate(null, FragmentManager.POP_BACK_STACK_INCLUSIVE);
     }
-    if (fragmentClass != MainFragment.class) {
-      setFragment(fragmentClass);
+  }
+
+  // UPnP/DLNA speakers (bottom navigation)
+  private void showSpeakers() {
+    if (networkProxy.isOnLan()) {
+      upnpController.showDialog();
+    } else {
+      tell(R.string.lan_required);
+    }
+  }
+
+  int registerPage(@NonNull Page page) {
+    final int id = pages.size();
+    pages.put(id, page);
+    return id;
+  }
+
+  @Nullable
+  Page getPage(int id) {
+    return pages.get(id);
+  }
+
+  void showPage(@NonNull Page page) {
+    final Fragment currentFragment = getCurrentFragment();
+    if ((currentFragment instanceof PageFragment) && (((PageFragment) currentFragment).getPage() == page)) {
+      return;
+    }
+    showFragment(PageFragment.newInstance(page.getId()));
+  }
+
+  void closePage(@NonNull Page page) {
+    final Fragment currentFragment = getCurrentFragment();
+    if ((currentFragment instanceof PageFragment) && (((PageFragment) currentFragment).getPage() == page)) {
+      getOnBackPressedDispatcher().onBackPressed();
     }
   }
 
@@ -495,12 +555,16 @@ public class MainActivity extends AppCompatActivity {
       selectedId = R.id.nav_add;
     } else if ((mainActivityFragment instanceof ModifyFragment) || (mainActivityFragment instanceof ItemModifyFragment)) {
       selectedId = R.id.nav_modify;
+    } else if ((mainActivityFragment instanceof PageFragment) && (((PageFragment) mainActivityFragment).getPage() != null)) {
+      //noinspection DataFlowIssue
+      selectedId = ((PageFragment) mainActivityFragment).getPage().bottomNavigationId;
     } else {
       selectedId = View.NO_ID;
     }
     for (final int id : BOTTOM_NAVIGATION_FRAGMENTS.keySet()) {
       findViewById(id).setSelected(id == selectedId);
     }
+    findViewById(R.id.nav_speakers).setSelected(R.id.nav_speakers == selectedId);
   }
 
   @Nullable

@@ -2,16 +2,16 @@
 <resources>
     <!-- Base application theme -->
     <style name="AppTheme" parent="Theme.AppCompat.DayNight.NoActionBar">
-        <item name="colorControlHighlight">@color/warm_amber</item>
+        <item name="colorControlHighlight">@color/accent_translucent</item>
         <item name="appAccent">@color/warm_orange</item>
         <item name="colorAccent">?attr/appAccent</item>
         <item name="colorError">@color/dark_red</item>
         <item name="imageButtonStyle">@style/Widget.AppCompat.Button.Borderless</item>
         <item name="alertDialogTheme">@style/AlertDialogTheme</item>
-        <item name="android:textColorHighlight">@color/warm_amber</item>
-        <item name="android:textColorPrimaryDisableOnly">@color/warm_amber</item>
+        <item name="android:textColorHighlight">?attr/appAccent</item>
+        <item name="colorControlActivated">?attr/appAccent</item>
         <item name="android:textColorHint">@color/hint_text</item>
-        <item name="android:listDivider">@color/warm_amber</item>
+        <item name="android:listDivider">?attr/appAccent</item>
         <item name="mediaRouteTheme">@style/MediaRouterTheme</item>
     </style>
 
@@ -21,7 +21,8 @@
         <item name="android:textColor">@color/warm_beige</item>
         <item name="android:textColorPrimary">@color/warm_beige</item>
         <item name="android:textColorSecondary">@color/warm_beige</item>
-        <item name="android:colorAccent">@color/warm_amber</item>
+        <item name="android:colorAccent">?attr/appAccent</item>
+        <item name="android:textColorPrimaryDisableOnly">@color/warm_beige</item>
         <item name="android:windowBackground">@color/black</item>
     </style>
 
@@ -31,7 +32,8 @@
         <item name="android:textColor">@color/dark_brown</item>
         <item name="android:textColorPrimary">@color/dark_brown</item>
         <item name="android:textColorSecondary">@color/dark_brown</item>
-        <item name="android:colorAccent">@color/dark_brown</item>
+        <item name="android:colorAccent">?attr/appAccent</item>
+        <item name="android:textColorPrimaryDisableOnly">@color/dark_brown</item>
         <item name="android:windowBackground">@color/warm_beige</item>
     </style>
 
@@ -51,7 +53,7 @@
 
     <style name="SpinnerTheme" parent="@android:style/Widget.Holo.DropDownItem.Spinner">
         <item name="android:textSize">30sp</item>
-        <item name="android:textColor">@color/warm_amber</item>
+        <item name="android:textColor">?attr/appAccent</item>
         <item name="android:popupBackground">@color/dark_brown</item>
     </style>
 
@@ -59,14 +61,14 @@
         <item name="android:colorBackground">@color/dark_brown</item>
         <item name="android:textColor">@color/warm_beige</item>
         <item name="android:textColorPrimary">@color/warm_beige</item>
-        <item name="android:textColorSecondary">@color/warm_amber</item>
+        <item name="android:textColorSecondary">?attr/appAccent</item>
     </style>
 
     <style name="AlertDialogTheme" parent="Theme.AppCompat.Dialog.Alert">
         <item name="colorControlActivated">?attr/appAccent</item>
         <item name="android:textColor">@color/warm_beige</item>
         <item name="android:textColorPrimary">@color/warm_beige</item>
-        <item name="android:textColorHighlight">@color/warm_amber</item>
+        <item name="android:textColorHighlight">?attr/appAccent</item>
     </style>
 
     <!-- Checked is white, unchecked is grey -->

@@ -148,4 +148,8 @@
     <string name="action_show_all">Afficher toutes les radios</string>
     <string name="accent_color">Couleur d\'accent</string>
     <string name="test_stream">Tester le flux</string>
+    <string name="nav_speakers">Enceintes</string>
+    <string name="title_speakers">Enceintes (UPnP/DLNA)</string>
+    <string name="title_playlist">Titres récents</string>
+    <string name="action_search">Rechercher</string>
 </resources>

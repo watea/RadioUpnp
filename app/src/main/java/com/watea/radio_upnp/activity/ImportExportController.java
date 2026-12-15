@@ -35,7 +35,6 @@ import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.appcompat.app.AlertDialog;
 
 import com.watea.radio_upnp.R;
 import com.watea.radio_upnp.model.Radio;
@@ -58,9 +57,22 @@ class ImportExportController {
   @NonNull
   private final List<ActivityResultLauncher<Intent>> launchers = new ArrayList<>();
 
+  @NonNull
+  private final Page exportPage;
+  @NonNull
+  private final Page importPage;
+
   // Must be called before activity is started
   ImportExportController(@NonNull MainActivity mainActivity) {
     this.mainActivity = mainActivity;
+    exportPage = new Page(mainActivity, R.string.title_export)
+      .setMessage(R.string.export_message)
+      .addAction(R.string.action_csv_export, false, () -> launch(Action.CSV_EXPORT))
+      .addAction(R.string.action_json_export, true, () -> launch(Action.JSON_EXPORT));
+    importPage = new Page(mainActivity, R.string.title_import)
+      .setMessage(R.string.import_message)
+      .addAction(R.string.action_csv_export, false, () -> launch(Action.CSV_IMPORT))
+      .addAction(R.string.action_json_export, true, () -> launch(Action.JSON_IMPORT));
     for (final Action action : Action.values()) {
       launchers.add(mainActivity.registerForActivityResult(
         new ActivityResultContracts.StartActivityForResult(),
@@ -69,25 +81,11 @@ class ImportExportController {
   }
 
   void launchExport() {
-    showDialog(R.string.title_export, R.drawable.ic_output_white_24dp, R.string.export_message, Action.CSV_EXPORT, Action.JSON_EXPORT);
+    exportPage.show();
   }
 
   void launchImport() {
-    showDialog(R.string.title_import, R.drawable.ic_exit_to_app_white_24dp, R.string.import_message, Action.CSV_IMPORT, Action.JSON_IMPORT);
-  }
-
-  // Neutral button is CSV, positive is JSON
-  private void showDialog(int title, int icon, int message, @NonNull Action csvAction, @NonNull Action jsonAction) {
-    new AlertDialog.Builder(mainActivity)
-      .setTitle(title)
-      .setIcon(icon)
-      .setMessage(message)
-      .setNeutralButton(R.string.action_csv_export, (dialog, which) -> launch(csvAction))
-      .setPositiveButton(R.string.action_json_export, (dialog, which) -> launch(jsonAction))
-      // Restore checked item
-      .setOnDismissListener(dialogInterface -> mainActivity.checkNavigationMenu())
-      .create()
-      .show();
+    importPage.show();
   }
 
   private void launch(@NonNull Action action) {

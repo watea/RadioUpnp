@@ -44,7 +44,6 @@ import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
-import androidx.appcompat.app.AlertDialog;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -68,7 +67,7 @@ class UpnpController {
   @NonNull
   private final UpnpDevicesAdapter upnpDevicesAdapter;
   @NonNull
-  private final AlertDialog alertDialog;
+  private final Page page;
   @NonNull
   private final ActivityResultLauncher<String> localNetworkPermissionLauncher;
   private final AndroidUpnpService.Listener androidUpnpServiceListener = new AndroidUpnpService.Listener() {
@@ -140,8 +139,7 @@ class UpnpController {
     if (!hasLocalNetworkPermission()) {
       localNetworkPermissionLauncher.launch(Manifest.permission.ACCESS_LOCAL_NETWORK);
     }
-    final AlertDialog.Builder builder = new AlertDialog.Builder(mainActivity);
-    final View view = LayoutInflater.from(builder.getContext()).inflate(R.layout.view_upnp, null);
+    final View view = LayoutInflater.from(mainActivity).inflate(R.layout.view_upnp, null);
     final RecyclerView devicesRecyclerView = view.findViewById(R.id.devices_recycler_view);
     devicesRecyclerView.setLayoutManager(new LinearLayoutManager(mainActivity));
     upnpDevicesAdapter = new UpnpDevicesAdapter(
@@ -149,9 +147,9 @@ class UpnpController {
       view.findViewById(R.id.devices_default_linear_layout),
       this::onDeviceSelected);
     devicesRecyclerView.setAdapter(upnpDevicesAdapter);
-    alertDialog = builder
+    page = new Page(mainActivity, R.string.title_speakers)
       .setView(view)
-      .create();
+      .setBottomNavigationId(R.id.nav_speakers);
   }
 
   void onActivityStart() {
@@ -170,7 +168,7 @@ class UpnpController {
     if (CastManager.getInstance().hasCastSession()) {
       mainActivity.tell(R.string.cast_already_running);
     } else if (hasLocalNetworkPermission()) {
-      alertDialog.show();
+      page.show();
     } else {
       requestLocalNetworkPermission(R.string.local_network_permission_required);
     }
@@ -222,7 +220,7 @@ class UpnpController {
         playerController.startReading(radio);
       }
     }
-    alertDialog.dismiss();
+    page.dismiss();
   }
 
   private void onNewSelectedDevice(@Nullable Device device) {
