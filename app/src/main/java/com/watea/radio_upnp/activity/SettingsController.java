@@ -45,6 +45,8 @@ import com.watea.radio_upnp.model.Radios;
 import com.watea.radio_upnp.service.RadioService;
 
 class SettingsController {
+  // 7th colour of the palette (cyan)
+  private static final int DEFAULT_ACCENT_INDEX = 6;
   @NonNull
   private final MainActivity mainActivity;
   @NonNull
@@ -69,8 +71,8 @@ class SettingsController {
   int getAccentOverlayResId() {
     final TypedArray overlays = mainActivity.getResources().obtainTypedArray(R.array.accent_overlays);
     try {
-      final int index = sharedPreferences.getInt(mainActivity.getString(R.string.key_accent_color), 0);
-      return overlays.getResourceId(((index >= 0) && (index < overlays.length())) ? index : 0, 0);
+      final int index = sharedPreferences.getInt(mainActivity.getString(R.string.key_accent_color), DEFAULT_ACCENT_INDEX);
+      return overlays.getResourceId(((index >= 0) && (index < overlays.length())) ? index : DEFAULT_ACCENT_INDEX, 0);
     } finally {
       overlays.recycle();
     }
@@ -131,7 +133,7 @@ class SettingsController {
     // Accent color: rows of round swatches
     final LinearLayout accentContainer = view.findViewById(R.id.accent_color_container);
     final int[] colors = mainActivity.getResources().getIntArray(R.array.accent_colors);
-    final int selected = sharedPreferences.getInt(mainActivity.getString(R.string.key_accent_color), 0);
+    final int selected = sharedPreferences.getInt(mainActivity.getString(R.string.key_accent_color), DEFAULT_ACCENT_INDEX);
     final float density = mainActivity.getResources().getDisplayMetrics().density;
     final int size = Math.round(42 * density);
     final int margin = Math.round(5 * density);
@@ -155,7 +157,7 @@ class SettingsController {
       layoutParams.setMargins(margin, margin, margin, margin);
       final int index = i;
       swatchView.setOnClickListener(v -> {
-        if (index != sharedPreferences.getInt(mainActivity.getString(R.string.key_accent_color), 0)) {
+        if (index != sharedPreferences.getInt(mainActivity.getString(R.string.key_accent_color), DEFAULT_ACCENT_INDEX)) {
           sharedPreferences.edit().putInt(mainActivity.getString(R.string.key_accent_color), index).apply();
           assert page != null;
           page.dismiss();

@@ -110,7 +110,13 @@ class DefaultRadios {
       "FIP ROCK",
       R.drawable.logo_fip,
       "https://stream.radiofrance.fr/fiprock/fiprock_hifi.m3u8?id=radiofrance",
-      "https://www.radiofrance.fr/fip/radio-rock"));
+      "https://www.radiofrance.fr/fip/radio-rock"),
+    new DefaultRadio(
+      "LE MELLOTRON",
+      // Generic icon until the station logo is added
+      R.drawable.ic_radio_gray,
+      "https://listen.radioking.com/radio/477719/stream/534044",
+      "https://www.lemellotron.com/"));
 
   @NonNull
   static List<Radio> get(@NonNull Context context) {
