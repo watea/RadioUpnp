@@ -133,7 +133,7 @@
     <string name="title_preferred">Preferred radios</string>
     <string name="title_main">Radios</string>
     <string name="title_item_add">Add</string>
-    <string name="title_modify">Modify</string>
+    <string name="title_modify">Edit</string>
     <string name="title_donate">Donate</string>
     <string name="title_settings">Settings</string>
     <string name="title_about">About</string>
@@ -163,6 +163,8 @@
     <string name="nav_radios">Radios</string>
     <string name="player_play_pause">Play or pause</string>
     <string name="player_track_history">Recently played tracks</string>
-    <string name="action_show_favorites">Favorites</string>
-    <string name="action_show_all">All radios</string>
+    <string name="action_show_favorites">Show favorites only</string>
+    <string name="action_show_all">Show all radios</string>
+    <string name="accent_color">Accent color</string>
+    <string name="test_stream">Test stream</string>
 </resources>

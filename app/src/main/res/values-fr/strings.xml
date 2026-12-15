@@ -144,6 +144,8 @@
     <string name="nav_radios">Radios</string>
     <string name="player_play_pause">Lecture ou pause</string>
     <string name="player_track_history">Titres récemment diffusés</string>
-    <string name="action_show_favorites">Favoris</string>
-    <string name="action_show_all">Toutes</string>
+    <string name="action_show_favorites">Afficher les favoris</string>
+    <string name="action_show_all">Afficher toutes les radios</string>
+    <string name="accent_color">Couleur d\'accent</string>
+    <string name="test_stream">Tester le flux</string>
 </resources>

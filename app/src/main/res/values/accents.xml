@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Accent overlays, applied on top of the app theme (see SettingsController) -->
+    <color name="accent_orange">#E65100</color>
+    <color name="accent_red">#C62828</color>
+    <color name="accent_pink">#AD1457</color>
+    <color name="accent_purple">#6A1B9A</color>
+    <color name="accent_indigo">#283593</color>
+    <color name="accent_blue">#1565C0</color>
+    <color name="accent_cyan">#00838F</color>
+    <color name="accent_teal">#00695C</color>
+    <color name="accent_green">#2E7D32</color>
+    <color name="accent_olive">#827717</color>
+    <color name="accent_brown">#6D4C41</color>
+    <color name="accent_slate">#455A64</color>
+    <style name="AccentOverlay.Orange" parent="">
+        <item name="appAccent">@color/accent_orange</item>
+    </style>
+    <style name="AccentOverlay.Red" parent="">
+        <item name="appAccent">@color/accent_red</item>
+    </style>
+    <style name="AccentOverlay.Pink" parent="">
+        <item name="appAccent">@color/accent_pink</item>
+    </style>
+    <style name="AccentOverlay.Purple" parent="">
+        <item name="appAccent">@color/accent_purple</item>
+    </style>
+    <style name="AccentOverlay.Indigo" parent="">
+        <item name="appAccent">@color/accent_indigo</item>
+    </style>
+    <style name="AccentOverlay.Blue" parent="">
+        <item name="appAccent">@color/accent_blue</item>
+    </style>
+    <style name="AccentOverlay.Cyan" parent="">
+        <item name="appAccent">@color/accent_cyan</item>
+    </style>
+    <style name="AccentOverlay.Teal" parent="">
+        <item name="appAccent">@color/accent_teal</item>
+    </style>
+    <style name="AccentOverlay.Green" parent="">
+        <item name="appAccent">@color/accent_green</item>
+    </style>
+    <style name="AccentOverlay.Olive" parent="">
+        <item name="appAccent">@color/accent_olive</item>
+    </style>
+    <style name="AccentOverlay.Brown" parent="">
+        <item name="appAccent">@color/accent_brown</item>
+    </style>
+    <style name="AccentOverlay.Slate" parent="">
+        <item name="appAccent">@color/accent_slate</item>
+    </style>
+    <array name="accent_overlays">
+        <item>@style/AccentOverlay.Orange</item>
+        <item>@style/AccentOverlay.Red</item>
+        <item>@style/AccentOverlay.Pink</item>
+        <item>@style/AccentOverlay.Purple</item>
+        <item>@style/AccentOverlay.Indigo</item>
+        <item>@style/AccentOverlay.Blue</item>
+        <item>@style/AccentOverlay.Cyan</item>
+        <item>@style/AccentOverlay.Teal</item>
+        <item>@style/AccentOverlay.Green</item>
+        <item>@style/AccentOverlay.Olive</item>
+        <item>@style/AccentOverlay.Brown</item>
+        <item>@style/AccentOverlay.Slate</item>
+    </array>
+    <array name="accent_colors">
+        <item>@color/accent_orange</item>
+        <item>@color/accent_red</item>
+        <item>@color/accent_pink</item>
+        <item>@color/accent_purple</item>
+        <item>@color/accent_indigo</item>
+        <item>@color/accent_blue</item>
+        <item>@color/accent_cyan</item>
+        <item>@color/accent_teal</item>
+        <item>@color/accent_green</item>
+        <item>@color/accent_olive</item>
+        <item>@color/accent_brown</item>
+        <item>@color/accent_slate</item>
+    </array>
+</resources>

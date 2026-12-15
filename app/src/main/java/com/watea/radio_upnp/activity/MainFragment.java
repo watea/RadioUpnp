@@ -44,6 +44,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.watea.radio_upnp.BuildConfig;
 import com.watea.radio_upnp.R;
+import com.watea.radio_upnp.adapter.UiUtils;
 import com.watea.radio_upnp.adapter.RadiosMainAdapter;
 import com.watea.radio_upnp.cast.CastManager;
 import com.watea.radio_upnp.model.Radio;
@@ -231,8 +232,10 @@ public class MainFragment extends MainActivityFragment {
   }
 
   private void setPreferredMenuItem() {
-    // Text button: says what a tap will show
-    preferredMenuItem.setTitle(Radios.isPreferred() ? R.string.action_show_all : R.string.action_show_favorites);
+    // Filled heart while showing favorites only; title is the long-press tooltip
+    final boolean isPreferred = Radios.isPreferred();
+    preferredMenuItem.setIcon(UiUtils.getStarResource(isPreferred));
+    preferredMenuItem.setTitle(isPreferred ? R.string.action_show_all : R.string.action_show_favorites);
   }
 
   private static class VarColumnGridLayoutManager extends GridLayoutManager {

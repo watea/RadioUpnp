@@ -123,7 +123,15 @@ public class MainActivity extends AppCompatActivity {
   public boolean onOptionsItemSelected(@NonNull MenuItem item) {
     // Pass the event to ActionBarDrawerToggle, if it returns
     // true, then it has handled the app icon touch event
-    return drawerToggle.onOptionsItemSelected(item) || super.onOptionsItemSelected(item);
+    if (drawerToggle.onOptionsItemSelected(item)) {
+      return true;
+    }
+    // Back arrow (drawer indicator off): always go back
+    if (item.getItemId() == android.R.id.home) {
+      getOnBackPressedDispatcher().onBackPressed();
+      return true;
+    }
+    return super.onOptionsItemSelected(item);
   }
 
   @Override
@@ -143,6 +151,7 @@ public class MainActivity extends AppCompatActivity {
     settingsController = new SettingsController(this);
     final int themeResId = settingsController.getThemeResId();
     setTheme(themeResId);
+    getTheme().applyStyle(settingsController.getAccentOverlayResId(), true);
     // System bars are drawn over windowBackground: icons follow the app theme, not the system one
     final SystemBarStyle systemBarStyle = (themeResId == R.style.AppTheme_Light) ?
       SystemBarStyle.light(Color.TRANSPARENT, Color.BLACK) :
@@ -298,6 +307,11 @@ public class MainActivity extends AppCompatActivity {
     updateBottomNavigation(mainActivityFragment);
     floatingActionButton.setOnClickListener(mainActivityFragment.getFloatingActionButtonOnClickListener());
     floatingActionButton.setOnLongClickListener(mainActivityFragment.getFloatingActionButtonOnLongClickListener());
+    if (mainActivityFragment.hasFloatingActionButton()) {
+      floatingActionButton.show();
+    } else {
+      floatingActionButton.hide();
+    }
     final int resource = mainActivityFragment.getFloatingActionButtonResource();
     if (resource != MainActivityFragment.DEFAULT_RESOURCE) {
       floatingActionButton.setImageResource(resource);
@@ -311,6 +325,11 @@ public class MainActivity extends AppCompatActivity {
     final boolean isMainFragment = getCurrentFragment() instanceof MainFragment;
     drawerToggle.setDrawerIndicatorEnabled(isMainFragment);
     drawerLayout.setDrawerLockMode(isMainFragment ? DrawerLayout.LOCK_MODE_UNLOCKED : DrawerLayout.LOCK_MODE_LOCKED_CLOSED);
+  }
+
+  // Back to the radio list (bottom navigation "Radios")
+  void showRadios() {
+    onBottomNavigationSelected(MainFragment.class);
   }
 
   void tell(int message) {

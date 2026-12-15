@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
 
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
@@ -31,6 +32,19 @@
         android:hint="@string/legend_streaming_url_example"
         android:importantForAutofill="no"
         android:inputType="textUri" />
+
+    <Button
+        android:id="@+id/test_stream_button"
+        style="@style/Widget.AppCompat.Button.Borderless.Colored"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="end"
+        android:layout_marginEnd="@dimen/app_margin"
+        android:drawablePadding="6dp"
+        android:text="@string/test_stream"
+        android:textColor="?attr/colorAccent"
+        app:drawableStartCompat="@drawable/ic_play_arrow_white_24dp"
+        app:drawableTint="?attr/colorAccent" />
 
     <TextView
         android:layout_width="match_parent"

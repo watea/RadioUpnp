@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- User-selectable accent colour (Settings) -->
+    <attr name="appAccent" format="color" />
+</resources>

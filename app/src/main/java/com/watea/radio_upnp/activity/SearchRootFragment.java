@@ -145,6 +145,12 @@ public abstract class SearchRootFragment extends MainActivityFragment {
     searchAlertDialog = searchAlertDialogBuilder
       .setView(searchView)
       .setPositiveButton(R.string.action_go, (dialogInterface, i) -> search())
+      // Closing the form with nothing to show: leave Search
+      .setOnCancelListener(dialogInterface -> {
+        if (!radiosSearchAdapter.hasRadios() && isResumed()) {
+          onBackPressed();
+        }
+      })
       .create();
     return searchView;
   }
@@ -167,7 +173,7 @@ public abstract class SearchRootFragment extends MainActivityFragment {
       return true;
     } else if (id == R.id.action_done) {
       Radios.getInstance().addAll(radiosSearchAdapter.getSelectedRadios());
-      onBackPressed();
+      getMainActivity().showRadios();
       return true;
     }
     return false;

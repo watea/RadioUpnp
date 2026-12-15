@@ -47,7 +47,7 @@ public class ItemAddFragment extends ItemFragment {
         !Radios.getInstance().add(new Radio(getRadioName(), icon, urlWatcher.url, webPageWatcher.url))) {
         tell(R.string.radio_database_update_failed);
       }
-      onBackPressed();
+      getMainActivity().showRadios();
     }
     // Always true
     return true;
