@@ -48,6 +48,7 @@ import androidx.annotation.Nullable;
 import androidx.appcompat.app.ActionBarDrawerToggle;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.coordinatorlayout.widget.CoordinatorLayout;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
@@ -166,6 +167,15 @@ public class MainActivity extends AppCompatActivity {
         isToolbarExpanded = (verticalOffset == 0);
         toolbarUserHint.show();
       });
+    // No drag on the bar itself: a tap with a slight vertical slide would be lost by its buttons
+    final AppBarLayout.Behavior appBarBehavior = new AppBarLayout.Behavior();
+    appBarBehavior.setDragCallback(new AppBarLayout.Behavior.DragCallback() {
+      @Override
+      public boolean canDrag(@NonNull AppBarLayout localAppBarLayout) {
+        return false;
+      }
+    });
+    ((CoordinatorLayout.LayoutParams) appBarLayout.getLayoutParams()).setBehavior(appBarBehavior);
     // Toggle expansion state, animate the transition
     findViewById(R.id.actionbar).setOnClickListener(v -> setToolbarExpanded(!isToolbarExpanded));
     // Alarm
@@ -322,6 +332,10 @@ public class MainActivity extends AppCompatActivity {
   @NonNull
   Fragment setFragment(@NonNull Class<? extends Fragment> fragmentClass) {
     final Fragment currentFragment = getCurrentFragment();
+    // Double tap: do not stack the same screen twice
+    if (fragmentClass.isInstance(currentFragment)) {
+      return currentFragment;
+    }
     final Fragment fragment;
     try {
       fragment = fragmentClass.getConstructor().newInstance();
