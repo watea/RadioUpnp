@@ -394,8 +394,10 @@ public class MainActivity extends AppCompatActivity {
     if (currentFragment != null) {
       fragmentTransaction.addToBackStack(null);
     }
-    // Set
+    // Set, and apply now: when coming from the radio list (bottom bar), the list
+    // must not get a frame on screen between the two steps
     fragmentTransaction.replace(R.id.content_frame, fragment).commit();
+    executePendingTransactions();
   }
 
   @NonNull
