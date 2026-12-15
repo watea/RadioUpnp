@@ -76,9 +76,9 @@
     <string name="alarm_title">Alarme</string>
     <string name="alarm_not_available">Alarme non disponible, veuillez réessayer plus tard&#8230;</string>
     <string name="no_radio_available">Aucune radio sélectionnée disponible, veuillez lancer une radio!</string>
-    <string name="alarm_radio">L\'alarme joue la dernière radio écoutée.</string>
+    <string name="alarm_radio">Par défaut, la dernière radio écoutée.</string>
     <string name="alarm_can_not_be_set">Android ne permet pas de régler une alarme!</string>
-    <string name="alarm_not_allowed">Veuillez autoriser les alarmes pour RadioUpnp.</string>
+    <string name="alarm_not_allowed">Pour vous réveiller à l\'heure, RadioUpnp doit pouvoir programmer des alarmes exactes. Touchez Autoriser, puis activez « Autoriser la définition d\'alarmes et de rappels ».</string>
     <string name="sleep">Astuce : touchez deux fois le bouton lecture/pause pour lancer ou annuler la minuterie.</string>
     <string name="sleep_set">Minuterie de veille réglée sur %d minutes!</string>
     <string name="sleep_cancelled">Veille annulée!</string>
@@ -166,4 +166,9 @@
     <string name="alarm_enabled">État de l\'alarme</string>
     <string name="sleep_heading_duration">Arrêter la lecture après</string>
     <string name="logo_from_website_hint">« Chercher sur le site » cherche le logo sur le site de la radio ci-dessus.</string>
+    <string name="permission_title">Autorisation nécessaire</string>
+    <string name="permission_page_title">Autorisation</string>
+    <string name="action_allow">Autoriser</string>
+    <string name="action_not_now">Plus tard</string>
+    <string name="no_radio_for_alarm">Ajoutez d\'abord une radio à votre liste.</string>
 </resources>

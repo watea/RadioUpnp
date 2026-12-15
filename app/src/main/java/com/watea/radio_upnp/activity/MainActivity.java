@@ -103,6 +103,14 @@ public class MainActivity extends AppCompatActivity {
   @Nullable
   private AlertDialog loadingAlertDialog;
   private Page aboutPage;
+  // Permission request page (replaces the small snackbar)
+  private Page permissionPage;
+  private TextView permissionMessageTextView;
+  @Nullable
+  private Runnable permissionAction;
+  // Run once when coming back from a system permission screen
+  @Nullable
+  private Runnable afterPermissionReturn;
   // Pages replacing pop-up dialogs, by id
   private final Map<Integer, Page> pages = new HashMap<>();
   private AppBarLayout appBarLayout;
@@ -211,6 +219,17 @@ public class MainActivity extends AppCompatActivity {
     ((TextView) aboutView.findViewById(R.id.version_name_text_view))
       .setText(BuildConfig.VERSION_NAME);
     aboutPage = new Page(this, R.string.title_about).setView(aboutView);
+    // Permission page
+    final View permissionView = LayoutInflater.from(this).inflate(R.layout.view_permission, null);
+    permissionMessageTextView = permissionView.findViewById(R.id.permission_message);
+    permissionPage = new Page(this, R.string.permission_page_title)
+      .setView(permissionView)
+      .addAction(R.string.action_not_now, false, () -> afterPermissionReturn = null)
+      .addAction(R.string.action_allow, true, () -> {
+        if (permissionAction != null) {
+          permissionAction.run();
+        }
+      });
     // UPnP
     upnpController = new UpnpController(this, playerController);
     findViewById(R.id.nav_speakers).setOnClickListener(v -> onBottomNavigationSelected(this::showSpeakers));
@@ -409,7 +428,27 @@ public class MainActivity extends AppCompatActivity {
 
   // onOk launches the system permission request, after the user has read why
   void showPermissionDialog(int message, @NonNull Runnable onOk) {
-    hint(getString(message), android.R.string.ok, onOk);
+    showPermissionDialog(message, onOk, null);
+  }
+
+  // onReturn runs when the user comes back from the system screen opened by onOk
+  void showPermissionDialog(int message, @NonNull Runnable onOk, @Nullable Runnable onReturn) {
+    permissionMessageTextView.setText(message);
+    permissionAction = () -> {
+      afterPermissionReturn = onReturn;
+      onOk.run();
+    };
+    permissionPage.show();
+  }
+
+  @Override
+  protected void onResume() {
+    super.onResume();
+    if (afterPermissionReturn != null) {
+      final Runnable runnable = afterPermissionReturn;
+      afterPermissionReturn = null;
+      runnable.run();
+    }
   }
 
   // Message that stays until acted on or swiped (no pop-up)

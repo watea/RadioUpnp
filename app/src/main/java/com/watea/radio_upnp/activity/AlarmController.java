@@ -39,6 +39,9 @@ import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
+import android.widget.Spinner;
 import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.TimePicker;
@@ -49,6 +52,7 @@ import androidx.annotation.Nullable;
 import androidx.appcompat.widget.SwitchCompat;
 
 import com.watea.radio_upnp.R;
+import java.util.stream.Collectors;
 import com.watea.radio_upnp.model.Radio;
 import com.watea.radio_upnp.model.Radios;
 import com.watea.radio_upnp.service.AlarmService;
@@ -61,6 +65,27 @@ class AlarmController {
   private final TimePicker timePicker;
   @NonNull
   private final ImageView imageView;
+  @NonNull
+  private final Spinner radioSpinner;
+  // Station change: alarm follows if it is on
+  private final AdapterView.OnItemSelectedListener radioSpinnerListener = new AdapterView.OnItemSelectedListener() {
+    @Override
+    public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+      final Radios radios = Radios.getInstance();
+      if ((position < 0) || (position >= radios.size()) || (radios.get(position) == radio)) {
+        return;
+      }
+      radio = radios.get(position);
+      imageView.setImageBitmap(radio.getIcon());
+      if (onOffButton.isChecked()) {
+        setAlarm();
+      }
+    }
+
+    @Override
+    public void onNothingSelected(AdapterView<?> parent) {
+    }
+  };
   @NonNull
   private final TextView textView;
   @NonNull
@@ -120,6 +145,7 @@ class AlarmController {
       }
     };
     imageView = view.findViewById(R.id.imageView);
+    radioSpinner = view.findViewById(R.id.alarm_radio_spinner);
     textView = view.findViewById(R.id.text_view);
     // Day buttons are labelled in locale order
     final ViewGroup daysLayout = view.findViewById(R.id.days);
@@ -149,13 +175,34 @@ class AlarmController {
       mainActivity.showPermissionDialog(
         R.string.alarm_not_allowed,
         () -> mainActivity.startActivity(
-          new Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, Uri.parse("package:" + mainActivity.getPackageName()))));
+          new Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, Uri.parse("package:" + mainActivity.getPackageName()))),
+        // Back from Android settings: open the alarm page if now allowed
+        () -> {
+          if (alarmManager.canScheduleExactAlarms()) {
+            launch();
+          }
+        });
       return;
     }
-    radio = alarmService.isStarted() ? alarmService.getRadio() : Radios.getInstance().getLastPlayedRadio(mainActivity);
+    // Alarm radio: the one set, else last played, else first of the list
+    final Radios radios = Radios.getInstance();
+    radio = alarmService.isStarted() ? alarmService.getRadio() : radios.getLastPlayedRadio(mainActivity);
+    if ((radio == null) && !radios.isEmpty()) {
+      radio = radios.get(0);
+    }
     final boolean isPossible = (radio != null);
+    radioSpinner.setOnItemSelectedListener(null);
+    final ArrayAdapter<String> radioAdapter = new ArrayAdapter<>(
+      mainActivity, R.layout.view_spinner_item, radios.stream().map(Radio::getName).collect(Collectors.toList()));
+    radioSpinner.setAdapter(radioAdapter);
+    if (isPossible) {
+      radioSpinner.setSelection(Math.max(0, radios.indexOf(radio)), false);
+    }
+    radioSpinner.setEnabled(isPossible);
+    radioSpinner.setOnItemSelectedListener(radioSpinnerListener);
     imageView.setImageBitmap(isPossible ? radio.getIcon() : MainActivity.getDefaultIcon(mainActivity));
-    textView.setText(isPossible ? radio.getName() : mainActivity.getString(R.string.no_radio_available));
+    textView.setVisibility(isPossible ? View.GONE : View.VISIBLE);
+    textView.setText(R.string.no_radio_for_alarm);
     final int days = alarmService.getDays();
     for (int i = 0; i < dayButtons.length; i++) {
       dayButtons[i].setChecked((days & (1 << i)) != 0);

@@ -90,9 +90,9 @@
     <string name="alarm_title">Alarm</string>
     <string name="alarm_not_available">Alarm not available, please try later&#8230;</string>
     <string name="no_radio_available">No selected radio available, please play a radio!</string>
-    <string name="alarm_radio">The alarm plays the last radio you listened to.</string>
+    <string name="alarm_radio">By default, the last radio you listened to.</string>
     <string name="alarm_can_not_be_set">Android does not allow to set an alarm!</string>
-    <string name="alarm_not_allowed">Please allow alarm for RadioUpnp.</string>
+    <string name="alarm_not_allowed">To wake you up on time, RadioUpnp needs permission to set exact alarms. Tap Allow, then turn on “Allow setting alarms and reminders”.</string>
     <string name="sleep">Tip: double-tap the play/pause button to start or cancel the sleep timer.</string>
     <string name="sleep_set">%d minutes sleep timer set!</string>
     <string name="sleep_cancelled">Sleep cancelled!</string>
@@ -185,4 +185,9 @@
     <string name="alarm_enabled">Alarm status</string>
     <string name="sleep_heading_duration">Stop playing after</string>
     <string name="logo_from_website_hint">“Find on website” looks for the logo on the station website above.</string>
+    <string name="permission_title">Permission needed</string>
+    <string name="permission_page_title">Permission</string>
+    <string name="action_allow">Allow</string>
+    <string name="action_not_now">Not now</string>
+    <string name="no_radio_for_alarm">Add a radio to your list first.</string>
 </resources>
