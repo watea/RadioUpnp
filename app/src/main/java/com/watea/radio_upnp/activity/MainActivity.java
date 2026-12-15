@@ -97,9 +97,6 @@ public class MainActivity extends AppCompatActivity {
     };
   private DrawerLayout drawerLayout;
   private Toolbar toolbar;
-  // TEMPORARY diagnostics
-  private final java.util.ArrayDeque<String> debugLines = new java.util.ArrayDeque<>();
-  private TextView debugTextView;
   private ActionBarDrawerToggle drawerToggle;
   private FloatingActionButton floatingActionButton;
   private Menu navigationMenu;
@@ -203,7 +200,6 @@ public class MainActivity extends AppCompatActivity {
     drawerLayout.addDrawerListener(drawerToggle);
     // Toolbar arrow / hamburger handled directly (not through the options menu)
     toolbar = findViewById(R.id.actionbar);
-    debugTextView = findViewById(R.id.debug_text_view);
     toolbar.setNavigationOnClickListener(v -> onNavigationTap());
     attachNavigationTouch();
     // Navigation drawer
@@ -228,7 +224,6 @@ public class MainActivity extends AppCompatActivity {
     getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
       @Override
       public void handleOnBackPressed() {
-        debug("system back");
         goBack();
       }
     });
@@ -303,7 +298,6 @@ public class MainActivity extends AppCompatActivity {
   }
 
   void onFragmentResume(@NonNull MainActivityFragment mainActivityFragment) {
-    debug("resume " + mainActivityFragment.getClass().getSimpleName() + " stack=" + getSupportFragmentManager().getBackStackEntryCount());
     invalidateOptionsMenu();
     assert getSupportActionBar() != null;
     getSupportActionBar().setTitle(mainActivityFragment.getTitle());
@@ -525,46 +519,6 @@ public class MainActivity extends AppCompatActivity {
     }
   }
 
-  // TEMPORARY diagnostics
-  void debug(@NonNull String line) {
-    final String time = new java.text.SimpleDateFormat("HH:mm:ss.SSS", java.util.Locale.ROOT).format(new java.util.Date());
-    debugLines.addLast(time + " " + line);
-    while (debugLines.size() > 6) {
-      debugLines.removeFirst();
-    }
-    if (debugTextView != null) {
-      debugTextView.setText(String.join("\n", debugLines));
-    }
-  }
-
-  @NonNull
-  private String debugState() {
-    final Fragment currentFragment = getCurrentFragment();
-    String name = (currentFragment == null) ? "none" : currentFragment.getClass().getSimpleName();
-    if (currentFragment instanceof PageFragment) {
-      final Page page = ((PageFragment) currentFragment).getPage();
-      name += "(" + ((page == null) ? "?" : getString(page.getTitle())) + ")";
-    }
-    final FragmentManager fragmentManager = getSupportFragmentManager();
-    return name + " stack=" + fragmentManager.getBackStackEntryCount() +
-      " saved=" + fragmentManager.isStateSaved() +
-      " lock=" + drawerLayout.getDrawerLockMode(GravityCompat.START) +
-      " drawerVis=" + drawerLayout.isDrawerVisible(GravityCompat.START);
-  }
-
-  @Override
-  public boolean dispatchTouchEvent(MotionEvent ev) {
-    if ((ev.getActionMasked() == MotionEvent.ACTION_DOWN) && (toolbar != null)) {
-      final int[] location = new int[2];
-      toolbar.getLocationOnScreen(location);
-      final float y = ev.getRawY();
-      if ((y >= location[1]) && (y <= location[1] + toolbar.getHeight()) && (ev.getRawX() < toolbar.getHeight() * 1.5f)) {
-        debug("activity DOWN near arrow x=" + (int) ev.getRawX());
-      }
-    }
-    return super.dispatchTouchEvent(ev);
-  }
-
   // One press = one screen back. Pending screen changes are applied first,
   // so a quick press never acts on a stale screen.
   // Called directly (arrow, pages), not through the shared back dispatcher:
@@ -574,10 +528,7 @@ public class MainActivity extends AppCompatActivity {
     executePendingTransactions();
     if (fragmentManager.getBackStackEntryCount() > 0) {
       if (!fragmentManager.isStateSaved()) {
-        final boolean popped = fragmentManager.popBackStackImmediate();
-        debug("back popped=" + popped + " now: " + debugState());
-      } else {
-        debug("back SKIPPED (state saved)");
+        fragmentManager.popBackStackImmediate();
       }
     } else {
       finish();
@@ -586,7 +537,6 @@ public class MainActivity extends AppCompatActivity {
 
   // Arrow on other screens, drawer on the radio list; decided at tap time
   private void onNavigationTap() {
-    debug("TAP before: " + debugState());
     executePendingTransactions();
     if (getCurrentFragment() instanceof MainFragment) {
       if (drawerLayout.isDrawerOpen(GravityCompat.START)) {
@@ -612,12 +562,10 @@ public class MainActivity extends AppCompatActivity {
         child.setOnTouchListener((view, event) -> {
           switch (event.getActionMasked()) {
             case MotionEvent.ACTION_DOWN:
-              debug("arrow DOWN");
               view.getParent().requestDisallowInterceptTouchEvent(true);
               view.setPressed(true);
               break;
             case MotionEvent.ACTION_UP:
-              debug("arrow UP");
               view.setPressed(false);
               if ((event.getX() >= 0) && (event.getX() <= view.getWidth()) &&
                 (event.getY() >= 0) && (event.getY() <= view.getHeight())) {
@@ -625,7 +573,6 @@ public class MainActivity extends AppCompatActivity {
               }
               break;
             case MotionEvent.ACTION_CANCEL:
-              debug("arrow CANCEL");
               view.setPressed(false);
               break;
             default:
