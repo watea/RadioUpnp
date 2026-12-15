@@ -43,6 +43,8 @@ import android.widget.TextView;
 import androidx.activity.EdgeToEdge;
 import androidx.activity.OnBackPressedCallback;
 import androidx.activity.SystemBarStyle;
+import androidx.appcompat.widget.Toolbar;
+import androidx.core.view.GravityCompat;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.ActionBarDrawerToggle;
@@ -193,6 +195,21 @@ public class MainActivity extends AppCompatActivity {
     drawerToggle = new ActionBarDrawerToggle(this, drawerLayout, R.string.drawer_open, R.string.drawer_close);
     // Set the drawer toggle as the DrawerListener
     drawerLayout.addDrawerListener(drawerToggle);
+    // Toolbar arrow / hamburger handled directly (not through the options menu):
+    // decided on the screen actually shown when tapped
+    final Toolbar toolbar = findViewById(R.id.actionbar);
+    toolbar.setNavigationOnClickListener(v -> {
+      executePendingTransactions();
+      if (getCurrentFragment() instanceof MainFragment) {
+        if (drawerLayout.isDrawerOpen(GravityCompat.START)) {
+          drawerLayout.closeDrawer(GravityCompat.START);
+        } else {
+          drawerLayout.openDrawer(GravityCompat.START);
+        }
+      } else {
+        getOnBackPressedDispatcher().onBackPressed();
+      }
+    });
     // Navigation drawer
     final NavigationView navigationView = findViewById(R.id.navigation_view);
     navigationView.setNavigationItemSelectedListener(this::onNavigationItemSelected);
@@ -320,7 +337,7 @@ public class MainActivity extends AppCompatActivity {
       checkNavigationMenu(menuId);
     }
     // Back button?
-    final boolean isMainFragment = getCurrentFragment() instanceof MainFragment;
+    final boolean isMainFragment = mainActivityFragment instanceof MainFragment;
     drawerToggle.setDrawerIndicatorEnabled(isMainFragment);
     drawerLayout.setDrawerLockMode(isMainFragment ? DrawerLayout.LOCK_MODE_UNLOCKED : DrawerLayout.LOCK_MODE_LOCKED_CLOSED);
   }
