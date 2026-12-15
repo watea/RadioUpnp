@@ -75,7 +75,7 @@
         android:textColor="@color/bottom_nav_item"
         android:textSize="11sp"
         app:drawableTint="@color/bottom_nav_item"
-        app:drawableTopCompat="@drawable/ic_edit_white_24dp" />
+        app:drawableTopCompat="@drawable/ic_swap_vert_white_24dp" />
 
     <TextView
         android:id="@+id/nav_speakers"

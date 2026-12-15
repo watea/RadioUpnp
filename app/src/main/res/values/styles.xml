@@ -94,10 +94,21 @@
     <!-- Day labels are set in code, in locale order -->
     <style name="DayToggleButton">
         <item name="android:layout_width">0dp</item>
-        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_height">44dp</item>
         <item name="android:layout_weight">1</item>
+        <item name="android:layout_marginStart">2dp</item>
+        <item name="android:layout_marginEnd">2dp</item>
         <item name="android:minWidth">0dp</item>
-        <item name="android:textColor">@animator/day_selector</item>
+        <item name="android:minHeight">0dp</item>
+        <item name="android:background">@drawable/segment_background</item>
+        <item name="android:stateListAnimator">@null</item>
+        <item name="android:textColor">@color/segment_text</item>
+        <item name="android:textSize">15sp</item>
+    </style>
+
+    <!-- Alarm / sleep: centred hint under a control -->
+    <style name="PageHint" parent="SettingsHint">
+        <item name="android:gravity">center_horizontal</item>
     </style>
 
 

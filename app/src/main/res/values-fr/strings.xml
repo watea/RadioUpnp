@@ -76,10 +76,10 @@
     <string name="alarm_title">Alarme</string>
     <string name="alarm_not_available">Alarme non disponible, veuillez réessayer plus tard&#8230;</string>
     <string name="no_radio_available">Aucune radio sélectionnée disponible, veuillez lancer une radio!</string>
-    <string name="alarm_radio">Alarme réglée sur la dernière radio jouée:</string>
+    <string name="alarm_radio">L\'alarme joue la dernière radio écoutée.</string>
     <string name="alarm_can_not_be_set">Android ne permet pas de régler une alarme!</string>
     <string name="alarm_not_allowed">Veuillez autoriser les alarmes pour RadioUpnp.</string>
-    <string name="sleep">Durée de la minuterie de veille ; elle se règle/s\'annule aussi par un <b>double tap</b> sur l\'icône lecture/pause:</string>
+    <string name="sleep">Astuce : touchez deux fois le bouton lecture/pause pour lancer ou annuler la minuterie.</string>
     <string name="sleep_set">Minuterie de veille réglée sur %d minutes!</string>
     <string name="sleep_cancelled">Veille annulée!</string>
     <string name="sleep_not_playing">Lancez d\'abord une radio!</string>
@@ -160,4 +160,9 @@
     <string name="search_country">Pays</string>
     <string name="search_tag">Genre</string>
     <string name="search_bitrate">Qualité minimale</string>
+    <string name="alarm_heading_radio">Radio</string>
+    <string name="alarm_heading_time">Heure</string>
+    <string name="alarm_heading_days">Répéter le</string>
+    <string name="alarm_enabled">Alarme activée</string>
+    <string name="sleep_heading_duration">Arrêter la lecture après</string>
 </resources>

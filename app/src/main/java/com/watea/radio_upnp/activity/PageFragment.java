@@ -145,7 +145,8 @@ public class PageFragment extends MainActivityFragment {
       });
       final LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(
         ViewGroup.LayoutParams.WRAP_CONTENT, Math.round(44 * density));
-      layoutParams.setMarginStart(Math.round(10 * density));
+      layoutParams.setMarginStart(Math.round(5 * density));
+      layoutParams.setMarginEnd(Math.round(5 * density));
       buttons.addView(button, layoutParams);
     }
   }

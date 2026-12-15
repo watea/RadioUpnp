@@ -1,27 +1,31 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-
-    android:layout_width="wrap_content"
+    android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:padding="@dimen/app_margin">
+    android:paddingHorizontal="@dimen/app_margin">
 
     <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/sleep" />
+        style="@style/SettingsSection"
+        android:layout_marginTop="4dp"
+        android:text="@string/sleep_heading_duration" />
 
     <NumberPicker
         android:id="@+id/numberPicker"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_gravity="center_horizontal"
-        android:timePickerMode="spinner" />
+        android:layout_gravity="center_horizontal" />
 
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="center_horizontal"
-        android:text="@string/minutes" />
+        android:text="@string/minutes"
+        android:textSize="16sp" />
+
+    <TextView
+        style="@style/PageHint"
+        android:layout_marginTop="16dp"
+        android:text="@string/sleep" />
 
 </LinearLayout>
