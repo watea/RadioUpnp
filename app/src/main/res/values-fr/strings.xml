@@ -14,12 +14,12 @@
     <string name="radio_connection_waiting">Le service radio démarre, veuillez patienter&#8230;</string>
     <string name="radio_no_radio">Aucune radio</string>
     <string name="radio_no_playlist">Aucune liste de lecture disponible!</string>
-    <string name="radio_search_1">Recherche dans l\'annuaire radio-browser.info (200 résultats max.).</string>
+    <string name="radio_search_1">Résultats de l\'annuaire radio-browser.info (200 max.).</string>
     <string name="radio_search_3">Les résultats viennent d\'un annuaire public ; certains peuvent être obsolètes ou ne pas fonctionner.</string>
     <string name="dlna_selection">Sélection du périphérique UPnP/DLNA:\n%s</string>
     <string name="no_dlna_selection">Aucun périphérique UPnP/DLNA sélectionné.</string>
     <string name="radio_name">Nom</string>
-    <string name="searched_word_1">Rechercher une radio</string>
+    <string name="searched_word_1">Nom de la radio</string>
     <string name="searched_word_2">Contenant aussi (facultatif)</string>
     <string name="and">et</string>
     <string name="radio_service_notification_name">Affichage et contrôle de la radio</string>
@@ -69,9 +69,9 @@
     <string name="radio_not_defined">Radio introuvable dans la base de données!</string>
     <string name="copied_to_clipboard">Informations copiées dans le presse-papiers!</string>
     <string name="server_not_available">Le serveur n\'est pas disponible. Veuillez réessayer plus tard&#8230;</string>
-    <string name="country">[Veuillez sélectionner un pays]</string>
-    <string name="radio_tag">[Veuillez sélectionner un tag]</string>
-    <string name="bitrate">[Veuillez sélectionner un débit]</string>
+    <string name="country">Tous les pays</string>
+    <string name="radio_tag">Tous les genres</string>
+    <string name="bitrate">Toutes qualités</string>
     <string name="no_radio_found">Aucune radio trouvée!</string>
     <string name="alarm_title">Alarme</string>
     <string name="alarm_not_available">Alarme non disponible, veuillez réessayer plus tard&#8230;</string>
@@ -155,4 +155,9 @@
     <string name="form_station">Station</string>
     <string name="form_logo">Logo (facultatif)</string>
     <string name="radio_name_example">ex. Radio Paradise</string>
+    <string name="searched_word_1_example">ex. jazz</string>
+    <string name="searched_word_2_example">ex. paris</string>
+    <string name="search_country">Pays</string>
+    <string name="search_tag">Genre</string>
+    <string name="search_bitrate">Qualité minimale</string>
 </resources>

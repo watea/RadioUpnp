@@ -177,4 +177,15 @@
         <item name="android:textColor">@color/white</item>
         <item name="android:textSize">15sp</item>
     </style>
+
+    <!-- Form: dropdown, same box as text fields -->
+    <style name="FormDropdown">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">48dp</item>
+        <item name="android:background">@drawable/dropdown_background</item>
+        <item name="android:paddingEnd">40dp</item>
+        <item name="android:popupBackground">@drawable/dropdown_popup_background</item>
+        <item name="android:dropDownVerticalOffset">50dp</item>
+        <item name="android:spinnerMode">dropdown</item>
+    </style>
 </resources>

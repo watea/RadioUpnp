@@ -69,9 +69,9 @@
     <string name="radio_not_defined">Радиостанция не найдена в базе данных!</string>
     <string name="copied_to_clipboard">Информация скопирована в буфер обмена!</string>
     <string name="server_not_available">Сервер недоступен. Пожалуйста, повторите позже&#8230;</string>
-    <string name="country">[Пожалуйста, выберите страну]</string>
-    <string name="radio_tag">[Пожалуйста, выберите тег]</string>
-    <string name="bitrate">[Пожалуйста, выберите битрейт]</string>
+    <string name="country">Пожалуйста, выберите страну</string>
+    <string name="radio_tag">Пожалуйста, выберите тег</string>
+    <string name="bitrate">Пожалуйста, выберите битрейт</string>
     <string name="no_radio_found">Радиостанции не найдены!</string>
     <string name="alarm_title">Будильник</string>
     <string name="alarm_not_available">Будильник недоступен, пожалуйста, повторите позже&#8230;</string>

@@ -96,6 +96,10 @@ public class MainFragment extends MainActivityFragment {
     assert getActivity() != null;
     // Force column count
     onConfigurationChanged(getActivity().getResources().getConfiguration());
+    // Layout (tile/row) may have changed in the Settings page
+    if (radiosRecyclerView != null) {
+      setLayoutManager();
+    }
   }
 
   @Override

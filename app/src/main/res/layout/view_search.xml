@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Search form (top of the Search page) -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:padding="@dimen/app_margin">
+    android:paddingHorizontal="16dp"
+    android:paddingBottom="8dp">
 
     <FrameLayout
         android:layout_width="match_parent"
@@ -11,10 +13,11 @@
 
         <ProgressBar
             android:id="@+id/progressBar"
-            style="?android:attr/progressBarStyleLarge"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center" />
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_gravity="center"
+            android:layout_margin="24dp"
+            android:indeterminateTint="?attr/appAccent" />
 
         <LinearLayout
             android:id="@+id/linearLayout"
@@ -23,85 +26,79 @@
             android:orientation="vertical"
             android:visibility="gone">
 
+            <TextView
+                style="@style/SettingsSection"
+                android:layout_marginTop="8dp"
+                android:text="@string/searched_word_1" />
+
             <EditText
                 android:id="@+id/word1_edit_text"
+                style="@style/FormInput"
+                android:hint="@string/searched_word_1_example"
+                android:inputType="text|textNoSuggestions" />
+
+            <TextView
+                style="@style/SettingsSection"
+                android:layout_marginTop="16dp"
+                android:text="@string/searched_word_2" />
+
+            <EditText
+                android:id="@+id/word2_edit_text"
+                style="@style/FormInput"
+                android:hint="@string/searched_word_2_example"
+                android:inputType="text|textNoSuggestions" />
+
+            <TextView
+                style="@style/SettingsSection"
+                android:layout_marginTop="16dp"
+                android:text="@string/search_country" />
+
+            <Spinner
+                android:id="@+id/country_spinner"
+                style="@style/FormDropdown" />
+
+            <TextView
+                style="@style/SettingsSection"
+                android:layout_marginTop="16dp"
+                android:text="@string/search_tag" />
+
+            <Spinner
+                android:id="@+id/radio_tag_spinner"
+                style="@style/FormDropdown" />
+
+            <TextView
+                style="@style/SettingsSection"
+                android:layout_marginTop="16dp"
+                android:text="@string/search_bitrate" />
+
+            <Spinner
+                android:id="@+id/rate_spinner"
+                style="@style/FormDropdown" />
+
+            <Button
+                android:id="@+id/search_button"
+                style="@style/FormButton"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center_horizontal"
-                android:hint="@string/searched_word_1"
-                android:importantForAutofill="no"
-                android:inputType="text|textNoSuggestions"
-                android:textSize="18sp" />
+                android:layout_marginTop="20dp"
+                android:text="@string/action_search" />
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_gravity="center_horizontal"
-                android:gravity="center_horizontal"
-                android:text="@string/and" />
+                android:layout_marginTop="12dp"
+                android:alpha="0.6"
+                android:autoLink="web"
+                android:linksClickable="true"
+                android:text="@string/radio_search_1"
+                android:textSize="12sp" />
 
-            <EditText
-                android:id="@+id/word2_edit_text"
+            <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_gravity="center_horizontal"
-                android:hint="@string/searched_word_2"
-                android:importantForAutofill="no"
-                android:inputType="text|textNoSuggestions"
-                android:textSize="18sp" />
-
-            <Spinner
-                android:id="@+id/country_spinner"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content" />
-
-            <Spinner
-                android:id="@+id/radio_tag_spinner"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content" />
-
-            <Spinner
-                android:id="@+id/rate_spinner"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content" />
-            <Button
-                android:id="@+id/search_button"
-                android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:layout_marginTop="12dp"
-                android:background="@drawable/page_button_background"
-                android:text="@string/action_search"
-                android:textAllCaps="false"
-                android:textColor="@color/white"
-                android:textSize="16sp" />
-
-            <Space
-        android:layout_width="match_parent"
-        android:layout_height="12dp" />
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:alpha="0.7"
-        android:text="@string/radio_search_1"
-        android:textSize="12sp" />
-
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:autoLink="web"
-        android:linksClickable="true"
-        android:textSize="12sp"
-        android:text="@string/radio_search_2" />
-
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:alpha="0.7"
-        android:text="@string/radio_search_3"
-        android:textSize="12sp" />
-
-</LinearLayout>
-
+                android:alpha="0.6"
+                android:text="@string/radio_search_3"
+                android:textSize="12sp" />
+        </LinearLayout>
     </FrameLayout>
 
 </LinearLayout>

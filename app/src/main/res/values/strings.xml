@@ -23,13 +23,13 @@
     <string name="radio_connection_waiting">Radio service is starting, please wait&#8230;</string>
     <string name="radio_no_radio">No radio</string>
     <string name="radio_no_playlist">No playlist available!</string>
-    <string name="radio_search_1">Search the radio-browser.info directory (up to 200 results).</string>
+    <string name="radio_search_1">Results from the radio-browser.info directory (up to 200).</string>
     <string name="radio_search_2" translatable="false">https://www.radio-browser.info/</string>
     <string name="radio_search_3">Results come from a public directory; some may be outdated or not work.</string>
     <string name="dlna_selection">UPnP/DLNA device selection:\n%s</string>
     <string name="no_dlna_selection">No UPnP/DLNA device selected.</string>
     <string name="radio_name">Name</string>
-    <string name="searched_word_1">Search for a radio</string>
+    <string name="searched_word_1">Radio name</string>
     <string name="searched_word_2">Also containing (optional)</string>
     <string name="and">and</string>
     <string name="radio_service_notification_name">Radio display and control</string>
@@ -83,9 +83,9 @@
     <string name="radio_not_defined">Radio can\'t be found in database!</string>
     <string name="copied_to_clipboard">Information copied to clipboard!</string>
     <string name="server_not_available">Server is not available. Please try later&#8230;</string>
-    <string name="country">[Please select a country]</string>
-    <string name="radio_tag">[Please select tag]</string>
-    <string name="bitrate">[Please select bitrate]</string>
+    <string name="country">Any country</string>
+    <string name="radio_tag">Any genre</string>
+    <string name="bitrate">Any quality</string>
     <string name="no_radio_found">No radio found!</string>
     <string name="alarm_title">Alarm</string>
     <string name="alarm_not_available">Alarm not available, please try later&#8230;</string>
@@ -174,4 +174,9 @@
     <string name="form_station">Station</string>
     <string name="form_logo">Logo (optional)</string>
     <string name="radio_name_example">e.g. Radio Paradise</string>
+    <string name="searched_word_1_example">e.g. jazz</string>
+    <string name="searched_word_2_example">e.g. paris</string>
+    <string name="search_country">Country</string>
+    <string name="search_tag">Genre</string>
+    <string name="search_bitrate">Minimum quality</string>
 </resources>
