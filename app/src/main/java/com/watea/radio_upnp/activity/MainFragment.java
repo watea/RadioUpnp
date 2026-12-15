@@ -32,11 +32,13 @@ import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
+import android.content.res.ColorStateList;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
 
 import androidx.annotation.NonNull;
+import androidx.core.view.MenuItemCompat;
 import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -173,6 +175,8 @@ public class MainFragment extends MainActivityFragment {
   @SuppressLint("NotifyDataSetChanged")
   void setLayoutManager() {
     final int tileSize = getResources().getDimensionPixelSize(R.dimen.tile_size);
+    final int margin = getResources().getDimensionPixelSize(R.dimen.app_horizontal_margin);
+    radiosRecyclerView.setPadding(margin, margin, margin, margin);
     radiosRecyclerView.setLayoutManager(getMainActivity().isTileLayout() ?
       new VarColumnGridLayoutManager(getContext(), tileSize) :
       new LinearLayoutManager(getContext(), LinearLayoutManager.VERTICAL, false));
@@ -234,7 +238,9 @@ public class MainFragment extends MainActivityFragment {
   private void setPreferredMenuItem() {
     // Filled heart while showing favorites only; title is the long-press tooltip
     final boolean isPreferred = Radios.isPreferred();
-    preferredMenuItem.setIcon(UiUtils.getStarResource(isPreferred));
+    // Filled heart; accent colour while only favorites are shown
+    MenuItemCompat.setIconTintList(preferredMenuItem, ColorStateList.valueOf(
+      UiUtils.getThemeAttributeColor(requireContext(), isPreferred ? R.attr.appAccent : R.attr.barForeground)));
     preferredMenuItem.setTitle(isPreferred ? R.string.action_show_all : R.string.action_show_favorites);
   }
 

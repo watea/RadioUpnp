@@ -8,9 +8,11 @@
     android:background="?attr/barColor">
 
     <ImageView
-        android:layout_width="@dimen/tile_size"
-        android:layout_height="@dimen/tile_size"
+        android:layout_width="96dp"
+        android:layout_height="96dp"
         android:layout_centerInParent="true"
+        android:background="@drawable/white_circle"
+        android:scaleType="centerCrop"
         android:contentDescription="@string/app_name"
         app:srcCompat="@mipmap/ic_launcher_foreground" />
 
