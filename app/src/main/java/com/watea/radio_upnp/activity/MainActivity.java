@@ -215,15 +215,15 @@ public class MainActivity extends AppCompatActivity {
     getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
       @Override
       public void handleOnBackPressed() {
+        // One press = one screen back. Pending screen changes are applied first,
+        // so a quick press never acts on a stale screen
         final FragmentManager fragmentManager = getSupportFragmentManager();
-        // Avoid two ScrollView at same time
-        final Fragment currentFragment = getCurrentFragment();
-        if (currentFragment != null) {
-          fragmentManager.beginTransaction().remove(currentFragment).commit();
-        }
-        // Back or finish
-        fragmentManager.popBackStack();
-        if (fragmentManager.getBackStackEntryCount() == 0) {
+        executePendingTransactions();
+        if (fragmentManager.getBackStackEntryCount() > 0) {
+          if (!fragmentManager.isStateSaved()) {
+            fragmentManager.popBackStackImmediate();
+          }
+        } else {
           finish();
         }
       }
@@ -358,7 +358,15 @@ public class MainActivity extends AppCompatActivity {
   }
 
   private void showFragment(@NonNull Fragment fragment) {
+    executePendingTransactions();
     final Fragment currentFragment = getCurrentFragment();
+    // Same screen already shown: don't stack it twice (would need two back presses)
+    if ((currentFragment != null) && (currentFragment.getClass() == fragment.getClass())) {
+      if (!(fragment instanceof PageFragment) ||
+        (((PageFragment) currentFragment).getPageId() == ((PageFragment) fragment).getPageId())) {
+        return;
+      }
+    }
     final FragmentTransaction fragmentTransaction = getSupportFragmentManager().beginTransaction();
     // Register back if fragment exists
     if (currentFragment != null) {
@@ -499,14 +507,20 @@ public class MainActivity extends AppCompatActivity {
   }
 
   private void backToRadios() {
+    executePendingTransactions();
     final Fragment currentFragment = getCurrentFragment();
     final FragmentManager fragmentManager = getSupportFragmentManager();
-    if (!(currentFragment instanceof MainFragment)) {
-      // Avoid two ScrollView at same time (as for back)
-      if (currentFragment != null) {
-        fragmentManager.beginTransaction().remove(currentFragment).commit();
-      }
+    if (!(currentFragment instanceof MainFragment) && !fragmentManager.isStateSaved()) {
       fragmentManager.popBackStackImmediate(null, FragmentManager.POP_BACK_STACK_INCLUSIVE);
+    }
+  }
+
+  // Applies queued fragment transactions; not possible while they are executing
+  private void executePendingTransactions() {
+    try {
+      getSupportFragmentManager().executePendingTransactions();
+    } catch (IllegalStateException illegalStateException) {
+      Log.d(LOG_TAG, "executePendingTransactions: not now", illegalStateException);
     }
   }
 

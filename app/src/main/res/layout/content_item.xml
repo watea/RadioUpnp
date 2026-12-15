@@ -41,14 +41,8 @@
         android:layout_marginTop="10dp"
         android:text="@string/test_stream" />
 
-    <!-- Logo (optional) -->
-    <TextView
-        style="@style/SettingsSection"
-        android:text="@string/form_logo" />
-
     <TextView
         style="@style/FormLabel"
-        android:layout_marginTop="0dp"
         android:text="@string/legend_page_url" />
 
     <EditText
@@ -57,8 +51,16 @@
         android:hint="@string/legend_page_url_example"
         android:inputType="textUri" />
 
+
+    <!-- Logo (optional) -->
+    <TextView
+        style="@style/SettingsSection"
+        android:text="@string/form_logo" />
+
+
     <TextView
         style="@style/FormLabel"
+        android:layout_marginTop="0dp"
         android:text="@string/icon_url" />
 
     <LinearLayout
@@ -118,5 +120,11 @@
                 android:visibility="invisible" />
         </FrameLayout>
     </LinearLayout>
+
+    <TextView
+        style="@style/SettingsHint"
+        android:layout_marginTop="8dp"
+        android:gravity="end"
+        android:text="@string/logo_from_website_hint" />
 
 </LinearLayout>

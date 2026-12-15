@@ -53,6 +53,11 @@ public class PageFragment extends MainActivityFragment {
     return pageFragment;
   }
 
+  int getPageId() {
+    final Bundle arguments = getArguments();
+    return (arguments == null) ? -1 : arguments.getInt(KEY_PAGE_ID, -1);
+  }
+
   @Nullable
   Page getPage() {
     if (page == null) {
@@ -68,7 +73,12 @@ public class PageFragment extends MainActivityFragment {
     // Restored by Android after the activity was recreated: page content is gone
     if ((currentPage == null) || !currentPage.isShowing) {
       super.onResume();
-      onBackPressed();
+      // Not while the fragment manager is resuming us
+      requireView().post(() -> {
+        if (isResumed()) {
+          onBackPressed();
+        }
+      });
       return;
     }
     super.onResume();

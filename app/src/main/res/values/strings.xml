@@ -29,7 +29,7 @@
     <string name="dlna_selection">UPnP/DLNA device selection:\n%s</string>
     <string name="no_dlna_selection">No UPnP/DLNA device selected.</string>
     <string name="radio_name">Name</string>
-    <string name="searched_word_1">Radio name</string>
+    <string name="searched_word_1">Keywords</string>
     <string name="searched_word_2">Also containing (optional)</string>
     <string name="and">and</string>
     <string name="radio_service_notification_name">Radio display and control</string>
@@ -174,7 +174,7 @@
     <string name="form_station">Station</string>
     <string name="form_logo">Logo (optional)</string>
     <string name="radio_name_example">e.g. Radio Paradise</string>
-    <string name="searched_word_1_example">e.g. jazz</string>
+    <string name="searched_word_1_example">e.g. radio jazz paris</string>
     <string name="searched_word_2_example">e.g. paris</string>
     <string name="search_country">Country</string>
     <string name="search_tag">Genre</string>
@@ -182,6 +182,7 @@
     <string name="alarm_heading_radio">Radio</string>
     <string name="alarm_heading_time">Time</string>
     <string name="alarm_heading_days">Repeat on</string>
-    <string name="alarm_enabled">Alarm on</string>
+    <string name="alarm_enabled">Alarm status</string>
     <string name="sleep_heading_duration">Stop playing after</string>
+    <string name="logo_from_website_hint">“Find on website” looks for the logo on the station website above.</string>
 </resources>

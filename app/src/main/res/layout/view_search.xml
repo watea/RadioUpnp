@@ -40,17 +40,6 @@
             <TextView
                 style="@style/SettingsSection"
                 android:layout_marginTop="16dp"
-                android:text="@string/searched_word_2" />
-
-            <EditText
-                android:id="@+id/word2_edit_text"
-                style="@style/FormInput"
-                android:hint="@string/searched_word_2_example"
-                android:inputType="text|textNoSuggestions" />
-
-            <TextView
-                style="@style/SettingsSection"
-                android:layout_marginTop="16dp"
                 android:text="@string/search_country" />
 
             <Spinner
