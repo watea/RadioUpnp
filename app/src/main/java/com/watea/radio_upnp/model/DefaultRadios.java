@@ -113,8 +113,7 @@ class DefaultRadios {
       "https://www.radiofrance.fr/fip/radio-rock"),
     new DefaultRadio(
       "LE MELLOTRON",
-      // Generic icon until the station logo is added
-      R.drawable.ic_radio_gray,
+      R.drawable.logo_mellotron,
       "https://listen.radioking.com/radio/477719/stream/534044",
       "https://www.lemellotron.com/"));
 
