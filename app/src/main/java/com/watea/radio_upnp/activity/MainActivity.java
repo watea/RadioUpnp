@@ -332,6 +332,9 @@ public class MainActivity extends AppCompatActivity {
     final boolean isMainFragment = mainActivityFragment instanceof MainFragment;
     drawerToggle.setDrawerIndicatorEnabled(isMainFragment);
     toolbar.post(this::attachNavigationTouch);
+    if (!isMainFragment) {
+      drawerLayout.closeDrawer(GravityCompat.START, false);
+    }
     drawerLayout.setDrawerLockMode(isMainFragment ? DrawerLayout.LOCK_MODE_UNLOCKED : DrawerLayout.LOCK_MODE_LOCKED_CLOSED);
   }
 
@@ -484,7 +487,8 @@ public class MainActivity extends AppCompatActivity {
         }
       }
     }
-    drawerLayout.closeDrawers();
+    // Closed at once: a drawer still sliding when the page locks it would swallow taps
+    drawerLayout.closeDrawer(GravityCompat.START, false);
     // Only fragment destinations stay checked
     return FRAGMENT_MENU_IDS.containsValue(id);
   }
