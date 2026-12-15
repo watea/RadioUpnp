@@ -33,6 +33,18 @@
 
         </com.google.android.material.appbar.AppBarLayout>
 
+        <!-- TEMPORARY diagnostic readout for the back arrow -->
+        <TextView
+            android:id="@+id/debug_text_view"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#CC000000"
+            android:fontFamily="monospace"
+            android:maxLines="6"
+            android:padding="4dp"
+            android:textColor="#FFFF66"
+            android:textSize="10sp" />
+
         <!-- Content area, FAB floats over it -->
         <androidx.coordinatorlayout.widget.CoordinatorLayout
             android:id="@+id/content_coordinator"
