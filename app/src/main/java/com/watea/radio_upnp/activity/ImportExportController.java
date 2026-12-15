@@ -67,11 +67,11 @@ class ImportExportController {
     this.mainActivity = mainActivity;
     exportPage = new Page(mainActivity, R.string.title_export)
       .setMessage(R.string.export_message)
-      .addAction(R.string.action_csv_export, false, () -> launch(Action.CSV_EXPORT))
+      .addAction(R.string.action_csv_export, true, () -> launch(Action.CSV_EXPORT))
       .addAction(R.string.action_json_export, true, () -> launch(Action.JSON_EXPORT));
     importPage = new Page(mainActivity, R.string.title_import)
       .setMessage(R.string.import_message)
-      .addAction(R.string.action_csv_export, false, () -> launch(Action.CSV_IMPORT))
+      .addAction(R.string.action_csv_export, true, () -> launch(Action.CSV_IMPORT))
       .addAction(R.string.action_json_export, true, () -> launch(Action.JSON_IMPORT));
     for (final Action action : Action.values()) {
       launchers.add(mainActivity.registerForActivityResult(

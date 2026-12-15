@@ -7,8 +7,8 @@
     android:id="@+id/player_bar"
     android:layout_width="match_parent"
     android:layout_height="76dp"
-    android:background="?attr/colorPrimary"
-    android:elevation="8dp"
+    android:background="?attr/barColor"
+    android:elevation="0dp"
     android:gravity="center_vertical"
     android:orientation="horizontal"
     android:paddingStart="8dp"
@@ -39,7 +39,7 @@
             android:layout_height="wrap_content"
             android:ellipsize="marquee"
             android:singleLine="true"
-            android:textColor="@color/white"
+            android:textColor="?attr/barForeground"
             android:textSize="17sp"
             android:textStyle="bold" />
 
@@ -51,7 +51,7 @@
             android:ellipsize="marquee"
             android:marqueeRepeatLimit="marquee_forever"
             android:singleLine="true"
-            android:textColor="@color/white"
+            android:textColor="?attr/barForeground"
             android:textSize="14sp" />
 
         <TextView
@@ -60,7 +60,7 @@
             android:layout_height="wrap_content"
             android:alpha="0.6"
             android:singleLine="true"
-            android:textColor="@color/white"
+            android:textColor="?attr/barForeground"
             android:textSize="11sp" />
 
     </LinearLayout>
@@ -71,7 +71,8 @@
         android:layout_width="48dp"
         android:layout_height="48dp"
         android:contentDescription="@string/preferred"
-        app:srcCompat="@drawable/ic_favorite_border_white_24dp" />
+        app:srcCompat="@drawable/ic_favorite_border_white_24dp"
+        app:tint="?attr/barForeground" />
 
     <FrameLayout
         android:id="@+id/play_frame_layout"
@@ -94,7 +95,7 @@
             android:layout_width="40dp"
             android:layout_height="40dp"
             android:layout_gravity="center"
-            android:indeterminateTint="@color/white"
+            android:indeterminateTint="?attr/barForeground"
             android:visibility="invisible" />
 
     </FrameLayout>

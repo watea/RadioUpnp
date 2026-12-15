@@ -26,6 +26,7 @@ package com.watea.radio_upnp.adapter;
 import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.GradientDrawable;
 import android.net.Uri;
 import android.view.View;
 import android.view.ViewGroup;
@@ -149,7 +150,7 @@ public class RadiosMainAdapter extends RadiosDisplayAdapter<RadiosMainAdapter.Vi
 
     ViewHolder(@NonNull View itemView) {
       super(itemView, R.id.row_radio_name_text_view);
-      backgroundColor = getTextViewColor(android.R.attr.colorPrimary);
+      backgroundColor = getTextViewColor(R.attr.barButtonColor);
       textColor = getTextViewColor(android.R.attr.textColorPrimary);
       windowBackgroundColor = getTextViewColor(android.R.attr.windowBackground);
       radioTextView.setOnLongClickListener(v -> ((Listener) listener).onLongClick(radio.getWebPageUri()));
@@ -161,7 +162,11 @@ public class RadiosMainAdapter extends RadiosDisplayAdapter<RadiosMainAdapter.Vi
       super.setView(radio);
       // Change background color for current radio
       final int radioBackgroundColor = (radio == currentRadio) ? backgroundColor : getDominantColor(this.radio.getIcon());
-      radioTextView.setBackgroundColor(radioBackgroundColor);
+      // Rounded like the buttons
+      final GradientDrawable background = new GradientDrawable();
+      background.setColor(radioBackgroundColor);
+      background.setCornerRadius(5 * context.getResources().getDisplayMetrics().density);
+      radioTextView.setBackground(background);
       radioTextView.setTextColor(
         (UiUtils.hasSufficientContrast(textColor, radioBackgroundColor) ||
           UiUtils.isMoreThanHalfTransparent(radioBackgroundColor)) ?

@@ -31,7 +31,8 @@ import android.graphics.Color;
 import android.graphics.drawable.GradientDrawable;
 import android.view.LayoutInflater;
 import android.view.View;
-import android.widget.CheckBox;
+import android.widget.CompoundButton;
+import android.widget.TextView;
 import android.widget.LinearLayout;
 import android.widget.RadioButton;
 import android.widget.RadioGroup;
@@ -132,7 +133,7 @@ class SettingsController {
     final int[] colors = mainActivity.getResources().getIntArray(R.array.accent_colors);
     final int selected = sharedPreferences.getInt(mainActivity.getString(R.string.key_accent_color), 0);
     final float density = mainActivity.getResources().getDisplayMetrics().density;
-    final int size = Math.round(40 * density);
+    final int size = Math.round(42 * density);
     final int margin = Math.round(5 * density);
     LinearLayout row = null;
     for (int i = 0; i < colors.length; i++) {
@@ -166,10 +167,16 @@ class SettingsController {
     // PCM
     final boolean isPcm = sharedPreferences.getBoolean(mainActivity.getString(R.string.key_pcm_mode), RadioService.KEY_PCM_MODE_DEFAULT);
     ((RadioButton) view.findViewById(isPcm ? R.id.pcm_radio_button : R.id.passthrough_radio_button)).setChecked(true);
-    ((RadioGroup) view.findViewById(R.id.pcm_radio_group)).setOnCheckedChangeListener((group, checkedId) ->
-      sharedPreferences.edit().putBoolean(mainActivity.getString(R.string.key_pcm_mode), (checkedId == R.id.pcm_radio_button)).commit());
+    // One explanation, for the chosen mode
+    final TextView streamModeHint = view.findViewById(R.id.stream_mode_hint);
+    streamModeHint.setText(isPcm ? R.string.pcm_radio_button_hint : R.string.passthrough_radio_button_hint);
+    ((RadioGroup) view.findViewById(R.id.pcm_radio_group)).setOnCheckedChangeListener((group, checkedId) -> {
+      final boolean isPcmChecked = (checkedId == R.id.pcm_radio_button);
+      streamModeHint.setText(isPcmChecked ? R.string.pcm_radio_button_hint : R.string.passthrough_radio_button_hint);
+      sharedPreferences.edit().putBoolean(mainActivity.getString(R.string.key_pcm_mode), isPcmChecked).commit();
+    });
     // Play last radio
-    final CheckBox playLastRadioCheckBox = view.findViewById(R.id.play_last_radio_check_box);
+    final CompoundButton playLastRadioCheckBox = view.findViewById(R.id.play_last_radio_check_box);
     playLastRadioCheckBox.setChecked(isPlayLastRadio());
     playLastRadioCheckBox.setOnCheckedChangeListener((buttonView, isChecked) ->
       sharedPreferences.edit().putBoolean(mainActivity.getString(R.string.key_play_last_radio), isChecked).apply());

@@ -2,4 +2,8 @@
 <resources>
     <!-- User-selectable accent colour (Settings) -->
     <attr name="appAccent" format="color" />
+    <!-- Neutral frame (toolbar, player, bottom bar) -->
+    <attr name="barColor" format="color" />
+    <attr name="barButtonColor" format="color" />
+    <attr name="barForeground" format="color" />
 </resources>
