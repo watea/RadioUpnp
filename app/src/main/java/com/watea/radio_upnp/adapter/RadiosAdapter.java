@@ -104,10 +104,15 @@ abstract class RadiosAdapter<V extends RadiosAdapter.ViewHolder>
         if (radioTextView.getHeight() > 0) {
           setImage(new BitmapDrawable(
             radioTextView.getResources(),
-            this.radio.resizeToWidth((int) (radioTextView.getHeight() * RADIO_ICON_HEIGHT_RATIO))));
+            this.radio.resizeToWidth(getIconWidth())));
           radioTextView.setText(this.radio.getName());
         }
       });
+    }
+
+    // Icon size; layouts with their own geometry override it
+    int getIconWidth() {
+      return (int) (radioTextView.getHeight() * RADIO_ICON_HEIGHT_RATIO);
     }
 
     // Places the Drawable relatively to radioTextView

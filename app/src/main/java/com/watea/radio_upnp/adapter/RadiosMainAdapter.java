@@ -157,6 +157,8 @@ public class RadiosMainAdapter extends RadiosDisplayAdapter<RadiosMainAdapter.Vi
     private final int textColor;
     @NonNull
     private final Context context;
+    // Tile geometry: logo + two lines of name + vertical padding
+    private int tileIconSize = 0;
 
     ViewHolder(@NonNull View itemView) {
       super(itemView, R.id.row_radio_name_text_view);
@@ -181,16 +183,29 @@ public class RadiosMainAdapter extends RadiosDisplayAdapter<RadiosMainAdapter.Vi
       final boolean isTile = isTileLayout.getAsBoolean();
       final int margin = context.getResources().getDimensionPixelSize(R.dimen.app_horizontal_margin);
       // Tiles fill their grid cell: same gap between tiles in both directions
-      int tileSize = context.getResources().getDimensionPixelSize(R.dimen.tile_size);
+      int tileWidth = context.getResources().getDimensionPixelSize(R.dimen.tile_size);
       if (isTile && (attachedRecyclerView != null) && (attachedRecyclerView.getLayoutManager() instanceof GridLayoutManager)) {
         final int innerWidth = attachedRecyclerView.getWidth() - attachedRecyclerView.getPaddingStart() - attachedRecyclerView.getPaddingEnd();
         final int spanCount = ((GridLayoutManager) attachedRecyclerView.getLayoutManager()).getSpanCount();
         if (innerWidth > 0) {
-          tileSize = (innerWidth / spanCount) - 2 * margin;
+          tileWidth = (innerWidth / spanCount) - 2 * margin;
         }
       }
+      final int verticalPadding = Math.round((isTile ? 10 : 2) * density);
+      final int drawablePadding = Math.round(4 * density);
+      radioTextView.setPadding(radioTextView.getPaddingLeft(), verticalPadding, radioTextView.getPaddingRight(), verticalPadding);
+      radioTextView.setCompoundDrawablePadding(isTile ? drawablePadding : Math.round(8 * density));
+      tileIconSize = Math.round(tileWidth * 0.55f);
       radioTextView.getLayoutParams().width = ViewGroup.LayoutParams.MATCH_PARENT;
-      radioTextView.getLayoutParams().height = isTile ? tileSize : context.getResources().getDimensionPixelSize(R.dimen.row_height);
+      radioTextView.getLayoutParams().height = isTile ?
+        // Room for the logo and exactly two lines of name
+        (2 * verticalPadding + tileIconSize + drawablePadding + 2 * radioTextView.getLineHeight() + Math.round(2 * density)) :
+        context.getResources().getDimensionPixelSize(R.dimen.row_height);
+    }
+
+    @Override
+    int getIconWidth() {
+      return isTileLayout.getAsBoolean() ? tileIconSize : super.getIconWidth();
     }
 
     @Override
