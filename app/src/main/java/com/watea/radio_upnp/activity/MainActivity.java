@@ -31,6 +31,7 @@ import android.content.res.Configuration;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Color;
+import android.graphics.Rect;
 import android.os.Bundle;
 import android.provider.MediaStore;
 import android.util.Log;
@@ -68,6 +69,7 @@ import com.watea.radio_upnp.model.Radios;
 import com.watea.radio_upnp.service.NetworkProxy;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 public class MainActivity extends AppCompatActivity {
@@ -176,6 +178,10 @@ public class MainActivity extends AppCompatActivity {
       }
     });
     ((CoordinatorLayout.LayoutParams) appBarLayout.getLayoutParams()).setBehavior(appBarBehavior);
+    // No system back gesture on the arrow: a tap with a slight horizontal slide would be lost
+    findViewById(R.id.actionbar).addOnLayoutChangeListener(
+      (v, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) ->
+        ViewCompat.setSystemGestureExclusionRects(v, List.of(new Rect(0, 0, v.getHeight(), v.getHeight()))));
     // Toggle expansion state, animate the transition
     findViewById(R.id.actionbar).setOnClickListener(v -> setToolbarExpanded(!isToolbarExpanded));
     // Alarm
