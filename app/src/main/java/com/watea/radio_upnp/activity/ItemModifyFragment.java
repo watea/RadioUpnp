@@ -73,9 +73,12 @@ public class ItemModifyFragment extends ItemFragment {
     }
   }
 
-  // Must be called before creation
+  // Screens are shown immediately, so the view may already exist: fill it then
   void set(@NonNull Radio radio) {
     this.radio = radio;
+    if (getView() != null) {
+      updateView();
+    }
   }
 
   @Override
