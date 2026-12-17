@@ -37,7 +37,7 @@
     <string name="optional"><b>Optional:</b></string>
     <string name="legend_streaming_url">Stream URL</string>
     <string name="legend_streaming_url_example">e.g. https://stream.myradio.com/live.mp3</string>
-    <string name="legend_page_url">Station website</string>
+    <string name="legend_page_url">Station website (optional)</string>
     <string name="legend_page_url_example">e.g. https://www.myradio.com</string>
     <string name="icon_url">Logo image URL</string>
     <string name="icon_url_example">e.g. https://www.myradio.com/logo.png</string>

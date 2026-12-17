@@ -27,7 +27,7 @@
     <string name="optional"><b>可选：</b></string>
     <string name="legend_streaming_url">音频流网址</string>
     <string name="legend_streaming_url_example">例如 https://stream.myradio.com/live.mp3</string>
-    <string name="legend_page_url">电台网站</string>
+    <string name="legend_page_url">电台网站（可选）</string>
     <string name="legend_page_url_example">例如 https://www.myradio.com</string>
     <string name="icon_url">台标图片网址</string>
     <string name="icon_url_example">例如 https://www.myradio.com/logo.png</string>

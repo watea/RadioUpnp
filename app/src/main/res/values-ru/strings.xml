@@ -27,7 +27,7 @@
     <string name="optional"><b>Необязательно:</b></string>
     <string name="legend_streaming_url">URL потока</string>
     <string name="legend_streaming_url_example">напр. https://stream.myradio.ru/live.mp3</string>
-    <string name="legend_page_url">Сайт радиостанции</string>
+    <string name="legend_page_url">Сайт радиостанции (необязательно)</string>
     <string name="legend_page_url_example">напр. https://www.myradio.ru</string>
     <string name="icon_url">URL изображения логотипа</string>
     <string name="icon_url_example">напр. https://www.myradio.ru/logo.png</string>

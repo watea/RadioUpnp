@@ -27,7 +27,7 @@
     <string name="optional"><b>Facultatif:</b></string>
     <string name="legend_streaming_url">URL du flux</string>
     <string name="legend_streaming_url_example">ex. https://stream.maradio.fr/live.mp3</string>
-    <string name="legend_page_url">Site web de la radio</string>
+    <string name="legend_page_url">Site web de la radio (facultatif)</string>
     <string name="legend_page_url_example">ex. https://www.maradio.fr</string>
     <string name="icon_url">URL de l\'image du logo</string>
     <string name="icon_url_example">ex. https://www.maradio.fr/logo.png</string>
