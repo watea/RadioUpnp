@@ -147,4 +147,7 @@
     <string name="radio_name_example">ex. RADIO PARADISE</string>
     <string name="test_stream">Tester le flux</string>
     <string name="logo_from_website_hint">« Chercher sur le site » cherche le logo sur le site de la radio ci-dessus.</string>
+    <string name="icon_load">Charger depuis l\'URL</string>
+    <string name="logo_from_url_hint">« Charger depuis l\'URL » charge le logo depuis l\'adresse ci-dessus.</string>
+    <string name="radio_added">%s ajoutée</string>
 </resources>

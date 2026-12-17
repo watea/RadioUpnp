@@ -122,6 +122,7 @@
     <TextView
         style="@style/FormHint"
         android:layout_marginTop="8dp"
+        android:id="@+id/icon_search_hint_text_view"
         android:gravity="end"
         android:text="@string/logo_from_website_hint" />
 

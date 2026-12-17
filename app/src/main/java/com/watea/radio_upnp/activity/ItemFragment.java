@@ -42,6 +42,7 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.ProgressBar;
+import android.widget.TextView;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
@@ -190,6 +191,28 @@ public abstract class ItemFragment extends MainActivityFragment {
     urlWatcher = new UrlWatcher(urlEditText);
     webPageWatcher = new UrlWatcher(webPageEditText);
     iconWatcher = new UrlWatcher(iconEditText);
+    // Logo URL typed: the button loads it, else it looks on the station website
+    final TextView iconSearchHintTextView = view.findViewById(R.id.icon_search_hint_text_view);
+    final Runnable iconSearchLabeler = () -> {
+      final boolean hasIconUrl = (iconEditText.getText().toString().trim().length() > 0);
+      iconSearchButton.setText(hasIconUrl ? R.string.icon_load : R.string.icon_search);
+      iconSearchHintTextView.setText(hasIconUrl ? R.string.logo_from_url_hint : R.string.logo_from_website_hint);
+    };
+    iconEditText.addTextChangedListener(new TextWatcher() {
+      @Override
+      public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+      }
+
+      @Override
+      public void onTextChanged(CharSequence s, int start, int before, int count) {
+      }
+
+      @Override
+      public void afterTextChanged(Editable s) {
+        iconSearchLabeler.run();
+      }
+    });
+    iconSearchLabeler.run();
     // Default icon
     setRadioIcon((restoredBitmap == null) ? MainActivity.getDefaultIcon(requireContext()) : restoredBitmap);
   }
