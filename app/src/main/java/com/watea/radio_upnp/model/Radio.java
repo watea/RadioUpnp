@@ -55,9 +55,12 @@ public class Radio {
   public static final Radio DUMMY_RADIO;
   private static final int RADIO_ICON_SIZE = 300;
   private static final String LOG_TAG = Radio.class.getSimpleName();
-  private static final String SPACER = ";";
+  private static final String CSV_SPACER = ";";
+  private static final String CSV_QUOTE = "\"";
   static final String EXPORT_HEAD =
     export("name") + export("url") + export("webPageUrl") + export("isPreferred");
+  // Spacer outside quotes
+  private static final String CSV_SPLIT = CSV_SPACER + "(?=(?:[^\"]*\"[^\"]*\")*[^\"]*$)";
   private static final String ID = "id";
   private static final String NAME = "name";
   private static final String ICON = "icon";
@@ -198,12 +201,12 @@ public class Radio {
 
   @Nullable
   static Radio getRadioFromCsv(@NonNull String csvLine) {
-    final String[] fields = csvLine.split(SPACER);
+    final String[] fields = csvLine.split(CSV_SPLIT);
     if (fields.length == 4) {
       try {
-        final String name = fields[0];
-        final URL url = new URL(fields[1]);
-        final URL webPageUrl = fields[2].isEmpty() ? null : new URL(fields[2]);
+        final String name = unquote(fields[0]);
+        final URL url = new URL(unquote(fields[1]));
+        final URL webPageUrl = getURLFrom(unquote(fields[2]));
         final boolean isPreferred = Boolean.parseBoolean(fields[3]);
         final Radio radio = new Radio(name, DUMMY_RADIO.base64Icon, url, webPageUrl);
         radio.setIsPreferred(isPreferred);
@@ -231,7 +234,14 @@ public class Radio {
 
   @NonNull
   private static String export(@NonNull String string) {
-    return string + SPACER;
+    final boolean isToQuote = string.contains(CSV_SPACER) || string.contains(CSV_QUOTE);
+    return (isToQuote ? CSV_QUOTE + string.replace(CSV_QUOTE, CSV_QUOTE + CSV_QUOTE) + CSV_QUOTE : string) + CSV_SPACER;
+  }
+
+  @NonNull
+  private static String unquote(@NonNull String string) {
+    return ((string.length() > 1) && string.startsWith(CSV_QUOTE) && string.endsWith(CSV_QUOTE)) ?
+      string.substring(1, string.length() - 1).replace(CSV_QUOTE + CSV_QUOTE, CSV_QUOTE) : string;
   }
 
   @Nullable
