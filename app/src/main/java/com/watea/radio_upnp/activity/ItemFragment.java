@@ -134,18 +134,6 @@ public abstract class ItemFragment extends MainActivityFragment {
     return false;
   }
 
-  private void testStream() {
-    flushKeyboard();
-    if (!getNetworkProxy().isDeviceOnline()) {
-      tell(R.string.no_internet);
-    } else if (urlWatcher.url == null) {
-      tell(R.string.connection_test_aborted);
-    } else {
-      // Test content and copy URL to urlEditText
-      new UrlTester(urlWatcher.url);
-    }
-  }
-
   @Override
   int getFloatingActionButtonResource() {
     return R.drawable.ic_radio_white_24dp;
@@ -190,29 +178,15 @@ public abstract class ItemFragment extends MainActivityFragment {
       activityResultLauncher.launch(new Intent(Intent.ACTION_GET_CONTENT).setType("*/*")));
     urlWatcher = new UrlWatcher(urlEditText);
     webPageWatcher = new UrlWatcher(webPageEditText);
-    iconWatcher = new UrlWatcher(iconEditText);
-    // Logo URL typed: the button loads it, else it looks on the station website
     final TextView iconSearchHintTextView = view.findViewById(R.id.icon_search_hint_text_view);
-    final Runnable iconSearchLabeler = () -> {
-      final boolean hasIconUrl = (iconEditText.getText().toString().trim().length() > 0);
-      iconSearchButton.setText(hasIconUrl ? R.string.icon_load : R.string.icon_search);
-      iconSearchHintTextView.setText(hasIconUrl ? R.string.logo_from_url_hint : R.string.logo_from_website_hint);
+    iconWatcher = new UrlWatcher(iconEditText) {
+      @Override
+      void onUrlChange() {
+        final boolean hasIconUrl = (url != null);
+        iconSearchButton.setText(hasIconUrl ? R.string.icon_load : R.string.icon_search);
+        iconSearchHintTextView.setText(hasIconUrl ? R.string.logo_from_url_hint : R.string.logo_from_website_hint);
+      }
     };
-    iconEditText.addTextChangedListener(new TextWatcher() {
-      @Override
-      public void beforeTextChanged(CharSequence s, int start, int count, int after) {
-      }
-
-      @Override
-      public void onTextChanged(CharSequence s, int start, int before, int count) {
-      }
-
-      @Override
-      public void afterTextChanged(Editable s) {
-        iconSearchLabeler.run();
-      }
-    });
-    iconSearchLabeler.run();
     // Default icon
     setRadioIcon((restoredBitmap == null) ? MainActivity.getDefaultIcon(requireContext()) : restoredBitmap);
   }
@@ -243,6 +217,18 @@ public abstract class ItemFragment extends MainActivityFragment {
     iconPreviewImageView.setImageBitmap(resizedIcon);
     // radioIcon stored as tag
     nameEditText.setTag(resizedIcon);
+  }
+
+  private void testStream() {
+    flushKeyboard();
+    if (!getNetworkProxy().isDeviceOnline()) {
+      tell(R.string.no_internet);
+    } else if (urlWatcher.url == null) {
+      tell(R.string.connection_test_aborted);
+    } else {
+      // Test content and copy URL to urlEditText
+      new UrlTester(urlWatcher.url);
+    }
   }
 
   private void iconSearch() {
@@ -276,39 +262,50 @@ public abstract class ItemFragment extends MainActivityFragment {
   }
 
   // Utility class to listen for URL edition
-  class UrlWatcher implements TextWatcher {
-    private final int defaultColor;
-    private final int errorColor;
-    @NonNull
-    private final EditText editText;
+  class UrlWatcher {
     @Nullable
     URL url;
 
     private UrlWatcher(@NonNull EditText editText) {
-      this.editText = editText;
-      this.editText.addTextChangedListener(this);
-      defaultColor = this.editText.getCurrentTextColor();
-      errorColor = UiUtils.getThemeAttributeColor(requireContext(), androidx.appcompat.R.attr.colorError);
+      final int defaultColor = editText.getCurrentTextColor();
+      final int errorColor = UiUtils.getThemeAttributeColor(requireContext(), androidx.appcompat.R.attr.colorError);
+      editText.addTextChangedListener(new TextWatcher() {
+        @Override
+        public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+        }
+
+        @Override
+        public void onTextChanged(CharSequence s, int start, int before, int count) {
+        }
+
+        @Override
+        public void afterTextChanged(Editable s) {
+          try {
+            url = (s.length() > 0) ? new URL(s.toString()) : null;
+          } catch (MalformedURLException malformedURLException) {
+            url = null;
+          }
+          editText.setTextColor((url == null) ? errorColor : defaultColor);
+          onUrlChange();
+        }
+      });
     }
 
+    void onUrlChange() {
+    }
+  }
+
+  // Abstract class to handle web search
+  private abstract class Searcher extends Thread {
     @Override
-    public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+    public void run() {
+      onSearch();
+      protectedRunOnUiThread(this::onPostSearch);
     }
 
-    @Override
-    public void onTextChanged(CharSequence s, int start, int before, int count) {
-    }
+    abstract void onSearch();
 
-    @Override
-    public void afterTextChanged(Editable s) {
-      try {
-        url = (s.length() > 0) ? new URL(s.toString()) : null;
-      } catch (MalformedURLException malformedURLException) {
-        url = null;
-      }
-      assert getContext() != null;
-      editText.setTextColor((url == null) ? errorColor : defaultColor);
-    }
+    abstract void onPostSearch();
   }
 
   private class IconSearcher extends Searcher {
