@@ -307,6 +307,11 @@ public class MainActivity extends AppCompatActivity {
     actionBarLayout.setTitle(getResources().getString(mainActivityFragment.getTitle()));
     floatingActionButton.setOnClickListener(mainActivityFragment.getFloatingActionButtonOnClickListener());
     floatingActionButton.setOnLongClickListener(mainActivityFragment.getFloatingActionButtonOnLongClickListener());
+    if (mainActivityFragment.hasFloatingActionButton()) {
+      floatingActionButton.show();
+    } else {
+      floatingActionButton.hide();
+    }
     final int resource = mainActivityFragment.getFloatingActionButtonResource();
     if (resource != MainActivityFragment.DEFAULT_RESOURCE) {
       floatingActionButton.setImageResource(resource);

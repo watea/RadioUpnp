@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Filled form button in the accent colour -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="@color/form_ripple">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="?attr/colorAccent" />
+            <corners android:radius="5dp" />
+        </shape>
+    </item>
+</ripple>

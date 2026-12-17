@@ -28,7 +28,6 @@ import android.content.Context;
 import android.content.Intent;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
-import android.graphics.drawable.BitmapDrawable;
 import android.net.Uri;
 import android.os.Bundle;
 import android.text.Editable;
@@ -41,6 +40,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.ProgressBar;
 
 import androidx.activity.result.ActivityResultLauncher;
@@ -70,6 +70,7 @@ public abstract class ItemFragment extends MainActivityFragment {
   private UrlWatcher iconWatcher;
   private Button iconSearchButton;
   private ProgressBar iconSearchProgressBar;
+  private ImageView iconPreviewImageView;
   @Nullable
   private Bitmap restoredBitmap;
 
@@ -123,16 +124,25 @@ public abstract class ItemFragment extends MainActivityFragment {
   @Override
   @NonNull
   View.OnClickListener getFloatingActionButtonOnClickListener() {
-    return v -> {
-      if (!getNetworkProxy().isDeviceOnline()) {
-        tell(R.string.no_internet);
-      } else if (urlWatcher.url == null) {
-        tell(R.string.connection_test_aborted);
-      } else {
-        // Test content and copy URL to urlEditText
-        new UrlTester(urlWatcher.url);
-      }
-    };
+    return v -> testStream();
+  }
+
+  // Replaced by the "Test stream" button in the form
+  @Override
+  boolean hasFloatingActionButton() {
+    return false;
+  }
+
+  private void testStream() {
+    flushKeyboard();
+    if (!getNetworkProxy().isDeviceOnline()) {
+      tell(R.string.no_internet);
+    } else if (urlWatcher.url == null) {
+      tell(R.string.connection_test_aborted);
+    } else {
+      // Test content and copy URL to urlEditText
+      new UrlTester(urlWatcher.url);
+    }
   }
 
   @Override
@@ -149,6 +159,8 @@ public abstract class ItemFragment extends MainActivityFragment {
     iconSearchButton = view.findViewById(R.id.icon_search_button);
     iconSearchProgressBar = view.findViewById(R.id.icon_search_progress_bar);
     iconSearchButton.setOnClickListener(iconView -> iconSearch());
+    iconPreviewImageView = view.findViewById(R.id.icon_preview_image_view);
+    view.findViewById(R.id.test_stream_button).setOnClickListener(v -> testStream());
     final ActivityResultLauncher<Intent> activityResultLauncher = registerForActivityResult(
       new ActivityResultContracts.StartActivityForResult(),
       result -> {
@@ -204,8 +216,8 @@ public abstract class ItemFragment extends MainActivityFragment {
 
   void setRadioIcon(@NonNull Bitmap icon) {
     final Bitmap resizedIcon = Radio.normalize(icon);
-    nameEditText.setCompoundDrawablesRelativeWithIntrinsicBounds(
-      null, new BitmapDrawable(getResources(), resizedIcon), null, null);
+    // Small preview next to the logo field
+    iconPreviewImageView.setImageBitmap(resizedIcon);
     // radioIcon stored as tag
     nameEditText.setTag(resizedIcon);
   }

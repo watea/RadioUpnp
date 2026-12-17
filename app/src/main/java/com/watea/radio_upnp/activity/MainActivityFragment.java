@@ -118,6 +118,11 @@ public abstract class MainActivityFragment extends Fragment {
 
   abstract int getFloatingActionButtonResource();
 
+  // Screens may do without the floating action button
+  boolean hasFloatingActionButton() {
+    return true;
+  }
+
   abstract int getTitle();
 
   abstract void onCreateView(@NonNull View view, @Nullable ViewGroup container);
