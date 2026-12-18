@@ -4,13 +4,13 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:paddingHorizontal="16dp"
-    android:paddingBottom="16dp">
+    android:paddingHorizontal="@dimen/app_margin"
+    android:paddingBottom="@dimen/app_margin">
 
     <!-- Station -->
     <TextView
         style="@style/FormSection"
-        android:layout_marginTop="8dp"
+        android:layout_marginTop="@dimen/app_margin"
         android:text="@string/form_station" />
 
     <TextView
@@ -20,7 +20,9 @@
 
     <EditText
         android:id="@+id/name_edit_text"
-        style="@style/FormInput"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:importantForAutofill="no"
         android:hint="@string/radio_name_example"
         android:inputType="textCapCharacters" />
 
@@ -30,15 +32,18 @@
 
     <EditText
         android:id="@+id/url_edit_text"
-        style="@style/FormInput"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:importantForAutofill="no"
         android:hint="@string/legend_streaming_url_example"
         android:inputType="textUri" />
 
     <Button
         android:id="@+id/test_stream_button"
-        style="@style/FormButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
         android:layout_gravity="end"
-        android:layout_marginTop="10dp"
+        android:layout_marginTop="@dimen/app_margin"
         android:text="@string/test_stream" />
 
     <TextView
@@ -47,7 +52,9 @@
 
     <EditText
         android:id="@+id/web_page_edit_text"
-        style="@style/FormInput"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:importantForAutofill="no"
         android:hint="@string/legend_page_url_example"
         android:inputType="textUri" />
 
@@ -72,13 +79,14 @@
             android:id="@+id/icon_preview_image_view"
             android:layout_width="48dp"
             android:layout_height="48dp"
-            android:layout_marginEnd="10dp"
+            android:layout_marginEnd="@dimen/app_margin"
             android:contentDescription="@string/form_logo"
             android:scaleType="fitCenter" />
 
         <EditText
             android:id="@+id/icon_edit_text"
-            style="@style/FormInput"
+            android:layout_height="wrap_content"
+            android:importantForAutofill="no"
             android:layout_width="0dp"
             android:layout_weight="1"
             android:hint="@string/icon_url_example"
@@ -88,14 +96,15 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="10dp"
+        android:layout_marginTop="@dimen/app_margin"
         android:gravity="end"
         android:orientation="horizontal">
 
         <Button
             android:id="@+id/browse_button"
-            style="@style/FormButton"
-            android:layout_marginEnd="10dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/app_margin"
             android:text="@string/action_browse" />
 
         <FrameLayout
@@ -104,7 +113,8 @@
 
             <Button
                 android:id="@+id/icon_search_button"
-                style="@style/FormButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
                 android:text="@string/icon_search" />
 
             <ProgressBar
@@ -112,14 +122,13 @@
                 android:layout_width="32dp"
                 android:layout_height="32dp"
                 android:layout_gravity="center"
-                android:indeterminateTint="?attr/android:textColorSecondary"
+                android:indeterminateTint="?android:attr/textColorSecondary"
                 android:visibility="invisible" />
         </FrameLayout>
     </LinearLayout>
 
     <TextView
         style="@style/FormHint"
-        android:layout_marginTop="8dp"
         android:id="@+id/icon_search_hint_text_view"
         android:gravity="end"
         android:text="@string/logo_from_website_hint" />

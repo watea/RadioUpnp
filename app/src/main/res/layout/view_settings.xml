@@ -42,10 +42,7 @@
 
     </RadioGroup>
 
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:background="?android:attr/textColorPrimary" />
+    <View style="@style/Divider" />
 
     <TextView
         android:layout_width="wrap_content"
@@ -75,10 +72,7 @@
 
     </RadioGroup>
 
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:background="?android:attr/textColorPrimary" />
+    <View style="@style/Divider" />
 
     <TextView
         android:layout_width="wrap_content"
@@ -128,10 +122,7 @@
 
     </RadioGroup>
 
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:background="?android:attr/textColorPrimary" />
+    <View style="@style/Divider" />
 
     <TextView
         android:layout_width="wrap_content"

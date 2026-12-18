@@ -6,6 +6,7 @@
         <item name="colorAccent">@color/warm_orange</item>
         <item name="colorError">@color/dark_red</item>
         <item name="imageButtonStyle">@style/Widget.AppCompat.Button.Borderless</item>
+        <item name="buttonStyle">@style/AppButton</item>
         <item name="alertDialogTheme">@style/AlertDialogTheme</item>
         <item name="android:textColorHighlight">@color/warm_amber</item>
         <item name="android:textColorPrimaryDisableOnly">@color/warm_amber</item>
@@ -54,9 +55,21 @@
 
     <style name="AlertDialogTheme" parent="Theme.AppCompat.Dialog.Alert">
         <item name="colorControlActivated">@color/warm_orange</item>
+        <item name="buttonBarButtonStyle">@style/AppDialogButton</item>
+        <item name="android:colorAccent">@color/warm_amber</item>
+        <item name="android:listDivider">@color/warm_amber</item>
         <item name="android:textColor">@color/warm_beige</item>
         <item name="android:textColorPrimary">@color/warm_beige</item>
         <item name="android:textColorHighlight">@color/warm_amber</item>
+    </style>
+
+    <!-- Theme buttons; text color set here, as the theme textColor overrides textAppearance -->
+    <style name="AppButton" parent="Widget.AppCompat.Button.Borderless">
+        <item name="android:textColor">@color/button_text</item>
+    </style>
+
+    <style name="AppDialogButton" parent="Widget.AppCompat.Button.ButtonBar.AlertDialog">
+        <item name="android:textColor">@color/button_text</item>
     </style>
 
     <!-- Checked is white, unchecked is grey -->
@@ -74,49 +87,31 @@
         <item name="android:textColor">@animator/day_selector</item>
     </style>
 
+    <!-- Horizontal separator, color from the theme -->
+    <style name="Divider">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">1dp</item>
+        <item name="android:background">?android:attr/listDivider</item>
+    </style>
 
     <!-- Add / edit form -->
     <style name="FormSection">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:layout_marginTop">20dp</item>
-        <item name="android:layout_marginBottom">8dp</item>
-        <item name="android:textSize">13sp</item>
+        <item name="android:layout_marginTop">@dimen/form_section_margin</item>
+        <item name="android:textAppearance">?android:attr/textAppearanceMedium</item>
         <item name="android:textStyle">bold</item>
-        <item name="android:textAllCaps">true</item>
-        <item name="android:letterSpacing">0.05</item>
     </style>
 
     <style name="FormLabel">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:layout_marginTop">14dp</item>
-        <item name="android:layout_marginBottom">6dp</item>
-        <item name="android:textSize">13sp</item>
+        <item name="android:layout_marginTop">@dimen/app_margin</item>
+        <item name="android:textAppearance">?android:attr/textAppearanceSmall</item>
     </style>
 
-    <style name="FormInput">
-        <item name="android:layout_width">match_parent</item>
-        <item name="android:layout_height">wrap_content</item>
-        <item name="android:textSize">15sp</item>
-        <item name="android:singleLine">true</item>
-        <item name="android:importantForAutofill">no</item>
-    </style>
-
-    <style name="FormButton">
-        <item name="android:layout_width">wrap_content</item>
-        <item name="android:layout_height">wrap_content</item>
-        <item name="android:textAllCaps">false</item>
-        <item name="android:textColor">?attr/android:textColorHighlight</item>
-        <item name="android:textSize">15sp</item>
-    </style>
-
-    <style name="FormHint">
-        <item name="android:layout_width">match_parent</item>
-        <item name="android:layout_height">wrap_content</item>
-        <item name="android:layout_marginTop">6dp</item>
-        <item name="android:paddingHorizontal">3dp</item>
-        <item name="android:textSize">13sp</item>
+    <style name="FormHint" parent="FormLabel">
+        <item name="android:layout_marginTop">0dp</item>
     </style>
 
 </resources>
