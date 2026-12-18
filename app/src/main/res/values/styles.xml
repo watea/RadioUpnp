@@ -41,9 +41,18 @@
     </style>
 
     <style name="SpinnerTheme" parent="@android:style/Widget.Holo.DropDownItem.Spinner">
-        <item name="android:textSize">30sp</item>
+        <item name="android:spinnerItemStyle">@style/SpinnerItem</item>
+        <item name="android:spinnerDropDownItemStyle">@style/SpinnerDropDownItem</item>
         <item name="android:textColor">@color/warm_amber</item>
         <item name="android:popupBackground">@color/dark_brown</item>
+    </style>
+
+    <style name="SpinnerItem" parent="@android:style/Widget.Holo.TextView.SpinnerItem">
+        <item name="android:textAppearance">?android:attr/textAppearanceLarge</item>
+    </style>
+
+    <style name="SpinnerDropDownItem" parent="@android:style/Widget.Holo.DropDownItem.Spinner">
+        <item name="android:textAppearance">?android:attr/textAppearanceLarge</item>
     </style>
 
     <style name="MediaRouterTheme" parent="Theme.MediaRouter">
