@@ -145,7 +145,7 @@ class UpnpController {
     final RecyclerView devicesRecyclerView = view.findViewById(R.id.devices_recycler_view);
     devicesRecyclerView.setLayoutManager(new LinearLayoutManager(mainActivity));
     upnpDevicesAdapter = new UpnpDevicesAdapter(
-      UiUtils.getThemeAttributeColor(mainActivity, android.R.attr.textColorHighlight),
+      UiUtils.getThemeAttributeColor(mainActivity, R.attr.colorEmphasis),
       view.findViewById(R.id.devices_default_linear_layout),
       this::onDeviceSelected);
     devicesRecyclerView.setAdapter(upnpDevicesAdapter);

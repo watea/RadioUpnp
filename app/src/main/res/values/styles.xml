@@ -5,6 +5,7 @@
         <item name="colorControlHighlight">@color/warm_amber</item>
         <item name="colorAccent">@color/warm_orange</item>
         <item name="colorError">@color/dark_red</item>
+        <item name="colorEmphasis">@color/warm_amber</item>
         <item name="imageButtonStyle">@style/Widget.AppCompat.Button.Borderless</item>
         <item name="buttonStyle">@style/AppButton</item>
         <item name="alertDialogTheme">@style/AlertDialogTheme</item>
@@ -15,6 +16,7 @@
         <item name="mediaRouteTheme">@style/MediaRouterTheme</item>
     </style>
 
+    <!-- Dark theme: beige text on black -->
     <style name="AppTheme.Dark" parent="AppTheme">
         <item name="colorPrimary">@color/dark_brown</item>
         <item name="colorPrimaryDark">@color/dark_brown</item>
@@ -25,6 +27,7 @@
         <item name="android:windowBackground">@color/black</item>
     </style>
 
+    <!-- Light theme: dark brown text on beige -->
     <style name="AppTheme.Light" parent="AppTheme">
         <item name="colorPrimary">@color/warm_orange</item>
         <item name="colorPrimaryDark">@color/warm_orange</item>
@@ -35,11 +38,13 @@
         <item name="android:windowBackground">@color/warm_beige</item>
     </style>
 
+    <!-- Toolbar: white text and icons -->
     <style name="AppTheme.AppBarOverlay" parent="ThemeOverlay.AppCompat.DayNight.ActionBar">
         <item name="colorButtonNormal">@color/white</item>
         <item name="android:textColorPrimary">@color/white</item>
     </style>
 
+    <!-- Donation amount spinner: amber text in large size on dark brown -->
     <style name="SpinnerTheme" parent="@android:style/Widget.Holo.DropDownItem.Spinner">
         <item name="android:spinnerItemStyle">@style/SpinnerItem</item>
         <item name="android:spinnerDropDownItemStyle">@style/SpinnerDropDownItem</item>
@@ -55,6 +60,7 @@
         <item name="android:textAppearance">?android:attr/textAppearanceLarge</item>
     </style>
 
+    <!-- Cast device picker: beige text on dark brown -->
     <style name="MediaRouterTheme" parent="Theme.MediaRouter">
         <item name="android:colorBackground">@color/dark_brown</item>
         <item name="android:textColor">@color/warm_beige</item>
@@ -62,6 +68,7 @@
         <item name="android:textColorSecondary">@color/warm_amber</item>
     </style>
 
+    <!-- Dialogs, dark in both themes -->
     <style name="AlertDialogTheme" parent="Theme.AppCompat.Dialog.Alert">
         <item name="colorControlActivated">@color/warm_orange</item>
         <item name="buttonBarButtonStyle">@style/AppDialogButton</item>

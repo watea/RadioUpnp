@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Add / edit a radio -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
@@ -22,8 +21,8 @@
         android:id="@+id/name_edit_text"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:importantForAutofill="no"
         android:hint="@string/radio_name_example"
+        android:importantForAutofill="no"
         android:inputType="textCapCharacters" />
 
     <TextView
@@ -34,8 +33,8 @@
         android:id="@+id/url_edit_text"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:importantForAutofill="no"
         android:hint="@string/legend_streaming_url_example"
+        android:importantForAutofill="no"
         android:inputType="textUri" />
 
     <Button
@@ -54,8 +53,8 @@
         android:id="@+id/web_page_edit_text"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:importantForAutofill="no"
         android:hint="@string/legend_page_url_example"
+        android:importantForAutofill="no"
         android:inputType="textUri" />
 
     <!-- Logo (optional) -->
@@ -85,11 +84,11 @@
 
         <EditText
             android:id="@+id/icon_edit_text"
-            android:layout_height="wrap_content"
-            android:importantForAutofill="no"
             android:layout_width="0dp"
+            android:layout_height="wrap_content"
             android:layout_weight="1"
             android:hint="@string/icon_url_example"
+            android:importantForAutofill="no"
             android:inputType="textUri" />
     </LinearLayout>
 
@@ -128,8 +127,8 @@
     </LinearLayout>
 
     <TextView
-        style="@style/FormHint"
         android:id="@+id/icon_search_hint_text_view"
+        style="@style/FormHint"
         android:gravity="end"
         android:text="@string/logo_from_website_hint" />
 

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Color of emphasized elements: selected item, row icons, played information -->
+    <attr name="colorEmphasis" format="color" />
+</resources>
