@@ -94,13 +94,34 @@
         <item name="android:background">?android:attr/listDivider</item>
     </style>
 
-    <!-- Add / edit form -->
-    <style name="FormSection">
-        <item name="android:layout_width">match_parent</item>
+    <!-- Section title, shared by the settings and the add / edit form -->
+    <style name="SectionTitle">
+        <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:layout_marginTop">@dimen/form_section_margin</item>
         <item name="android:textAppearance">?android:attr/textAppearanceMedium</item>
         <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- Settings -->
+    <style name="SettingsOption">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:padding">@dimen/app_margin</item>
+    </style>
+
+    <style name="SettingsOptionHint">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:paddingStart">@dimen/app_margin</item>
+        <item name="android:paddingEnd">@dimen/app_margin</item>
+        <item name="android:paddingBottom">@dimen/app_margin</item>
+        <item name="android:textAppearance">?android:attr/textAppearanceSmall</item>
+        <item name="android:textStyle">italic</item>
+    </style>
+
+    <!-- Add / edit form -->
+    <style name="FormSection" parent="SectionTitle">
+        <item name="android:layout_marginTop">@dimen/form_section_margin</item>
     </style>
 
     <style name="FormLabel">
