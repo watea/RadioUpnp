@@ -69,20 +69,27 @@ class ImportExportController {
   }
 
   void launchExport() {
-    showDialog(R.string.title_export, R.drawable.ic_output_white_24dp, R.string.export_message, Action.CSV_EXPORT, Action.JSON_EXPORT);
+    showDialog(R.string.title_export, R.drawable.ic_output_white_24dp, R.string.export_message, Action.CSV_EXPORT, Action.M3U_EXPORT, Action.JSON_EXPORT);
   }
 
   void launchImport() {
-    showDialog(R.string.title_import, R.drawable.ic_exit_to_app_white_24dp, R.string.import_message, Action.CSV_IMPORT, Action.JSON_IMPORT);
+    showDialog(R.string.title_import, R.drawable.ic_exit_to_app_white_24dp, R.string.import_message, Action.CSV_IMPORT, Action.M3U_IMPORT, Action.JSON_IMPORT);
   }
 
-  // Neutral button is CSV, positive is JSON
-  private void showDialog(int title, int icon, int message, @NonNull Action csvAction, @NonNull Action jsonAction) {
+  // Neutral button is CSV, negative is M3U, positive is JSON
+  private void showDialog(
+    int title,
+    int icon,
+    int message,
+    @NonNull Action csvAction,
+    @NonNull Action m3uAction,
+    @NonNull Action jsonAction) {
     new AlertDialog.Builder(mainActivity)
       .setTitle(title)
       .setIcon(icon)
       .setMessage(message)
       .setNeutralButton(R.string.action_csv_export, (dialog, which) -> launch(csvAction))
+      .setNegativeButton(R.string.action_m3u_export, (dialog, which) -> launch(m3uAction))
       .setPositiveButton(R.string.action_json_export, (dialog, which) -> launch(jsonAction))
       // Restore checked item
       .setOnDismissListener(dialogInterface -> mainActivity.checkNavigationMenu())
@@ -94,8 +101,8 @@ class ImportExportController {
     final Intent intent = action.isImport ?
       new Intent(Intent.ACTION_OPEN_DOCUMENT)
         .addCategory(Intent.CATEGORY_OPENABLE)
-        // Radios.MIME_CSV MIME type is not supported
-        .setType((action == Action.CSV_IMPORT) ? "*/*" : action.mime) :
+        // CSV and M3U MIME types are not supported by file pickers
+        .setType((action == Action.JSON_IMPORT) ? action.mime : "*/*") :
       new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE);
     try {
       launchers.get(action.ordinal()).launch(intent);
@@ -163,7 +170,7 @@ class ImportExportController {
           Log.e(LOG_TAG, "importFrom: internal failure");
         } else {
           Radios.getInstance().importFrom(
-            Radios.MIME_JSON.equals(type),
+            type,
             false,
             inputStream,
             result -> mainActivity.runSafelyOnUiThread(() ->
@@ -179,8 +186,10 @@ class ImportExportController {
   private enum Action {
     JSON_IMPORT(Radios.MIME_JSON, true),
     CSV_IMPORT(Radios.MIME_CSV, true),
+    M3U_IMPORT(Radios.MIME_M3U, true),
     JSON_EXPORT(Radios.MIME_JSON, false),
-    CSV_EXPORT(Radios.MIME_CSV, false);
+    CSV_EXPORT(Radios.MIME_CSV, false),
+    M3U_EXPORT(Radios.MIME_M3U, false);
 
     @NonNull
     final String mime;

@@ -57,7 +57,7 @@
     <string name="report_error">Fehler beim Generieren des Reportes!</string>
     <string name="radio_database_update_failed">Interner Fehler: Senderaktualisierung fehlgeschlagen!</string>
     <string name="import_message">Wähle das Dateiformat, der Inhalt wird importiert</string>
-    <string name="export_message">[.CSV] oder [.JSON] Export-Datei im auszuwählenden Ordner erzeugen</string>
+    <string name="export_message">[.CSV], [.M3U] oder [.JSON] Export-Datei im auszuwählenden Ordner erzeugen</string>
     <string name="import_successful">Import erfolgreich!</string>
     <string name="import_failed">Fehler beim Importieren!</string>
     <string name="export_done">Export-Datei erstellt: %s</string>

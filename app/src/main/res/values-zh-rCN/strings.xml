@@ -57,7 +57,7 @@
     <string name="report_error">错误，无法生成报告！</string>
     <string name="radio_database_update_failed">内部错误：电台修改失败！</string>
     <string name="import_message">选择导入文件；将导入其内容（可导出以查看格式）</string>
-    <string name="export_message">[.CSV] 或 [.JSON] 将文件导出到所选目录</string>
+    <string name="export_message">[.CSV]、[.M3U] 或 [.JSON] 将文件导出到所选目录</string>
     <string name="import_successful">导入成功！</string>
     <string name="import_failed">导入失败！</string>
     <string name="export_done">导出文件已创建：%s</string>

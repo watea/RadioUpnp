@@ -220,6 +220,18 @@ public class Radio {
     return null;
   }
 
+  // Unnamed radio is named after URL host
+  @Nullable
+  static Radio getRadioFromM3u(@Nullable String name, @NonNull String urlLine) {
+    try {
+      final URL url = new URL(urlLine);
+      return new Radio(((name == null) || name.isEmpty()) ? url.getHost() : name, DUMMY_RADIO.base64Icon, url, null);
+    } catch (MalformedURLException malformedURLException) {
+      Log.e(LOG_TAG, "getRadioFromM3u: URL error", malformedURLException);
+    }
+    return null;
+  }
+
   @NonNull
   private static byte[] iconToBytes(@NonNull Bitmap bitmap, @NonNull Bitmap.CompressFormat format, int quality) {
     final ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
@@ -384,6 +396,11 @@ public class Radio {
       export(url.toString()) +
       export((webPageUrl == null) ? "" : webPageUrl.toString()) +
       export(Boolean.toString(isPreferred));
+  }
+
+  @NonNull
+  String exportM3u() {
+    return "#EXTINF:-1," + name + "\n" + url;
   }
 
   @NonNull

@@ -68,7 +68,7 @@
     <string name="report_error">Error, report could not be generated!</string>
     <string name="radio_database_update_failed">Internal error: radio modification failed!</string>
     <string name="import_message">Choose import file; content (try export to see format) will be imported</string>
-    <string name="export_message">[.CSV] or [.JSON] exports file in chosen directory</string>
+    <string name="export_message">[.CSV], [.M3U] or [.JSON] exports file in chosen directory</string>
     <string name="import_successful">Import successful!</string>
     <string name="import_failed">Import failure occurred!</string>
     <string name="export_done">Export file created: %s</string>
@@ -158,6 +158,7 @@
     <string name="action_all">SELECT ALL</string>
     <string name="action_csv_export" translatable="false">.CSV</string>
     <string name="action_json_export" translatable="false">.JSON</string>
+    <string name="action_m3u_export" translatable="false">.M3U</string>
     <string name="drawer_open">Open navigation drawer</string>
     <string name="drawer_close">Close navigation drawer</string>
 </resources>

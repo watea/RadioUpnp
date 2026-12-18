@@ -47,6 +47,7 @@ import java.io.InputStreamReader;
 import java.io.OutputStream;
 import java.io.UncheckedIOException;
 import java.net.MalformedURLException;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
@@ -58,9 +59,14 @@ import java.util.stream.Collectors;
 public class Radios extends ArrayList<Radio> {
   public static final String MIME_JSON = "application/json";
   public static final String MIME_CSV = "text/csv";
+  public static final String MIME_M3U = "audio/x-mpegurl";
   private static final String LOG_TAG = Radios.class.getSimpleName();
   private static final String FILE = Radios.class.getSimpleName();
   private static final String CR = "\n";
+  private static final String M3U_HEAD = "#EXTM3U";
+  private static final String M3U_INFO = "#EXTINF:";
+  private static final String M3U_COMMENT = "#";
+  private static final String BOM = "\uFEFF";
   private static final byte JSON_ARRAY_START = '[';
   private static final byte JSON_ARRAY_END = ']';
   private static final byte[] JSON_ARRAY_COMMA = ",\n".getBytes();
@@ -123,7 +129,7 @@ public class Radios extends ArrayList<Radio> {
           assert radios != null;
           try (final FileInputStream fileInputStream = new FileInputStream(radios.fileName)) {
             radios.importFrom(
-              true,
+              MIME_JSON,
               true,
               fileInputStream,
               unused -> onInitFailed(loadingAlertDialog));
@@ -173,6 +179,12 @@ public class Radios extends ArrayList<Radio> {
         }
         // Add the closing ]
         outputStream.write(JSON_ARRAY_END);
+        break;
+      case MIME_M3U:
+        outputStream.write((M3U_HEAD + CR).getBytes());
+        for (final Radio radio : snapshot) {
+          outputStream.write((radio.exportM3u() + CR).getBytes());
+        }
         break;
       default:
         // Shall not happen
@@ -296,14 +308,24 @@ public class Radios extends ArrayList<Radio> {
     return result;
   }
 
-  // isJSON: true if JSON, false if CSV.
+  // type: MIME_JSON, MIME_CSV or MIME_M3U.
   // Intended to be called in own thread.
   public void importFrom(
-    boolean isJSON,
+    @NonNull String type,
     boolean isInit,
     @NonNull InputStream inputStream,
     @NonNull Consumer<Boolean> callback) {
-    final boolean result = isJSON ? read(inputStream, isInit) : readCsv(inputStream);
+    final boolean result;
+    switch (type) {
+      case MIME_CSV:
+        result = readCsv(inputStream);
+        break;
+      case MIME_M3U:
+        result = readM3u(inputStream);
+        break;
+      default:
+        result = read(inputStream, isInit);
+    }
     putOnUiThread(() -> {
       callback.accept(result);
       if (!isInit) {
@@ -344,6 +366,32 @@ public class Radios extends ArrayList<Radio> {
       return true;
     } catch (IOException iOException) {
       Log.e(LOG_TAG, "readCsv: internal failure creating radio", iOException);
+      return false;
+    }
+  }
+
+  // Each URL line is a radio, named by the #EXTINF line before it if any; URL is not resolved
+  private boolean readM3u(@NonNull InputStream inputStream) {
+    try (final BufferedReader reader = new BufferedReader(new InputStreamReader(inputStream, StandardCharsets.UTF_8))) {
+      String name = null;
+      String line;
+      while ((line = reader.readLine()) != null) {
+        line = line.replace(BOM, "").trim();
+        if (line.startsWith(M3U_INFO)) {
+          // Title follows the first comma, after duration and attributes
+          final int comma = line.indexOf(',');
+          name = (comma < 0) ? null : line.substring(comma + 1).trim();
+        } else if (!line.isEmpty() && !line.startsWith(M3U_COMMENT)) {
+          final Radio radio = Radio.getRadioFromM3u(name, line);
+          if (radio != null) {
+            putOnUiThread(() -> addIfNew(radio));
+          }
+          name = null;
+        }
+      }
+      return true;
+    } catch (IOException iOException) {
+      Log.e(LOG_TAG, "readM3u: internal failure creating radio", iOException);
       return false;
     }
   }

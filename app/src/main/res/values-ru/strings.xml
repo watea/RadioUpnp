@@ -57,7 +57,7 @@
     <string name="report_error">Ошибка, не удалось сгенерировать отчёт!</string>
     <string name="radio_database_update_failed">Внутренняя ошибка: не удалось изменить радиостанцию!</string>
     <string name="import_message">Выберите файл импорта. Чтобы увидеть формат экспортируемого содержимого вы можете выполнить <b>ЭКСПОРТ</b> и изучить полученные данные в файле</string>
-    <string name="export_message">Экспорт [.CSV] или [.JSON] в выбранную директорию</string>
+    <string name="export_message">Экспорт [.CSV], [.M3U] или [.JSON] в выбранную директорию</string>
     <string name="import_successful">Импорт успешен!</string>
     <string name="import_failed">Ошибка импорта!</string>
     <string name="export_done">Файл экспорта создан: %s</string>
