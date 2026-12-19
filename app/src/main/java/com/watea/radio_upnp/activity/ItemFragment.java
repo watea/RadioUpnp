@@ -123,23 +123,6 @@ public abstract class ItemFragment extends MainActivityFragment {
   }
 
   @Override
-  @NonNull
-  View.OnClickListener getFloatingActionButtonOnClickListener() {
-    return v -> testStream();
-  }
-
-  // Replaced by the "Test stream" button in the form
-  @Override
-  boolean hasFloatingActionButton() {
-    return false;
-  }
-
-  @Override
-  int getFloatingActionButtonResource() {
-    return R.drawable.ic_radio_white_24dp;
-  }
-
-  @Override
   void onCreateView(@NonNull View view, @Nullable ViewGroup container) {
     nameEditText = view.findViewById(R.id.name_edit_text);
     urlEditText = view.findViewById(R.id.url_edit_text);

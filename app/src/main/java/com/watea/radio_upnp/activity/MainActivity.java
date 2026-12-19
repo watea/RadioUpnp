@@ -305,12 +305,13 @@ public class MainActivity extends AppCompatActivity {
   void onFragmentResume(@NonNull MainActivityFragment mainActivityFragment) {
     invalidateOptionsMenu();
     actionBarLayout.setTitle(getResources().getString(mainActivityFragment.getTitle()));
-    floatingActionButton.setOnClickListener(mainActivityFragment.getFloatingActionButtonOnClickListener());
+    final View.OnClickListener floatingActionButtonOnClickListener = mainActivityFragment.getFloatingActionButtonOnClickListener();
+    floatingActionButton.setOnClickListener(floatingActionButtonOnClickListener);
     floatingActionButton.setOnLongClickListener(mainActivityFragment.getFloatingActionButtonOnLongClickListener());
-    if (mainActivityFragment.hasFloatingActionButton()) {
-      floatingActionButton.show();
-    } else {
+    if (floatingActionButtonOnClickListener == null) {
       floatingActionButton.hide();
+    } else {
+      floatingActionButton.show();
     }
     final int resource = mainActivityFragment.getFloatingActionButtonResource();
     if (resource != MainActivityFragment.DEFAULT_RESOURCE) {
