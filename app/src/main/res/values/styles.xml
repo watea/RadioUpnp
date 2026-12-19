@@ -5,7 +5,9 @@
         <item name="colorControlHighlight">@color/warm_amber</item>
         <item name="colorAccent">@color/warm_orange</item>
         <item name="colorError">@color/dark_red</item>
+        <item name="colorEmphasis">@color/warm_amber</item>
         <item name="imageButtonStyle">@style/Widget.AppCompat.Button.Borderless</item>
+        <item name="buttonStyle">@style/AppButton</item>
         <item name="alertDialogTheme">@style/AlertDialogTheme</item>
         <item name="android:textColorHighlight">@color/warm_amber</item>
         <item name="android:textColorPrimaryDisableOnly">@color/warm_amber</item>
@@ -14,6 +16,7 @@
         <item name="mediaRouteTheme">@style/MediaRouterTheme</item>
     </style>
 
+    <!-- Dark theme: beige text on black -->
     <style name="AppTheme.Dark" parent="AppTheme">
         <item name="colorPrimary">@color/dark_brown</item>
         <item name="colorPrimaryDark">@color/dark_brown</item>
@@ -24,6 +27,7 @@
         <item name="android:windowBackground">@color/black</item>
     </style>
 
+    <!-- Light theme: dark brown text on beige -->
     <style name="AppTheme.Light" parent="AppTheme">
         <item name="colorPrimary">@color/warm_orange</item>
         <item name="colorPrimaryDark">@color/warm_orange</item>
@@ -34,17 +38,29 @@
         <item name="android:windowBackground">@color/warm_beige</item>
     </style>
 
+    <!-- Toolbar: white text and icons -->
     <style name="AppTheme.AppBarOverlay" parent="ThemeOverlay.AppCompat.DayNight.ActionBar">
         <item name="colorButtonNormal">@color/white</item>
         <item name="android:textColorPrimary">@color/white</item>
     </style>
 
+    <!-- Donation amount spinner: amber text in large size on dark brown -->
     <style name="SpinnerTheme" parent="@android:style/Widget.Holo.DropDownItem.Spinner">
-        <item name="android:textSize">30sp</item>
+        <item name="android:spinnerItemStyle">@style/SpinnerItem</item>
+        <item name="android:spinnerDropDownItemStyle">@style/SpinnerDropDownItem</item>
         <item name="android:textColor">@color/warm_amber</item>
         <item name="android:popupBackground">@color/dark_brown</item>
     </style>
 
+    <style name="SpinnerItem" parent="@android:style/Widget.Holo.TextView.SpinnerItem">
+        <item name="android:textAppearance">?android:attr/textAppearanceLarge</item>
+    </style>
+
+    <style name="SpinnerDropDownItem" parent="@android:style/Widget.Holo.DropDownItem.Spinner">
+        <item name="android:textAppearance">?android:attr/textAppearanceLarge</item>
+    </style>
+
+    <!-- Cast device picker: beige text on dark brown -->
     <style name="MediaRouterTheme" parent="Theme.MediaRouter">
         <item name="android:colorBackground">@color/dark_brown</item>
         <item name="android:textColor">@color/warm_beige</item>
@@ -52,11 +68,24 @@
         <item name="android:textColorSecondary">@color/warm_amber</item>
     </style>
 
+    <!-- Dialogs, dark in both themes -->
     <style name="AlertDialogTheme" parent="Theme.AppCompat.Dialog.Alert">
         <item name="colorControlActivated">@color/warm_orange</item>
+        <item name="buttonBarButtonStyle">@style/AppDialogButton</item>
+        <item name="android:colorAccent">@color/warm_amber</item>
+        <item name="android:listDivider">@color/warm_amber</item>
         <item name="android:textColor">@color/warm_beige</item>
         <item name="android:textColorPrimary">@color/warm_beige</item>
         <item name="android:textColorHighlight">@color/warm_amber</item>
+    </style>
+
+    <!-- Theme buttons; text color set here, as the theme textColor overrides textAppearance -->
+    <style name="AppButton" parent="Widget.AppCompat.Button.Borderless">
+        <item name="android:textColor">@color/button_text</item>
+    </style>
+
+    <style name="AppDialogButton" parent="Widget.AppCompat.Button.ButtonBar.AlertDialog">
+        <item name="android:textColor">@color/button_text</item>
     </style>
 
     <!-- Checked is white, unchecked is grey -->
@@ -71,7 +100,55 @@
         <item name="android:layout_height">wrap_content</item>
         <item name="android:layout_weight">1</item>
         <item name="android:minWidth">0dp</item>
-        <item name="android:textColor">@animator/day_selector</item>
+        <item name="android:textColor">@color/day_selector</item>
+    </style>
+
+    <!-- Horizontal separator, color from the theme -->
+    <style name="Divider">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">1dp</item>
+        <item name="android:background">?android:attr/listDivider</item>
+    </style>
+
+    <!-- Section title, shared by the settings and the add / edit form -->
+    <style name="SectionTitle">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textAppearance">?android:attr/textAppearanceMedium</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- Settings -->
+    <style name="SettingsOption">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:padding">@dimen/app_margin</item>
+    </style>
+
+    <style name="SettingsOptionHint">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:paddingStart">@dimen/app_margin</item>
+        <item name="android:paddingEnd">@dimen/app_margin</item>
+        <item name="android:paddingBottom">@dimen/app_margin</item>
+        <item name="android:textAppearance">?android:attr/textAppearanceSmall</item>
+        <item name="android:textStyle">italic</item>
+    </style>
+
+    <!-- Add / edit form -->
+    <style name="FormSection" parent="SectionTitle">
+        <item name="android:layout_marginTop">@dimen/form_section_margin</item>
+    </style>
+
+    <style name="FormLabel">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">@dimen/app_margin</item>
+        <item name="android:textAppearance">?android:attr/textAppearanceSmall</item>
+    </style>
+
+    <style name="FormHint" parent="FormLabel">
+        <item name="android:layout_marginTop">0dp</item>
     </style>
 
 </resources>

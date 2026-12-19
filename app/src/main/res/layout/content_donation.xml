@@ -12,7 +12,7 @@
         android:layout_height="wrap_content"
         android:layout_margin="@dimen/app_margin"
         android:text="@string/donation_description"
-        android:textSize="20sp" />
+        android:textAppearance="?android:attr/textAppearanceMedium" />
 
     <Spinner
         android:id="@+id/donation_google_android_market_spinner"
@@ -21,7 +21,7 @@
         android:layout_gravity="center"
         android:dropDownWidth="150dp"
         android:entries="@array/donation_google_catalog_values"
-        android:popupBackground="?attr/android:popupBackground"
+        android:popupBackground="?android:attr/popupBackground"
         android:theme="@style/SpinnerTheme"
         android:visibility="gone" />
 

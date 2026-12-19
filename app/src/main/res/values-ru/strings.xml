@@ -18,19 +18,19 @@
     <string name="radio_search_3">Учтите, что <b>RadioUpnp</b> не несёт ответственности за содержимое; оно может быть устаревшим или недействительным.</string>
     <string name="dlna_selection">Выбор устройства UPnP/DLNA:\n%s</string>
     <string name="no_dlna_selection">Не выбрано ни одного устройства UPnP/DLNA.</string>
-    <string name="radio_name">НАЗВАНИЕ РАДИОСТАНЦИИ</string>
+    <string name="radio_name">Название</string>
     <string name="searched_word_1">ГЛАВНОЕ СЛОВО</string>
     <string name="searched_word_2">ФИЛЬТР</string>
     <string name="and">И</string>
     <string name="radio_service_notification_name">Экран радио и управление</string>
     <string name="alarm_service_notification_name">Будильник</string>
     <string name="optional"><b>Необязательно:</b></string>
-    <string name="legend_streaming_url">Интернет-адрес потока:</string>
-    <string name="legend_streaming_url_example">http://direct.myradio.com/live/myradio.mp3</string>
-    <string name="legend_page_url">Интернет-адрес радиостанции:</string>
-    <string name="legend_page_url_example">http://direct.myradio.com</string>
-    <string name="icon_url">Интернет-адрес иконки (нажмите <b>ПОИСК ИКОНКИ</b>, чтобы взять иконку с интернет-адреса радиостанции, или <b>ОБЗОР</b>, чтобы выбрать иконку из файловой системы устройства):</string>
-    <string name="icon_url_example">https://www.my_cloud.com/icons/my_icon.png</string>
+    <string name="legend_streaming_url">URL потока</string>
+    <string name="legend_streaming_url_example">напр. https://stream.myradio.ru/live.mp3</string>
+    <string name="legend_page_url">Сайт радиостанции (необязательно)</string>
+    <string name="legend_page_url_example">напр. https://www.myradio.ru</string>
+    <string name="icon_url">URL изображения логотипа</string>
+    <string name="icon_url_example">напр. https://www.myradio.ru/logo.png</string>
     <string name="radio_definition_error">Некорректное описание радиостанции!</string>
     <string name="device_no_device_yet">Устройства пока не найдены.</string>
     <string name="live_streaming">Прямой эфир</string>
@@ -63,7 +63,7 @@
     <string name="export_done">Файл экспорта создан: %s</string>
     <string name="export_failed">Экспорт не удался!</string>
     <string name="export_failed_not_created">Экспорт не удался. Не удалось создать файл!</string>
-    <string name="icon_search">Поиск иконки</string>
+    <string name="icon_search">Найти на сайте</string>
     <string name="or_use">или используйте</string>
     <string name="Theme">Тема</string>
     <string name="radio_not_defined">Радиостанция не найдена в базе данных!</string>
@@ -135,10 +135,19 @@
     <string name="action_move">Переместить</string>
     <string name="action_skip_to_next">Перейти к следующей</string>
     <string name="action_skip_to_previous">Перейти к предыдущей</string>
-    <string name="action_browse">Обзор</string>
+    <string name="action_browse">Обзор…</string>
     <string name="action_go">ИСКАТЬ!</string>
     <string name="action_got_it">Понятно!</string>
     <string name="action_all">ВЫБРАТЬ ВСЁ</string>
     <string name="drawer_open">Открыть панель навигации</string>
     <string name="drawer_close">Закрыть панель навигации</string>
+    <!-- Add / edit form -->
+    <string name="form_station">Радиостанция</string>
+    <string name="form_logo">Логотип (необязательно)</string>
+    <string name="radio_name_example">напр. RADIO PARADISE</string>
+    <string name="test_stream">Проверить поток</string>
+    <string name="icon_load">Загрузить по URL</string>
+    <string name="logo_from_website_hint">«Найти на сайте» ищет логотип на указанном выше сайте радиостанции.</string>
+    <string name="logo_from_url_hint">«Загрузить по URL» загружает логотип по указанному выше адресу.</string>
+    <string name="radio_added">Добавлено: %s</string>
 </resources>

@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Preferences -->
     <string name="key_first_start" translatable="false">key_first_start</string>
     <string name="key_theme" translatable="false">key_theme</string>
     <string name="key_layout" translatable="false">key_layout</string>
