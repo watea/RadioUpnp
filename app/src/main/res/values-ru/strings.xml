@@ -29,7 +29,6 @@
     <string name="legend_streaming_url_example">напр. https://stream.myradio.ru/live.mp3</string>
     <string name="legend_page_url">Сайт радиостанции (необязательно)</string>
     <string name="legend_page_url_example">напр. https://www.myradio.ru</string>
-    <string name="icon_url">URL изображения логотипа</string>
     <string name="icon_url_example">напр. https://www.myradio.ru/logo.png</string>
     <string name="radio_definition_error">Некорректное описание радиостанции!</string>
     <string name="device_no_device_yet">Устройства пока не найдены.</string>
@@ -63,7 +62,6 @@
     <string name="export_done">Файл экспорта создан: %s</string>
     <string name="export_failed">Экспорт не удался!</string>
     <string name="export_failed_not_created">Экспорт не удался. Не удалось создать файл!</string>
-    <string name="icon_search">Найти на сайте</string>
     <string name="or_use">или используйте</string>
     <string name="Theme">Тема</string>
     <string name="radio_not_defined">Радиостанция не найдена в базе данных!</string>
@@ -135,7 +133,6 @@
     <string name="action_move">Переместить</string>
     <string name="action_skip_to_next">Перейти к следующей</string>
     <string name="action_skip_to_previous">Перейти к предыдущей</string>
-    <string name="action_browse">Обзор…</string>
     <string name="action_go">ИСКАТЬ!</string>
     <string name="action_got_it">Понятно!</string>
     <string name="action_all">ВЫБРАТЬ ВСЁ</string>
@@ -144,10 +141,10 @@
     <!-- Add / edit form -->
     <string name="form_station">Радиостанция</string>
     <string name="form_logo">Логотип (необязательно)</string>
+    <string name="icon_from_website">Найти логотип на сайте радиостанции</string>
+    <string name="icon_from_device">Выбрать логотип на устройстве</string>
+    <string name="icon_from_url">Ввести URL логотипа</string>
     <string name="radio_name_example">напр. RADIO PARADISE</string>
     <string name="test_stream">Проверить поток</string>
-    <string name="icon_load">Загрузить по URL</string>
-    <string name="logo_from_website_hint">«Найти на сайте» ищет логотип на указанном выше сайте радиостанции.</string>
-    <string name="logo_from_url_hint">«Загрузить по URL» загружает логотип по указанному выше адресу.</string>
     <string name="radio_added">Добавлено: %s</string>
 </resources>

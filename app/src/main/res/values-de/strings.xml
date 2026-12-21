@@ -29,7 +29,6 @@
     <string name="legend_streaming_url_example">z. B. https://stream.meinradio.de/live.mp3</string>
     <string name="legend_page_url">Website des Senders (optional)</string>
     <string name="legend_page_url_example">z. B. https://www.meinradio.de</string>
-    <string name="icon_url">URL des Logobilds</string>
     <string name="icon_url_example">z. B. https://www.meinradio.de/logo.png</string>
     <string name="radio_definition_error">Senderdefinition fehlerhaft!</string>
     <string name="device_no_device_yet">Bis jetzt kein Gerät gefunden.</string>
@@ -63,7 +62,6 @@
     <string name="export_done">Export-Datei erstellt: %s</string>
     <string name="export_failed">Fehler beim Exportieren!</string>
     <string name="export_failed_not_created">Fehler beim Exportieren: Kann Datei nicht erstellen!</string>
-    <string name="icon_search">Auf Website suchen</string>
     <string name="or_use">oder verwende</string>
     <string name="Theme">Design</string>
     <string name="radio_not_defined">Sender konnte in der Datenbank nicht gefunden werden!</string>
@@ -135,7 +133,6 @@
     <string name="action_move">Verschieben</string>
     <string name="action_skip_to_next">Nächster Sender</string>
     <string name="action_skip_to_previous">Vorheriger Sender</string>
-    <string name="action_browse">Durchsuchen…</string>
     <string name="action_go">Los!</string>
     <string name="action_got_it">Verstanden!</string>
     <string name="action_all">ALLE AUSWÄHLEN</string>
@@ -144,10 +141,10 @@
     <!-- Add / edit form -->
     <string name="form_station">Sender</string>
     <string name="form_logo">Logo (optional)</string>
+    <string name="icon_from_website">Logo auf der Website des Senders suchen</string>
+    <string name="icon_from_device">Logo auf dem Gerät auswählen</string>
+    <string name="icon_from_url">URL des Logos eingeben</string>
     <string name="radio_name_example">z. B. RADIO PARADISE</string>
     <string name="test_stream">Stream testen</string>
-    <string name="icon_load">Von URL laden</string>
-    <string name="logo_from_website_hint">„Auf Website suchen“ sucht das Logo auf der oben angegebenen Website des Senders.</string>
-    <string name="logo_from_url_hint">„Von URL laden“ lädt das Logo von der oben angegebenen Adresse.</string>
     <string name="radio_added">%s hinzugefügt</string>
 </resources>

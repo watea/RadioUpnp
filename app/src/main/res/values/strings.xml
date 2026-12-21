@@ -39,7 +39,6 @@
     <string name="legend_streaming_url_example">e.g. https://stream.myradio.com/live.mp3</string>
     <string name="legend_page_url">Station website (optional)</string>
     <string name="legend_page_url_example">e.g. https://www.myradio.com</string>
-    <string name="icon_url">Logo image URL</string>
     <string name="icon_url_example">e.g. https://www.myradio.com/logo.png</string>
     <string name="radio_definition_error">Radio definition not well formed!</string>
     <string name="device_no_device_yet">No device found yet.</string>
@@ -74,7 +73,6 @@
     <string name="export_done">Export file created: %s</string>
     <string name="export_failed">Export failed!</string>
     <string name="export_failed_not_created">Export failed; unable to create file!</string>
-    <string name="icon_search">Find on website</string>
     <string name="google_play" translatable="false">Google Play</string>
     <string name="liberapay" translatable="false">liberapay.com</string>
     <string name="paypal" translatable="false">paypal.com</string>
@@ -131,11 +129,11 @@
     <string name="local_network_permission_required_radio">Local network access is required to play this radio.</string>
     <string name="form_station">Station</string>
     <string name="form_logo">Logo (optional)</string>
+    <string name="icon_from_website">Find the logo on the station website</string>
+    <string name="icon_from_device">Choose the logo on the device</string>
+    <string name="icon_from_url">Enter the logo URL</string>
     <string name="radio_name_example">e.g. RADIO PARADISE</string>
     <string name="test_stream">Test stream</string>
-    <string name="logo_from_website_hint">“Find on website” looks for the logo on the station website above.</string>
-    <string name="icon_load">Load from URL</string>
-    <string name="logo_from_url_hint">“Load from URL” loads the logo from the address above.</string>
     <string name="radio_added">%s added</string>
     <!-- Menu titles -->
     <string name="title_preferred">Preferred radios</string>
@@ -160,7 +158,6 @@
     <string name="action_move">Move</string>
     <string name="action_skip_to_next">Skip to next</string>
     <string name="action_skip_to_previous">Skip to previous</string>
-    <string name="action_browse">Browse…</string>
     <string name="action_go">Go!</string>
     <string name="action_got_it">Got it!</string>
     <string name="action_all">SELECT ALL</string>

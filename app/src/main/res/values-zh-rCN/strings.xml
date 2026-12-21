@@ -29,7 +29,6 @@
     <string name="legend_streaming_url_example">例如 https://stream.myradio.com/live.mp3</string>
     <string name="legend_page_url">电台网站（可选）</string>
     <string name="legend_page_url_example">例如 https://www.myradio.com</string>
-    <string name="icon_url">台标图片网址</string>
     <string name="icon_url_example">例如 https://www.myradio.com/logo.png</string>
     <string name="radio_definition_error">电台信息格式不正确！</string>
     <string name="device_no_device_yet">尚未发现设备。</string>
@@ -63,7 +62,6 @@
     <string name="export_done">导出文件已创建：%s</string>
     <string name="export_failed">导出失败！</string>
     <string name="export_failed_not_created">导出失败；无法创建文件！</string>
-    <string name="icon_search">在网站上查找</string>
     <string name="or_use">或使用</string>
     <string name="Theme">主题</string>
     <string name="radio_not_defined">在数据库中找不到该电台！</string>
@@ -135,7 +133,6 @@
     <string name="action_move">移动</string>
     <string name="action_skip_to_next">跳到下一首</string>
     <string name="action_skip_to_previous">跳到上一首</string>
-    <string name="action_browse">浏览…</string>
     <string name="action_go">开始！</string>
     <string name="action_got_it">知道了！</string>
     <string name="action_all">全选</string>
@@ -144,10 +141,10 @@
     <!-- Add / edit form -->
     <string name="form_station">电台</string>
     <string name="form_logo">台标（可选）</string>
+    <string name="icon_from_website">在电台网站上查找台标</string>
+    <string name="icon_from_device">在设备上选择台标</string>
+    <string name="icon_from_url">输入台标网址</string>
     <string name="radio_name_example">例如 RADIO PARADISE</string>
     <string name="test_stream">测试音频流</string>
-    <string name="icon_load">从网址加载</string>
-    <string name="logo_from_website_hint">“在网站上查找”会在上方填写的电台网站上查找台标。</string>
-    <string name="logo_from_url_hint">“从网址加载”会从上方填写的地址加载台标。</string>
     <string name="radio_added">已添加 %s</string>
 </resources>
