@@ -328,6 +328,13 @@ public class MainActivity extends AppCompatActivity {
     drawerLayout.setDrawerLockMode(isMainFragment ? DrawerLayout.LOCK_MODE_UNLOCKED : DrawerLayout.LOCK_MODE_LOCKED_CLOSED);
   }
 
+  void popAllBackStack() {
+    final FragmentManager fragmentManager = getSupportFragmentManager();
+    if (!fragmentManager.isStateSaved()) {
+      fragmentManager.popBackStack(null, FragmentManager.POP_BACK_STACK_INCLUSIVE);
+    }
+  }
+
   void tell(int message) {
     tell(Snackbar.make(getWindow().getDecorView().getRootView(), message, Snackbar.LENGTH_LONG));
   }
