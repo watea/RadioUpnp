@@ -38,26 +38,16 @@ import com.watea.radio_upnp.R;
 import com.watea.radio_upnp.model.Radio;
 import com.watea.radio_upnp.model.Radios;
 
-import java.util.function.ObjIntConsumer;
-
 public class RadiosModifyAdapter extends RadiosDisplayAdapter<RadiosModifyAdapter.ViewHolder> {
   @NonNull
   private final NestedScrollView nestedScrollView;
-  @NonNull
-  private final Runnable onMove;
-  @NonNull
-  private final ObjIntConsumer<Radio> onRemove;
 
   public RadiosModifyAdapter(
     @NonNull RecyclerView recyclerView,
     @NonNull Listener listener,
-    @NonNull NestedScrollView nestedScrollView,
-    @NonNull Runnable onMove,
-    @NonNull ObjIntConsumer<Radio> onRemove) {
+    @NonNull NestedScrollView nestedScrollView) {
     super(Radios::getInstance, R.layout.row_modify_radio, recyclerView, listener);
     this.nestedScrollView = nestedScrollView;
-    this.onMove = onMove;
-    this.onRemove = onRemove;
     // RecyclerView shall be defined for Adapter
     new ItemTouchHelper(new RadioItemTouchHelperCallback()).attachToRecyclerView(recyclerView);
   }
@@ -66,6 +56,12 @@ public class RadiosModifyAdapter extends RadiosDisplayAdapter<RadiosModifyAdapte
   @NonNull
   public ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
     return new ViewHolder(getView(parent));
+  }
+
+  public interface Listener extends RadiosDisplayAdapter.Listener {
+    void onMove();
+
+    void onRemove(@NonNull Radio radio, int index);
   }
 
   public class ViewHolder extends RadiosDisplayAdapter<?>.ViewHolder {
@@ -110,7 +106,7 @@ public class RadiosModifyAdapter extends RadiosDisplayAdapter<RadiosModifyAdapte
       @NonNull RecyclerView recyclerView,
       @NonNull RecyclerView.ViewHolder viewHolder,
       @NonNull RecyclerView.ViewHolder targetViewHolder) {
-      onMove.run();
+      ((Listener) listener).onMove();
       if (((Radios) getRadios()).swap(viewHolder.getAbsoluteAdapterPosition(), targetViewHolder.getAbsoluteAdapterPosition())) {
         isMoved = true;
         return true;
@@ -121,7 +117,7 @@ public class RadiosModifyAdapter extends RadiosDisplayAdapter<RadiosModifyAdapte
     @Override
     public void onSwiped(@NonNull RecyclerView.ViewHolder viewHolder, int direction) {
       final int index = viewHolder.getAbsoluteAdapterPosition();
-      onRemove.accept(((Radios) getRadios()).remove(index), index);
+      ((Listener) listener).onRemove(((Radios) getRadios()).remove(index), index);
     }
 
     @Override

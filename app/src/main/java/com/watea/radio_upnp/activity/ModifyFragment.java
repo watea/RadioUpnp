@@ -49,6 +49,20 @@ public class ModifyFragment extends MainActivityFragment {
     public void onCountChange(boolean isEmpty) {
       defaultFrameLayout.setVisibility(getVisibleFrom(isEmpty));
     }
+
+    @Override
+    public void onMove() {
+      getMainActivity().setToolbarExpanded(false);
+    }
+
+    @Override
+    public void onRemove(@NonNull Radio radio, int index) {
+      getMainActivity().tell(
+        getString(R.string.radio_removed, radio.getName()),
+        R.string.action_undo,
+        // List may have shrunk meanwhile
+        () -> Radios.getInstance().add(Math.min(index, Radios.getInstance().size()), radio));
+    }
   };
   private FrameLayout defaultFrameLayout;
   @Nullable
@@ -93,12 +107,6 @@ public class ModifyFragment extends MainActivityFragment {
     radiosModifyAdapter = new RadiosModifyAdapter(
       radiosRecyclerView,
       radiosModifyAdapterListener,
-      (NestedScrollView) container.findViewById(R.id.content_frame).getParent(),
-      () -> getMainActivity().setToolbarExpanded(false),
-      (radio, index) -> getMainActivity().tell(
-        getString(R.string.radio_removed, radio.getName()),
-        R.string.action_undo,
-        // List may have shrunk meanwhile
-        () -> Radios.getInstance().add(Math.min(index, Radios.getInstance().size()), radio)));
+      (NestedScrollView) container.findViewById(R.id.content_frame).getParent());
   }
 }
