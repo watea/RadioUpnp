@@ -11,7 +11,7 @@
         android:layout_height="wrap_content"
         android:padding="@dimen/app_horizontal_margin"
         android:textAllCaps="true"
-        android:textColor="?android:attr/textColorHighlight" />
+        android:textColor="?attr/colorEmphasis" />
 
     <TextView
         android:id="@+id/row_playlist_information_text_view"

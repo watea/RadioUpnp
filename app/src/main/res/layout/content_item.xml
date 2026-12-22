@@ -1,24 +1,32 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:orientation="vertical">
+    android:orientation="vertical"
+    android:paddingHorizontal="@dimen/app_margin"
+    android:paddingBottom="@dimen/app_margin">
+
+    <!-- Station -->
+    <TextView
+        style="@style/FormSection"
+        android:layout_marginTop="@dimen/app_margin"
+        android:text="@string/form_station" />
+
+    <TextView
+        style="@style/FormLabel"
+        android:layout_marginTop="0dp"
+        android:text="@string/radio_name" />
 
     <EditText
         android:id="@+id/name_edit_text"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_margin="@dimen/app_margin"
-        android:drawablePadding="@dimen/app_horizontal_margin"
-        android:hint="@string/radio_name"
+        android:hint="@string/radio_name_example"
         android:importantForAutofill="no"
         android:inputType="textCapCharacters" />
 
     <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:padding="@dimen/app_horizontal_margin"
+        style="@style/FormLabel"
         android:text="@string/legend_streaming_url" />
 
     <EditText
@@ -29,46 +37,16 @@
         android:importantForAutofill="no"
         android:inputType="textUri" />
 
-    <TextView
-        android:layout_width="match_parent"
+    <Button
+        android:id="@+id/test_stream_button"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_margin="@dimen/app_margin"
-        android:text="@string/optional" />
-
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:padding="@dimen/app_horizontal_margin"
-        android:text="@string/icon_url" />
-
-    <RelativeLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content">
-
-        <EditText
-            android:id="@+id/icon_edit_text"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_alignParentStart="true"
-            android:layout_toStartOf="@+id/browse_button"
-            android:hint="@string/icon_url_example"
-            android:importantForAutofill="no"
-            android:inputType="textUri" />
-
-        <Button
-            android:id="@+id/browse_button"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_alignParentEnd="true"
-            android:text="@string/action_browse"
-            android:textColor="?attr/android:textColorHighlight" />
-
-    </RelativeLayout>
+        android:layout_gravity="end"
+        android:layout_marginTop="@dimen/app_margin"
+        android:text="@string/test_stream" />
 
     <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:padding="@dimen/app_horizontal_margin"
+        style="@style/FormLabel"
         android:text="@string/legend_page_url" />
 
     <EditText
@@ -79,27 +57,78 @@
         android:importantForAutofill="no"
         android:inputType="textUri" />
 
+    <!-- Logo (optional) -->
+    <TextView
+        style="@style/FormSection"
+        android:text="@string/form_logo" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <!-- Current logo -->
+        <ImageView
+            android:id="@+id/icon_preview_image_view"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginEnd="@dimen/app_margin"
+            android:contentDescription="@string/form_logo"
+            android:scaleType="fitCenter" />
+
+        <RadioGroup
+            android:id="@+id/icon_radio_group"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:checkedButton="@+id/icon_device_radio_button">
+
+            <RadioButton
+                android:id="@+id/icon_website_radio_button"
+                style="@style/Option"
+                android:text="@string/icon_from_website" />
+
+            <RadioButton
+                android:id="@+id/icon_device_radio_button"
+                style="@style/Option"
+                android:text="@string/icon_from_device" />
+
+            <RadioButton
+                android:id="@+id/icon_url_radio_button"
+                style="@style/Option"
+                android:text="@string/icon_from_url" />
+        </RadioGroup>
+    </LinearLayout>
+
+    <EditText
+        android:id="@+id/icon_edit_text"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="@string/icon_url_example"
+        android:importantForAutofill="no"
+        android:inputType="textUri"
+        android:visibility="gone" />
+
     <FrameLayout
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_gravity="center">
+        android:layout_gravity="end"
+        android:layout_marginTop="@dimen/app_margin">
 
         <Button
-            android:id="@+id/icon_search_button"
+            android:id="@+id/icon_go_button"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_margin="@dimen/app_margin"
-            android:text="@string/icon_search"
-            android:textColor="?attr/android:textColorHighlight" />
+            android:text="@string/action_go" />
 
         <ProgressBar
             android:id="@+id/icon_search_progress_bar"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
             android:layout_gravity="center"
-            android:indeterminateTint="?attr/android:textColorSecondary"
+            android:indeterminateTint="?android:attr/textColorSecondary"
             android:visibility="invisible" />
-
     </FrameLayout>
 
 </LinearLayout>

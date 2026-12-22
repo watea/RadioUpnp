@@ -18,19 +18,18 @@
     <string name="radio_search_3">Veuillez noter que <b>RadioUpnp</b> n\'est pas responsable du contenu; celui-ci peut être obsolète ou invalide.</string>
     <string name="dlna_selection">Sélection du périphérique UPnP/DLNA:\n%s</string>
     <string name="no_dlna_selection">Aucun périphérique UPnP/DLNA sélectionné.</string>
-    <string name="radio_name">NOM DE LA RADIO</string>
+    <string name="radio_name">Nom</string>
     <string name="searched_word_1">MOT PRINCIPAL</string>
     <string name="searched_word_2">FILTRE</string>
     <string name="and">ET</string>
     <string name="radio_service_notification_name">Affichage et contrôle de la radio</string>
     <string name="alarm_service_notification_name">Alarme</string>
     <string name="optional"><b>Facultatif:</b></string>
-    <string name="legend_streaming_url">URL de diffusion</string>
-    <string name="legend_streaming_url_example">http://direct.myradio.fr/live/myradio.mp3</string>
-    <string name="legend_page_url">URL de la page web (<b>ICÔNE RECHERCHER</b> pour récupérer l\'icône)</string>
-    <string name="legend_page_url_example">http://direct.myradio.fr</string>
-    <string name="icon_url">URL de l\'icône (<b>ICÔNE RECHERCHER</b> pour récupérer), ou <b>PARCOURIR</b></string>
-    <string name="icon_url_example">https://www.my_cloud.com/icons/my_icon.png</string>
+    <string name="legend_streaming_url">URL du flux</string>
+    <string name="legend_streaming_url_example">ex. https://stream.maradio.fr/live.mp3</string>
+    <string name="legend_page_url">Site web de la radio (facultatif)</string>
+    <string name="legend_page_url_example">ex. https://www.maradio.fr</string>
+    <string name="icon_url_example">ex. https://www.maradio.fr/logo.png</string>
     <string name="radio_definition_error">Définition de la radio mal formée!</string>
     <string name="device_no_device_yet">Aucun périphérique trouvé pour l\'instant.</string>
     <string name="live_streaming">Diffusion en direct</string>
@@ -63,7 +62,6 @@
     <string name="export_done">Fichier d\'export créé: %s</string>
     <string name="export_failed">Échec de l\'export!</string>
     <string name="export_failed_not_created">Échec de l\'export; impossible de créer le fichier!</string>
-    <string name="icon_search">Rechercher l\'icône</string>
     <string name="or_use">ou utilisez</string>
     <string name="Theme">Thème</string>
     <string name="radio_not_defined">Radio introuvable dans la base de données!</string>
@@ -135,10 +133,18 @@
     <string name="action_move">Déplacer</string>
     <string name="action_skip_to_next">Radio suivante</string>
     <string name="action_skip_to_previous">Radio précédente</string>
-    <string name="action_browse">Parcourir</string>
     <string name="action_go">Go!</string>
     <string name="action_got_it">Compris!</string>
     <string name="action_all">TOUT SÉLECTIONNER</string>
     <string name="drawer_open">Ouvrir le menu de navigation</string>
     <string name="drawer_close">Fermer le menu de navigation</string>
+    <!-- Add / edit form -->
+    <string name="form_station">Station</string>
+    <string name="form_logo">Logo (facultatif)</string>
+    <string name="icon_from_website">Chercher le logo sur le site de la station</string>
+    <string name="icon_from_device">Choisir le logo sur l\'appareil</string>
+    <string name="icon_from_url">Saisir l\'URL du logo</string>
+    <string name="radio_name_example">ex. RADIO PARADISE</string>
+    <string name="test_stream">Tester le flux</string>
+    <string name="radio_added">%s ajoutée</string>
 </resources>

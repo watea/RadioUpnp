@@ -18,19 +18,18 @@
     <string name="radio_search_3">Bitte beachte, dass <b>RadioUpnp</b> nicht für den Inhalt verantwortlich und dieser möglicherweise veraltet oder fehlerhaft ist.</string>
     <string name="dlna_selection">UPnP/DLNA-Geräteauswahl:\n%s</string>
     <string name="no_dlna_selection">Kein UPnP/DLNA-Gerät ausgewählt.</string>
-    <string name="radio_name">SENDERNAME</string>
+    <string name="radio_name">Name</string>
     <string name="searched_word_1">HAUPTBEGRIFF</string>
     <string name="searched_word_2">FILTER</string>
     <string name="and">UND</string>
     <string name="radio_service_notification_name">Radioanzeige und Steuerung</string>
     <string name="alarm_service_notification_name">Wecker</string>
     <string name="optional"><b>Optional:</b></string>
-    <string name="legend_streaming_url">Streaming-URL</string>
-    <string name="legend_streaming_url_example">http://fritz.de/livemp3</string>
-    <string name="legend_page_url">Webseiten-URL\n<small>(Klicke <b>ICON SUCHEN</b> zum Laden des Icons von der Webseite)</small></string>
-    <string name="legend_page_url_example">https://fritz.de</string>
-    <string name="icon_url">Icon-URL\n<small>(Klicke <b>ICON SUCHEN</b> zum Laden des Icons oder suche es <b>MANUELL</b>)</small></string>
-    <string name="icon_url_example">https://www.fritz.de/content/dam/rbb/rbb/logos/touch/fritz-152.png</string>
+    <string name="legend_streaming_url">Stream-URL</string>
+    <string name="legend_streaming_url_example">z. B. https://stream.meinradio.de/live.mp3</string>
+    <string name="legend_page_url">Website des Senders (optional)</string>
+    <string name="legend_page_url_example">z. B. https://www.meinradio.de</string>
+    <string name="icon_url_example">z. B. https://www.meinradio.de/logo.png</string>
     <string name="radio_definition_error">Senderdefinition fehlerhaft!</string>
     <string name="device_no_device_yet">Bis jetzt kein Gerät gefunden.</string>
     <string name="live_streaming">Live-Streaming</string>
@@ -63,7 +62,6 @@
     <string name="export_done">Export-Datei erstellt: %s</string>
     <string name="export_failed">Fehler beim Exportieren!</string>
     <string name="export_failed_not_created">Fehler beim Exportieren: Kann Datei nicht erstellen!</string>
-    <string name="icon_search">Icon suchen</string>
     <string name="or_use">oder verwende</string>
     <string name="Theme">Design</string>
     <string name="radio_not_defined">Sender konnte in der Datenbank nicht gefunden werden!</string>
@@ -135,10 +133,18 @@
     <string name="action_move">Verschieben</string>
     <string name="action_skip_to_next">Nächster Sender</string>
     <string name="action_skip_to_previous">Vorheriger Sender</string>
-    <string name="action_browse">Manuell</string>
     <string name="action_go">Los!</string>
     <string name="action_got_it">Verstanden!</string>
     <string name="action_all">ALLE AUSWÄHLEN</string>
     <string name="drawer_open">Navigationsleiste öffnen</string>
     <string name="drawer_close">Navigationsleiste schließen</string>
+    <!-- Add / edit form -->
+    <string name="form_station">Sender</string>
+    <string name="form_logo">Logo (optional)</string>
+    <string name="icon_from_website">Logo auf der Website des Senders suchen</string>
+    <string name="icon_from_device">Logo auf dem Gerät auswählen</string>
+    <string name="icon_from_url">URL des Logos eingeben</string>
+    <string name="radio_name_example">z. B. RADIO PARADISE</string>
+    <string name="test_stream">Stream testen</string>
+    <string name="radio_added">%s hinzugefügt</string>
 </resources>

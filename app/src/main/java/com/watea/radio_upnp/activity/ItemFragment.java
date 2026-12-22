@@ -28,7 +28,6 @@ import android.content.Context;
 import android.content.Intent;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
-import android.graphics.drawable.BitmapDrawable;
 import android.net.Uri;
 import android.os.Bundle;
 import android.text.Editable;
@@ -41,7 +40,9 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.ProgressBar;
+import android.widget.RadioGroup;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
@@ -68,8 +69,10 @@ public abstract class ItemFragment extends MainActivityFragment {
   UrlWatcher urlWatcher;
   UrlWatcher webPageWatcher;
   private UrlWatcher iconWatcher;
-  private Button iconSearchButton;
+  private RadioGroup iconRadioGroup;
+  private Button iconGoButton;
   private ProgressBar iconSearchProgressBar;
+  private ImageView iconPreviewImageView;
   @Nullable
   private Bitmap restoredBitmap;
 
@@ -121,34 +124,21 @@ public abstract class ItemFragment extends MainActivityFragment {
   }
 
   @Override
-  @NonNull
-  View.OnClickListener getFloatingActionButtonOnClickListener() {
-    return v -> {
-      if (!getNetworkProxy().isDeviceOnline()) {
-        tell(R.string.no_internet);
-      } else if (urlWatcher.url == null) {
-        tell(R.string.connection_test_aborted);
-      } else {
-        // Test content and copy URL to urlEditText
-        new UrlTester(urlWatcher.url);
-      }
-    };
-  }
-
-  @Override
-  int getFloatingActionButtonResource() {
-    return R.drawable.ic_radio_white_24dp;
-  }
-
-  @Override
   void onCreateView(@NonNull View view, @Nullable ViewGroup container) {
     nameEditText = view.findViewById(R.id.name_edit_text);
     urlEditText = view.findViewById(R.id.url_edit_text);
     final EditText iconEditText = view.findViewById(R.id.icon_edit_text);
     webPageEditText = view.findViewById(R.id.web_page_edit_text);
-    iconSearchButton = view.findViewById(R.id.icon_search_button);
+    iconRadioGroup = view.findViewById(R.id.icon_radio_group);
+    iconGoButton = view.findViewById(R.id.icon_go_button);
     iconSearchProgressBar = view.findViewById(R.id.icon_search_progress_bar);
-    iconSearchButton.setOnClickListener(iconView -> iconSearch());
+    iconRadioGroup.setOnCheckedChangeListener((group, checkedId) -> {
+      // The logo URL field is only for the URL option
+      iconEditText.setVisibility((checkedId == R.id.icon_url_radio_button) ? View.VISIBLE : View.GONE);
+      updateIconGoButton();
+    });
+    iconPreviewImageView = view.findViewById(R.id.icon_preview_image_view);
+    view.findViewById(R.id.test_stream_button).setOnClickListener(v -> testStream());
     final ActivityResultLauncher<Intent> activityResultLauncher = registerForActivityResult(
       new ActivityResultContracts.StartActivityForResult(),
       result -> {
@@ -173,11 +163,31 @@ public abstract class ItemFragment extends MainActivityFragment {
           setRadioIcon(bitmap);
         }
       });
-    view.findViewById(R.id.browse_button).setOnClickListener(iconView ->
-      activityResultLauncher.launch(new Intent(Intent.ACTION_GET_CONTENT).setType("*/*")));
+    iconGoButton.setOnClickListener(iconView -> {
+      if (iconRadioGroup.getCheckedRadioButtonId() == R.id.icon_device_radio_button) {
+        activityResultLauncher.launch(new Intent(Intent.ACTION_GET_CONTENT).setType("*/*"));
+      } else {
+        iconSearch();
+      }
+    });
     urlWatcher = new UrlWatcher(urlEditText);
-    webPageWatcher = new UrlWatcher(webPageEditText);
-    iconWatcher = new UrlWatcher(iconEditText);
+    // Default logo option: the station website if any, else the device
+    webPageWatcher = new UrlWatcher(webPageEditText) {
+      @Override
+      void onUrlChange() {
+        if (iconRadioGroup.getCheckedRadioButtonId() != R.id.icon_url_radio_button) {
+          iconRadioGroup.check((url == null) ? R.id.icon_device_radio_button : R.id.icon_website_radio_button);
+        }
+        updateIconGoButton();
+      }
+    };
+    iconWatcher = new UrlWatcher(iconEditText) {
+      @Override
+      void onUrlChange() {
+        updateIconGoButton();
+      }
+    };
+    updateIconGoButton();
     // Default icon
     setRadioIcon((restoredBitmap == null) ? MainActivity.getDefaultIcon(requireContext()) : restoredBitmap);
   }
@@ -204,26 +214,36 @@ public abstract class ItemFragment extends MainActivityFragment {
 
   void setRadioIcon(@NonNull Bitmap icon) {
     final Bitmap resizedIcon = Radio.normalize(icon);
-    nameEditText.setCompoundDrawablesRelativeWithIntrinsicBounds(
-      null, new BitmapDrawable(getResources(), resizedIcon), null, null);
+    // Small preview next to the logo field
+    iconPreviewImageView.setImageBitmap(resizedIcon);
     // radioIcon stored as tag
     nameEditText.setTag(resizedIcon);
+  }
+
+  private void testStream() {
+    flushKeyboard();
+    if (!getNetworkProxy().isDeviceOnline()) {
+      tell(R.string.no_internet);
+    } else if (urlWatcher.url == null) {
+      tell(R.string.connection_test_aborted);
+    } else {
+      // Test content and copy URL to urlEditText
+      new UrlTester(urlWatcher.url);
+    }
   }
 
   private void iconSearch() {
     flushKeyboard();
     if (getNetworkProxy().isDeviceOnline()) {
-      final URL iconUrl = iconWatcher.url;
-      final URL webPageUrl = webPageWatcher.url;
-      if ((iconUrl == null) && (webPageUrl == null)) {
-        tell(R.string.no_icon_found);
+      final boolean isFromIconUrl = (iconRadioGroup.getCheckedRadioButtonId() == R.id.icon_url_radio_button);
+      final URL url = isFromIconUrl ? iconWatcher.url : webPageWatcher.url;
+      if (url == null) {
+        // Shall not happen: GO! is hidden without a valid URL
+        Log.e(LOG_TAG, "iconSearch: no URL");
+      } else if (isFromIconUrl) {
+        new IconSearcher(() -> new RadioURL(url).getBitmap());
       } else {
-        // Search in icon URL if available
-        if (iconUrl == null) {
-          new IconSearcher(() -> RadioURL.iconSearch(webPageUrl));
-        } else {
-          new IconSearcher(() -> new RadioURL(iconUrl).getBitmap());
-        }
+        new IconSearcher(() -> RadioURL.iconSearch(url));
       }
     } else {
       tell(R.string.no_internet);
@@ -231,8 +251,17 @@ public abstract class ItemFragment extends MainActivityFragment {
   }
 
   private void showSearchButton(boolean isShowing) {
-    iconSearchButton.setVisibility(getVisibleFrom(isShowing));
     iconSearchProgressBar.setVisibility(getVisibleFrom(!isShowing));
+    updateIconGoButton();
+  }
+
+  // GO! only if the checked option can succeed, and not while searching
+  private void updateIconGoButton() {
+    final int checkedId = iconRadioGroup.getCheckedRadioButtonId();
+    final boolean isPossible = (checkedId == R.id.icon_device_radio_button) ||
+      (((checkedId == R.id.icon_website_radio_button) ? webPageWatcher.url : iconWatcher.url) != null);
+    final boolean isSearching = (iconSearchProgressBar.getVisibility() == View.VISIBLE);
+    iconGoButton.setVisibility(getVisibleFrom(isPossible && !isSearching));
   }
 
   private void tellWait() {
@@ -241,39 +270,50 @@ public abstract class ItemFragment extends MainActivityFragment {
   }
 
   // Utility class to listen for URL edition
-  class UrlWatcher implements TextWatcher {
-    private final int defaultColor;
-    private final int errorColor;
-    @NonNull
-    private final EditText editText;
+  class UrlWatcher {
     @Nullable
     URL url;
 
     private UrlWatcher(@NonNull EditText editText) {
-      this.editText = editText;
-      this.editText.addTextChangedListener(this);
-      defaultColor = this.editText.getCurrentTextColor();
-      errorColor = UiUtils.getThemeAttributeColor(requireContext(), androidx.appcompat.R.attr.colorError);
+      final int defaultColor = editText.getCurrentTextColor();
+      final int errorColor = UiUtils.getThemeAttributeColor(requireContext(), androidx.appcompat.R.attr.colorError);
+      editText.addTextChangedListener(new TextWatcher() {
+        @Override
+        public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+        }
+
+        @Override
+        public void onTextChanged(CharSequence s, int start, int before, int count) {
+        }
+
+        @Override
+        public void afterTextChanged(Editable s) {
+          try {
+            url = (s.length() > 0) ? new URL(s.toString()) : null;
+          } catch (MalformedURLException malformedURLException) {
+            url = null;
+          }
+          editText.setTextColor((url == null) ? errorColor : defaultColor);
+          onUrlChange();
+        }
+      });
     }
 
+    void onUrlChange() {
+    }
+  }
+
+  // Abstract class to handle web search
+  private abstract class Searcher extends Thread {
     @Override
-    public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+    public void run() {
+      onSearch();
+      protectedRunOnUiThread(this::onPostSearch);
     }
 
-    @Override
-    public void onTextChanged(CharSequence s, int start, int before, int count) {
-    }
+    abstract void onSearch();
 
-    @Override
-    public void afterTextChanged(Editable s) {
-      try {
-        url = (s.length() > 0) ? new URL(s.toString()) : null;
-      } catch (MalformedURLException malformedURLException) {
-        url = null;
-      }
-      assert getContext() != null;
-      editText.setTextColor((url == null) ? errorColor : defaultColor);
-    }
+    abstract void onPostSearch();
   }
 
   private class IconSearcher extends Searcher {

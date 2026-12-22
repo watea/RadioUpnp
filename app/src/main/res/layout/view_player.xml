@@ -30,7 +30,7 @@
             android:ellipsize="marquee"
             android:singleLine="true"
             android:textAllCaps="true"
-            android:textSize="20sp"
+            android:textAppearance="?android:attr/textAppearanceLarge"
             android:textStyle="bold" />
 
         <TextView
@@ -70,14 +70,14 @@
             android:layout_height="@dimen/tile_size"
             android:visibility="invisible"
             app:srcCompat="@drawable/ic_play_arrow_white_24dp"
-            app:tint="@animator/play_selector"
+            app:tint="@color/play_selector"
             tools:ignore="ContentDescription" />
 
         <ProgressBar
             android:id="@+id/progress_bar"
             android:layout_width="@dimen/tile_size"
             android:layout_height="@dimen/tile_size"
-            android:indeterminateTint="?attr/android:textColorSecondary"
+            android:indeterminateTint="?android:attr/textColorSecondary"
             android:visibility="invisible" />
 
     </FrameLayout>

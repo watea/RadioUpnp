@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Default screen margins, per the Android Design guidelines. -->
+    <!-- Default screen margins, per the Android Design guidelines -->
     <dimen name="app_margin">10dp</dimen>
     <dimen name="app_bottom_margin">50dp</dimen>
     <dimen name="app_horizontal_margin">6dp</dimen>
@@ -9,4 +9,5 @@
     <dimen name="row_height">70dp</dimen>
     <dimen name="text_tile_size">50sp</dimen>
     <dimen name="pay_button_size">80dp</dimen>
+    <dimen name="form_section_margin">20dp</dimen>
 </resources>

@@ -113,14 +113,19 @@ public abstract class MainActivityFragment extends Fragment {
 
   abstract int getLayout();
 
-  @NonNull
-  abstract View.OnClickListener getFloatingActionButtonOnClickListener();
-
-  abstract int getFloatingActionButtonResource();
-
   abstract int getTitle();
 
   abstract void onCreateView(@NonNull View view, @Nullable ViewGroup container);
+
+  // null if the screen has no floating action button
+  @Nullable
+  View.OnClickListener getFloatingActionButtonOnClickListener() {
+    return null;
+  }
+
+  int getFloatingActionButtonResource() {
+    return DEFAULT_RESOURCE;
+  }
 
   @NonNull
   SharedPreferences getSharedPreferences() {
@@ -186,18 +191,5 @@ public abstract class MainActivityFragment extends Fragment {
     assert getActivity() != null;
     ((InputMethodManager) getActivity().getSystemService(Context.INPUT_METHOD_SERVICE))
       .hideSoftInputFromWindow(focus.getWindowToken(), 0);
-  }
-
-  // Abstract class to handle web search
-  abstract class Searcher extends Thread {
-    @Override
-    public void run() {
-      onSearch();
-      protectedRunOnUiThread(this::onPostSearch);
-    }
-
-    abstract void onSearch();
-
-    abstract void onPostSearch();
   }
 }

@@ -305,8 +305,14 @@ public class MainActivity extends AppCompatActivity {
   void onFragmentResume(@NonNull MainActivityFragment mainActivityFragment) {
     invalidateOptionsMenu();
     actionBarLayout.setTitle(getResources().getString(mainActivityFragment.getTitle()));
-    floatingActionButton.setOnClickListener(mainActivityFragment.getFloatingActionButtonOnClickListener());
+    final View.OnClickListener floatingActionButtonOnClickListener = mainActivityFragment.getFloatingActionButtonOnClickListener();
+    floatingActionButton.setOnClickListener(floatingActionButtonOnClickListener);
     floatingActionButton.setOnLongClickListener(mainActivityFragment.getFloatingActionButtonOnLongClickListener());
+    if (floatingActionButtonOnClickListener == null) {
+      floatingActionButton.hide();
+    } else {
+      floatingActionButton.show();
+    }
     final int resource = mainActivityFragment.getFloatingActionButtonResource();
     if (resource != MainActivityFragment.DEFAULT_RESOURCE) {
       floatingActionButton.setImageResource(resource);
@@ -320,6 +326,15 @@ public class MainActivity extends AppCompatActivity {
     final boolean isMainFragment = getCurrentFragment() instanceof MainFragment;
     drawerToggle.setDrawerIndicatorEnabled(isMainFragment);
     drawerLayout.setDrawerLockMode(isMainFragment ? DrawerLayout.LOCK_MODE_UNLOCKED : DrawerLayout.LOCK_MODE_LOCKED_CLOSED);
+  }
+
+  void popAllBackStack() {
+    final FragmentManager fragmentManager = getSupportFragmentManager();
+    if (fragmentManager.isStateSaved()) {
+      Log.w(LOG_TAG, "popAllBackStack: state saved, back stack not popped, count: " + fragmentManager.getBackStackEntryCount());
+    } else {
+      fragmentManager.popBackStack(null, FragmentManager.POP_BACK_STACK_INCLUSIVE);
+    }
   }
 
   void tell(int message) {
