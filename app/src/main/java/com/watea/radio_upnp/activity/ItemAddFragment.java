@@ -24,6 +24,7 @@
 package com.watea.radio_upnp.activity;
 
 import android.graphics.Bitmap;
+import android.util.Log;
 import android.view.MenuItem;
 
 import androidx.annotation.NonNull;
@@ -33,6 +34,8 @@ import com.watea.radio_upnp.model.Radio;
 import com.watea.radio_upnp.model.Radios;
 
 public class ItemAddFragment extends ItemFragment {
+  private static final String LOG_TAG = ItemAddFragment.class.getSimpleName();
+
   @Override
   int getTitle() {
     return R.string.title_item_add;
@@ -42,9 +45,10 @@ public class ItemAddFragment extends ItemFragment {
   boolean onMenuItemSelected(@NonNull MenuItem item) {
     if (!super.onMenuItemSelected(item)) {
       final Bitmap icon = getIcon();
-      if ((urlWatcher.url == null) ||
-        (icon == null) ||
-        !Radios.getInstance().add(new Radio(getRadioName(), icon, urlWatcher.url, webPageWatcher.url))) {
+      final boolean isAdded = (urlWatcher.url != null) && (icon != null) &&
+        Radios.getInstance().add(new Radio(getRadioName(), icon, urlWatcher.url, webPageWatcher.url));
+      Log.d(LOG_TAG, "onMenuItemSelected: url " + (urlWatcher.url != null) + ", icon " + (icon != null) + ", added " + isAdded);
+      if (!isAdded) {
         tell(R.string.radio_database_update_failed);
         onBackPressed();
       } else {

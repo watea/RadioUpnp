@@ -330,7 +330,9 @@ public class MainActivity extends AppCompatActivity {
 
   void popAllBackStack() {
     final FragmentManager fragmentManager = getSupportFragmentManager();
-    if (!fragmentManager.isStateSaved()) {
+    if (fragmentManager.isStateSaved()) {
+      Log.w(LOG_TAG, "popAllBackStack: state saved, back stack not popped, count: " + fragmentManager.getBackStackEntryCount());
+    } else {
       fragmentManager.popBackStack(null, FragmentManager.POP_BACK_STACK_INCLUSIVE);
     }
   }
