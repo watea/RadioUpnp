@@ -42,7 +42,6 @@ import com.watea.radio_upnp.upnp.StateVariable;
 import java.util.HashSet;
 import java.util.Locale;
 import java.util.Set;
-import java.util.function.Consumer;
 import java.util.function.Function;
 
 class UpnpSessionDevice extends RemoteSessionDevice {
@@ -92,11 +91,10 @@ class UpnpSessionDevice extends RemoteSessionDevice {
     boolean isPcm,
     @NonNull Listener listener,
     @NonNull Radio radio,
-    @NonNull Consumer<Radio> onPlayCallback,
     @NonNull StreamServer streamServer,
     @NonNull RequestController requestController,
     @NonNull Device device) {
-    super(context, isPcm ? Mode.PCM : Mode.MUTE, listener, radio, onPlayCallback, streamServer);
+    super(context, isPcm ? Mode.PCM : Mode.MUTE, listener, radio, streamServer);
     this.requestController = requestController;
     information = this.context.getString(R.string.app_name);
     // Only devices with AVTransport are processed

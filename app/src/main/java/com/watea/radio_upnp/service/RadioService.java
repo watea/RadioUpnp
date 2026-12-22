@@ -202,6 +202,14 @@ public class RadioService extends MediaLibraryService {
       });
     }
 
+    // Not posted: the player state is read right after the play command
+    @Override
+    public void onRelaunch() {
+      Log.d(LOG_TAG, "onRelaunch");
+      assert sessionDevice != null;
+      play(sessionDevice.getRadio());
+    }
+
     @Override
     public void onState(@NonNull State state, @NonNull String lockKey) {
       runIfLocked(lockKey, () -> {
@@ -486,7 +494,6 @@ public class RadioService extends MediaLibraryService {
           this,
           sessionDeviceListener,
           radio,
-          this::play,
           streamServer);
       } else if (upnpSelectedDevice != null) {
         result = new UpnpSessionDevice(
@@ -494,7 +501,6 @@ public class RadioService extends MediaLibraryService {
           Radios.getAppPreferences(this).getBoolean(getString(R.string.key_pcm_mode), KEY_PCM_MODE_DEFAULT),
           sessionDeviceListener,
           radio,
-          this::play,
           streamServer,
           upnpService.getRequestController(),
           upnpSelectedDevice);

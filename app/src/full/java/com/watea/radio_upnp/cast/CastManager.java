@@ -42,8 +42,6 @@ import com.watea.radio_upnp.service.CastSessionDevice;
 import com.watea.radio_upnp.service.SessionDevice;
 import com.watea.radio_upnp.service.StreamServer;
 
-import java.util.function.Consumer;
-
 public class CastManager extends OpenCastManager {
   private static final String LOG_TAG = CastManager.class.getSimpleName();
   private final SessionManagerListener<CastSession> sessionManagerListener = new SessionManagerListener<>() {
@@ -178,9 +176,8 @@ public class CastManager extends OpenCastManager {
     @NonNull Context context,
     @NonNull SessionDevice.Listener sessionDeviceListener,
     @NonNull Radio radio,
-    @NonNull Consumer<Radio> onPlayCallback,
     @NonNull StreamServer streamServer) {
     assert castSession != null;
-    return new CastSessionDevice(context, sessionDeviceListener, radio, onPlayCallback, streamServer, castSession);
+    return new CastSessionDevice(context, sessionDeviceListener, radio, streamServer, castSession);
   }
 }

@@ -45,7 +45,6 @@ import java.io.IOException;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
-import java.util.function.Consumer;
 
 public class CastSessionDevice extends RemoteSessionDevice {
   private static final String LOG_TAG = CastSessionDevice.class.getSimpleName();
@@ -99,10 +98,9 @@ public class CastSessionDevice extends RemoteSessionDevice {
     @NonNull Context context,
     @NonNull Listener listener,
     @NonNull Radio radio,
-    @NonNull Consumer<Radio> onPlayCallback,
     @NonNull StreamServer streamServer,
     @NonNull CastSession castSession) {
-    super(context, Mode.PCM, listener, radio, onPlayCallback, streamServer);
+    super(context, Mode.PCM, listener, radio, streamServer);
     this.castSession = castSession;
     this.castSession.addCastListener(castListener);
     remoteMediaClient = castSession.getRemoteMediaClient();

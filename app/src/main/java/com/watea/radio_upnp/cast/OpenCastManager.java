@@ -34,8 +34,6 @@ import com.watea.radio_upnp.model.Radio;
 import com.watea.radio_upnp.service.SessionDevice;
 import com.watea.radio_upnp.service.StreamServer;
 
-import java.util.function.Consumer;
-
 // Singleton.
 // CastManager that does nothing.
 @SuppressWarnings("unused")
@@ -68,7 +66,6 @@ class OpenCastManager {
     @NonNull Context context,
     @NonNull SessionDevice.Listener sessionDeviceListener,
     @NonNull Radio radio,
-    @NonNull Consumer<Radio> onPlayCallback,
     @NonNull StreamServer streamServer) {
     Log.e(LOG_TAG, "getCastSessionDevice: invalid call");
     return null;

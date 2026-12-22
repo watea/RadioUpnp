@@ -163,6 +163,8 @@ public abstract class SessionDevice implements Player.Listener {
 
   abstract void adjustVolume(int direction);
 
+  abstract void play();
+
   boolean isPlayingOrBuffering() {
     return state.isPlayingOrBuffering();
   }
@@ -182,12 +184,6 @@ public abstract class SessionDevice implements Player.Listener {
   @NonNull
   Radio getRadio() {
     return radio;
-  }
-
-  void play() {
-    if (isExoPlayerActive()) {
-      exoPlayer.play();
-    }
   }
 
   void pause() {
@@ -359,5 +355,8 @@ public abstract class SessionDevice implements Player.Listener {
     void onNewBitrate(int bitrate, @NonNull String mimeType, @NonNull String lockKey);
 
     void onVolumeChanged(int volume, @NonNull String lockKey);
+
+    // Current radio to be played again on a new session device; called on main thread
+    void onRelaunch();
   }
 }

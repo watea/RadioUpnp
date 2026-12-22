@@ -31,8 +31,6 @@ import androidx.annotation.NonNull;
 
 import com.watea.radio_upnp.model.Radio;
 
-import java.util.function.Consumer;
-
 abstract class RemoteSessionDevice extends SessionDevice implements StreamServer.Listener {
   static final int DEVICE_MAX_VOLUME = 100;
   static final int DEVICE_VOLUME_STEP = 4;
@@ -44,8 +42,6 @@ abstract class RemoteSessionDevice extends SessionDevice implements StreamServer
   @NonNull
   final Uri logoUri;
   @NonNull
-  private final Consumer<Radio> onPlayCallback;
-  @NonNull
   private final StreamServer streamServer;
 
   RemoteSessionDevice(
@@ -53,10 +49,8 @@ abstract class RemoteSessionDevice extends SessionDevice implements StreamServer
     @NonNull Mode mode,
     @NonNull Listener listener,
     @NonNull Radio radio,
-    @NonNull Consumer<Radio> onPlayCallback,
     @NonNull StreamServer streamServer) {
     super(context, mode, listener, radio);
-    this.onPlayCallback = onPlayCallback;
     this.streamServer = streamServer;
     radioUri = this.streamServer.getStreamUri(lockKey, (this.mode == Mode.PCM));
     logoUri = this.streamServer.getLogoUri(lockKey);
@@ -91,7 +85,7 @@ abstract class RemoteSessionDevice extends SessionDevice implements StreamServer
 
   @Override
   void play() {
-    onPlayCallback.accept(radio);
+    listener.onRelaunch();
   }
 
   @Override
