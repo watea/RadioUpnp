@@ -162,7 +162,7 @@ public class MainFragment extends MainActivityFragment {
       Radios.getInstance()::getActuallySelectedRadios,
       radiosRecyclerView,
       radiosMainAdapterListener,
-      getMainActivity().getPlayerController(),
+      getMainActivity().getPlayerController()::setListener,
       getMainActivity()::isTileLayout);
     // Build alert dialogs
     radioLongPressUserHint = new UserHint(getMainActivity(), R.string.key_radio_long_press_got_it, R.string.radio_long_press, 2);

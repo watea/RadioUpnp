@@ -45,7 +45,6 @@ import java.util.Set;
 import java.util.concurrent.ArrayBlockingQueue;
 import java.util.concurrent.CopyOnWriteArraySet;
 import java.util.concurrent.TimeUnit;
-import java.util.function.Consumer;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -134,7 +133,7 @@ public class StreamServer extends HttpServer {
       .appendQueryParameter(LOCKKEY_PARAM, lockKey);
   }
 
-  public interface Listener {
+  interface Listener {
     void onDisconnected(@NonNull String lockKey);
 
     void onConnected(@NonNull String lockKey);
@@ -152,11 +151,11 @@ public class StreamServer extends HttpServer {
     private final Runnable runnable;
     private final int timeoutS;
 
-    Watchdog(@NonNull Consumer<String> consumer, @NonNull String lockKey, int timeoutS) {
+    Watchdog(@NonNull Runnable onTimeout, int timeoutS) {
       this.timeoutS = timeoutS;
       runnable = () -> {
-        Log.d(LOG_TAG, "Watchdog fired for " + lockKey);
-        consumer.accept(lockKey);
+        Log.d(LOG_TAG, "Watchdog fired");
+        onTimeout.run();
       };
       launch();
     }
@@ -250,7 +249,7 @@ public class StreamServer extends HttpServer {
       this.radio = radio;
       this.listener = listener;
       this.lockKey = lockKey;
-      watchdog = new Watchdog(listener::onDisconnected, this.lockKey, CONNECT_WATCHDOG_TIMEOUT_S);
+      watchdog = new Watchdog(this::onDisconnected, CONNECT_WATCHDOG_TIMEOUT_S);
     }
 
     @Override
@@ -334,7 +333,7 @@ public class StreamServer extends HttpServer {
     void onConnected() {
       listener.onConnected(lockKey);
       watchdog.cancel();
-      watchdog = new Watchdog(listener::onDisconnected, lockKey, LIVELINESS_WATCHDOG_TIMEOUT_S);
+      watchdog = new Watchdog(this::onDisconnected, LIVELINESS_WATCHDOG_TIMEOUT_S);
     }
 
     void onNewInformation(@NonNull String information) {

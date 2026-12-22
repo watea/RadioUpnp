@@ -55,7 +55,6 @@ import androidx.media3.session.SessionToken;
 
 import com.google.common.util.concurrent.ListenableFuture;
 import com.watea.radio_upnp.R;
-import com.watea.radio_upnp.adapter.RadiosMainAdapter;
 import com.watea.radio_upnp.adapter.UiUtils;
 import com.watea.radio_upnp.model.Radio;
 import com.watea.radio_upnp.model.Radios;
@@ -69,7 +68,7 @@ import java.util.concurrent.ExecutionException;
 import java.util.function.Consumer;
 import java.util.stream.Collectors;
 
-class PlayerController implements RadiosMainAdapter.CurrentRadioListenerSetter {
+class PlayerController {
   // Button tag = action to perform on next click
   private static final int TAG_ACTION_PLAY = 0;
   private static final int TAG_ACTION_PAUSE = 1;
@@ -278,8 +277,7 @@ class PlayerController implements RadiosMainAdapter.CurrentRadioListenerSetter {
     });
   }
 
-  @Override
-  public void setListener(@Nullable Consumer<Radio> listener) {
+  void setListener(@Nullable Consumer<Radio> listener) {
     this.listener = listener;
     // Init listener
     if (this.listener != null) {
